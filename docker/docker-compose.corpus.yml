@@ -1,0 +1,32 @@
+services:
+  corpus-pipeline:
+    build:
+      context: ..
+      dockerfile: docker/corpus-orchestrator/Dockerfile
+    image: corpus-orchestrator:latest
+    init: true
+    environment:
+      SNYK_TOKEN: ${SNYK_TOKEN:?SNYK_TOKEN must be set}
+      PYTHONUNBUFFERED: "1"
+      SNYK_CFG_ORG: ${SNYK_CFG_ORG:-}
+      REPO_WORKERS: ${REPO_WORKERS:-1}
+      EXTRACT_WORKERS: ${EXTRACT_WORKERS:-8}
+      CORPUS_LIMIT: ${CORPUS_LIMIT:-0}
+      CORPUS_OFFSET: ${CORPUS_OFFSET:-0}
+      CORPUS_FORCE: ${CORPUS_FORCE:-0}
+    volumes:
+      - ${CORPUS_CSV}:/config/all_repos.csv:ro
+      - ../outputs/corpus:/out/corpus
+      - ../work/corpus-repos:/work/repos
+    # Adequate headroom for large-repo Snyk Code scans (tune via env).
+    mem_limit: ${CORPUS_MEM_LIMIT:-8g}
+    cpus: ${CORPUS_CPUS:-4}
+    shm_size: ${CORPUS_SHM_SIZE:-2g}
+    deploy:
+      resources:
+        limits:
+          cpus: "${CORPUS_CPUS:-4}"
+          memory: ${CORPUS_MEM_LIMIT:-8g}
+        reservations:
+          cpus: "2"
+          memory: 4g

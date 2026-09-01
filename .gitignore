@@ -78,7 +78,6 @@ docs/_build/
 # PyBuilder
 .pybuilder/
 target/
-
 # Jupyter Notebook
 .ipynb_checkpoints
 
@@ -214,5 +213,14 @@ __marimo__/
 # Holocron outputs
 outputs/
 
+# Local OSS reference corpus (large, cloned for scraping)
+references/
+
+# SARIF corpus pipeline clone workspace
+work/
+
 # Graphviz dot files
 *.dot
+
+# Endor Labs
+.endorlabs-context/

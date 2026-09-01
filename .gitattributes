@@ -1,0 +1,2 @@
+# Force LF line endings for shell scripts used in Linux containers
+docker/**/entrypoint.sh text eol=lf
