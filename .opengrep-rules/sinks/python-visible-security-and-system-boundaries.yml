@@ -1,0 +1,151 @@
+# Observation-only rules for inventory/evidence graph experiments.
+# These locate syntactically visible sinks and system boundaries; they do not
+# assert reachability, exploitability, runtime exposure, or resolved resources.
+rules:
+  - id: entmoot.python.visible-command-sink
+    message: Visible process execution sink
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(...)
+          - pattern: subprocess.Popen(...)
+          - pattern: subprocess.call(...)
+          - pattern: subprocess.check_call(...)
+          - pattern: subprocess.check_output(...)
+          - pattern: os.system(...)
+          - pattern: os.popen(...)
+    metadata:
+      finding_type: sink
+      tags: [entmoot.role:sink]
+      boundary_kind: process_execution
+      implication: visible_sink_only_not_exploitability
+
+  - id: entmoot.python.visible-sql-sink
+    message: Visible raw SQL execution sink at $DB.$METHOD
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: $DB.execute(...)
+          - pattern: $DB.executemany(...)
+          - pattern: $DB.executescript(...)
+          - pattern: $QUERYSET.raw(...)
+      - metavariable-regex:
+          metavariable: $DB
+          regex: (?i)^(cursor|cur|.*_cursor)$
+    metadata:
+      finding_type: sink
+      tags: [entmoot.role:sink]
+      boundary_kind: database_execution
+      implication: visible_sink_only_not_injection
+      limitation: cursor_name_allowlist_or_explicit_queryset_raw
+
+  - id: entmoot.python.visible-dynamic-code-sink
+    message: Visible dynamic code execution sink
+    severity: WARNING
+    languages: [python]
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+    metadata:
+      finding_type: sink
+      tags: [entmoot.role:sink]
+      boundary_kind: dynamic_code_execution
+      implication: visible_sink_only_not_exploitability
+
+  - id: entmoot.python.outbound-http-boundary
+    message: Visible outbound HTTP boundary
+    severity: INFO
+    languages: [python]
+    pattern-either:
+      - pattern: requests.get(...)
+      - pattern: requests.post(...)
+      - pattern: requests.put(...)
+      - pattern: requests.patch(...)
+      - pattern: requests.delete(...)
+      - pattern: requests.head(...)
+      - pattern: requests.options(...)
+      - pattern: requests.request(...)
+      - pattern: httpx.get(...)
+      - pattern: httpx.post(...)
+      - pattern: httpx.put(...)
+      - pattern: httpx.patch(...)
+      - pattern: httpx.delete(...)
+      - pattern: httpx.head(...)
+      - pattern: httpx.options(...)
+      - pattern: httpx.request(...)
+    metadata:
+      finding_type: boundary
+      boundary_kind: outbound_http
+      implication: observed_call_site_not_remote_identity
+
+  - id: entmoot.python.environment-config-boundary
+    message: Visible environment/configuration read boundary
+    severity: INFO
+    languages: [python]
+    pattern-either:
+      - pattern: os.getenv(...)
+      - pattern: os.environ[...]
+      - pattern: env(...)
+      - pattern: env.str(...)
+      - pattern: env.bool(...)
+      - pattern: env.int(...)
+      - pattern: env.list(...)
+      - pattern: env.json(...)
+      - pattern: env.url(...)
+      - pattern: env.db(...)
+      - pattern: env.cache(...)
+      - pattern: settings.$SETTING
+    metadata:
+      finding_type: boundary
+      boundary_kind: configuration_read
+      implication: observed_access_not_resolved_configuration_resource
+
+  - id: entmoot.python.django-route-boundary
+    message: Visible Django route boundary from $ROUTE to $VIEW
+    severity: INFO
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: path($ROUTE, $VIEW, ...)
+          - pattern: re_path($ROUTE, $VIEW, ...)
+    metadata:
+      finding_type: boundary
+      boundary_kind: inbound_http_route
+      implication: observed_route_declaration_not_runtime_exposure
+
+  - id: entmoot.python.decorated-http-boundary
+    message: Visible decorated HTTP handler boundary
+    severity: INFO
+    languages: [python]
+    pattern-either:
+      - pattern: |
+          @$ROUTER.route(...)
+          def $HANDLER(...):
+            ...
+      - pattern: |
+          @$ROUTER.get(...)
+          def $HANDLER(...):
+            ...
+      - pattern: |
+          @$ROUTER.post(...)
+          def $HANDLER(...):
+            ...
+    metadata:
+      finding_type: boundary
+      boundary_kind: inbound_http_handler
+      implication: observed_declaration_not_runtime_exposure
+
+  - id: entmoot.python.async-job-boundary
+    message: Visible asynchronous job dispatch boundary
+    severity: INFO
+    languages: [python]
+    pattern-either:
+      - pattern: $TASK.delay(...)
+      - pattern: $TASK.apply_async(...)
+      - pattern: $APP.send_task(...)
+    metadata:
+      finding_type: boundary
+      boundary_kind: asynchronous_dispatch
+      implication: observed_dispatch_not_runtime_delivery
