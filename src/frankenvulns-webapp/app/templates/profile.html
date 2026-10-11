@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Customer{% endblock %}
+{% block content %}
+  <h1>Customer profile</h1>
+  <p class="lede">Support widget fragment for the selected customer.</p>
+
+  <section class="panel">
+    <form method="get" action="/profile">
+      <label for="name">Display name</label>
+      <input id="name" name="name" value="{{ name }}" />
+      <label for="bio">Bio</label>
+      <input id="bio" name="bio" value="{{ bio }}" />
+      <button type="submit">Update preview</button>
+    </form>
+  </section>
+
+  <section class="panel" style="margin-top:1rem">
+    <h2>Widget preview</h2>
+    <div class="display-name">{{ name|safe }}</div> <!-- #FVULN-a102xss1 -->
+    <div class="bio">{{ bio|safe }}</div>
+  </section>
+{% endblock %}

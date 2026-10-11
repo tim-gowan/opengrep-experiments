@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Orders{% endblock %}
+{% block content %}
+  <h1>Order search</h1>
+  <p class="lede">Filter free-text against the reporting replica.</p>
+
+  <section class="panel">
+    <form method="get" action="/search">
+      <label for="q">Filter</label>
+      <input id="q" name="q" value="{{ q }}" />
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="panel" style="margin-top:1rem">
+    <h2>SQL preview</h2>
+    <pre class="sql">{{ sql }}</pre>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <h2>Results</h2>
+    {% if rows %}
+      <table>
+        <thead><tr><th>id</th><th>ref</th><th>total</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% for col in row %}<td>{{ col }}</td>{% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="lede">No rows.</p>
+    {% endif %}
+  </section>
+{% endblock %}

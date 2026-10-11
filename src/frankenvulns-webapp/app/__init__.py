@@ -1,0 +1,1 @@
+"""ShopOps Portal application package."""

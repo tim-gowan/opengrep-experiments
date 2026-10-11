@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Reports{% endblock %}
+{% block content %}
+  <h1>Report</h1>
+  <p class="lede">Load a report row by id.</p>
+
+  <section class="panel">
+    <form method="get" action="/report">
+      <label for="id">Report id</label>
+      <input id="id" name="id" value="{{ report_id }}" />
+      <button type="submit">Load</button>
+    </form>
+  </section>
+
+  <section class="panel" style="margin-top:1rem">
+    <h2>Query</h2>
+    <pre class="sql">{% include "reports/_query_partial.jinja2" %}</pre>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <h2>Rows</h2>
+    {% if rows %}
+      <table>
+        <thead><tr><th>id</th><th>title</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>{% for col in row %}<td>{{ col }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="lede">No rows.</p>
+    {% endif %}
+  </section>
+{% endblock %}

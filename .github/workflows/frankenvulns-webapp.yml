@@ -1,0 +1,32 @@
+name: frankenvulns-webapp
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/frankenvulns-webapp/**"
+      - ".github/workflows/frankenvulns-webapp.yml"
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frankenvulns-webapp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up --build -d
+      - name: Wait for health
+        run: |
+          for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30; do
+            if curl -fsS http://127.0.0.1:8080/health && curl -fsS http://127.0.0.1:8081/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Stop
+        if: always()
+        run: docker compose down -v

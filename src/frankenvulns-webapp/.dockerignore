@@ -1,0 +1,12 @@
+**/__pycache__
+**/*.pyc
+.git
+.gitignore
+*.md
+expected-findings.csv
+scenarios
+.venv
+venv
+node_modules
+fixtures/large/*
+!fixtures/large/.gitkeep

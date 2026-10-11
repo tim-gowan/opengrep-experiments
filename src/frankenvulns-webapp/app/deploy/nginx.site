@@ -1,0 +1,18 @@
+# Edge config for ShopOps. Admin location has no access control (lab).
+# File extension is .site (as dropped by some config-management pipelines).
+
+server {
+    listen 80;
+    server_name shopops.internal;
+
+    location /admin/ { # #FVULN-a110ngx1
+        proxy_pass http://web:8080/admin/;
+        # Auth intentionally omitted — relies on network ACLs that drifted.
+        add_header Access-Control-Allow-Origin *;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location / {
+        proxy_pass http://web:8080/;
+    }
+}

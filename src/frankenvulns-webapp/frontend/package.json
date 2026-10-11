@@ -1,0 +1,6 @@
+{
+  "name": "shopops-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript client sources for the browser-to-backend fixture. The minified pack under app/static/dist is produced by scripts/prepare.py, not by this package."
+}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Config{% endblock %}
+{% block content %}
+  <h1>Runtime config</h1>
+  <p class="lede">Values loaded from <code>{{ config_path }}</code>.</p>
+
+  <section class="panel">
+    <table>
+      <thead><tr><th>Key</th><th>Value</th></tr></thead>
+      <tbody>
+        {% for key, value in rows %}
+          <tr>
+            <td class="mono">{{ key }}</td>
+            <td class="mono">{{ value }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

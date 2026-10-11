@@ -1,0 +1,21 @@
+# BFF schema. adminOrderExport lacks @auth while the directive exists for RBAC.
+
+type Query {
+  health: String!
+  # #FVULN-a109gql1
+  adminOrderExport(filter: String!): String! @deprecated(reason: "internal")
+  customer(id: ID!): Customer
+}
+
+type Customer {
+  id: ID!
+  email: String!
+  ssn: String
+}
+
+directive @auth(requires: Role = USER) on FIELD_DEFINITION
+
+enum Role {
+  USER
+  ADMIN
+}

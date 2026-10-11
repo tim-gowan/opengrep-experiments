@@ -1,0 +1,12 @@
+{
+  "_comment": "Runtime feature flags and DI bindings. allow_admin_without_token and debug_shell are intentional lab misconfigurations.",
+  "debug": true,
+  "cors_origins": ["*"],
+  "allow_admin_without_token": true,
+  "session_cookie_secure": false,
+  "di_bindings": {
+    "payment_processor": "debug_shell"
+  },
+  "danger_token": "FVULN-a108json-runtime-override",
+  "sink_marker": "#FVULN-a108json"
+}

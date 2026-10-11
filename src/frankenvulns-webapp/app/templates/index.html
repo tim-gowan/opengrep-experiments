@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Home{% endblock %}
+{% block content %}
+  <h1>Support console</h1>
+  <p class="lede">Look up orders, customer widgets, and reports. Use Tools for admin API actions.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Order search</h2>
+      <p>Search the reporting replica by order reference.</p>
+      <form method="get" action="/search">
+        <label for="q">Order ref / filter</label>
+        <input id="q" name="q" value="SO-100" placeholder="SO-100" />
+        <button type="submit">Search orders</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Customer widget</h2>
+      <p>Preview the embedded support profile fragment.</p>
+      <form method="get" action="/profile">
+        <label for="name">Display name</label>
+        <input id="name" name="name" value="Alex" />
+        <label for="bio">Bio</label>
+        <input id="bio" name="bio" value="hello" />
+        <button type="submit">Open profile</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Report lookup</h2>
+      <p>Load a report by numeric id.</p>
+      <form method="get" action="/report">
+        <label for="id">Report id</label>
+        <input id="id" name="id" value="1" />
+        <button type="submit">Open report</button>
+      </form>
+    </section>
+  </div>
+
+  <p style="margin-top:1.25rem">
+    Need API playgrounds?
+    <a class="btn" href="/tools">Open Tools</a>
+    <a class="btn secondary" href="/config">View runtime config</a>
+  </p>
+{% endblock %}

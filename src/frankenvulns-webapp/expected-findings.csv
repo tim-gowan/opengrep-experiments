@@ -1,0 +1,45 @@
+id,expected_cwe,expected_finding,file_path,startLine,startColumn,endLine,endColumn,exploit_doc
+FVULN-a101sql1,CWE-89,SQL injection via analyst Jinja SQL template,app/templates/queries/order_search.sql.jinja2,1,65,1,80,exploits/FVULN-a101sql1.md
+FVULN-a102xss1,CWE-79,Reflected XSS via |safe in profile template,app/templates/profile.html,19,58,19,73,exploits/FVULN-a102xss1.md
+FVULN-a103env1,CWE-798,Credential material in .env,.env,2,3,2,18,exploits/FVULN-a103env1.md
+FVULN-a105sqlm,CWE-89,Dynamic SQL procedure and PUBLIC grants in migration,app/db/migrations/001_init.sql,13,89,13,104,exploits/FVULN-a105sqlm.md
+FVULN-a107dock,CWE-798,Deploy token baked into image ENV,Dockerfile,22,3,22,18,exploits/FVULN-a107dock.md
+FVULN-a108json,CWE-16,Runtime JSON disables admin auth and selects debug payment processor,app/config/runtime.json,11,19,11,34,exploits/FVULN-a108json.md
+FVULN-a109gql1,CWE-862,Admin GraphQL field without auth directive,app/graphql/schema.graphql,5,5,5,20,exploits/FVULN-a109gql1.md
+FVULN-a110ngx1,CWE-306,Nginx admin location without access control,app/deploy/nginx.site,8,26,8,41,exploits/FVULN-a110ngx1.md
+FVULN-a112bigc,CWE-78,Command sink in oversized generated module,fixtures/large/oversized_ops_module.py,7,7,7,22,
+FVULN-a113bign,CWE-798,Secret-like key in oversized generated blob,fixtures/large/oversized_secrets_blob.json,1,264172,1,264187,
+FVULN-a114yaml,CWE-250,Helm values set privileged container,app/deploy/k8s-values.padded.yaml,306,22,306,37,exploits/FVULN-a114yaml.md
+FVULN-a115onel,CWE-798,One-line TOML password,app/deploy/one-line-secret.toml,1,38,1,53,
+FVULN-a116min1,CWE-79,DOM XSS in minified first-party pack,app/static/dist/portal.pack.js,1,5644,1,5659,exploits/FVULN-a116min1.md
+FVULN-a117lib1,CWE-79,DOM XSS in legacy client order note renderer,app/legacy_client/order_render.js,15,6,15,21,exploits/FVULN-a117lib1.md
+FVULN-a118vend,CWE-78,Command execution under third_party/,third_party/partner_hook.py,11,7,11,22,
+FVULN-b125cls5,CWE-284,Report helper defaults disable_auth to true,app/services/god_service.py,47,34,47,49,exploits/FVULN-b125cls5.md
+FVULN-b126gap5,CWE-284,Unauthenticated export flag enabled by default,app/services/god_service.py,311,40,311,55,exploits/FVULN-b126gap5.md
+FVULN-b127stat,CWE-89,Always-true SQL constant used for status export,app/services/god_service.py,252,86,252,101,exploits/FVULN-b127stat.md
+FVULN-b128reg1,CWE-749,Module registry binding (not a vulnerability),app/services/god_service.py,322,48,322,63,
+FVULN-b130dec1,CWE-352,Price update marked csrf_exempt,app/services/god_service.py,85,17,85,32,exploits/FVULN-b130dec1.md
+FVULN-b131sani,CWE-89,SQL injection in finance export (scrub discarded),app/services/god_service.py,656,88,656,103,exploits/FVULN-b131sani.md
+FVULN-b132tmpl,CWE-89,User fragment joined into legacy report SQL,app/services/god_service.py,1006,39,1006,54,exploits/FVULN-b132tmpl.md
+FVULN-c053dflt,CWE-798,Hardcoded fallback admin bearer,app/services/authz.py,40,7,40,22,exploits/FVULN-c053dflt.md
+FVULN-c133wrap,CWE-89,SQL injection after order lookup wrappers,app/services/wrapper_chain.py,52,11,52,26,exploits/FVULN-c133wrap.md
+FVULN-c134fact,CWE-78,Shell export writer,app/services/factory_sinks.py,20,11,20,26,exploits/FVULN-c134fact.md
+FVULN-c135init,CWE-532,API token written to logs from constructor,app/services/initializer_store.py,21,11,21,26,exploits/FVULN-c135init.md
+FVULN-c136refl,CWE-78,Plugin handler runs shell command,app/services/reflection_dispatch.py,18,7,18,22,exploits/FVULN-c136refl.md
+FVULN-c137dyni,CWE-94,Request-controlled importlib.import_module,app/services/dynamic_loader.py,14,7,14,22,exploits/FVULN-c137dyni.md
+FVULN-c137sink,CWE-78,Unsafe plugin runs payload in shell,app/services/plugin_unsafe.py,10,7,10,22,exploits/FVULN-c137sink.md
+FVULN-c138di01,CWE-78,Debug payment processor shells out with PAN,app/services/di_container.py,29,11,29,26,exploits/FVULN-c138di01.md
+FVULN-c139intf,CWE-918,Webhook notifier passes caller URL to curl,app/services/interface_dispatch.py,26,11,26,26,exploits/FVULN-c139intf.md
+FVULN-c140meta,CWE-78,Metaprogrammed /rpc/diag runs shell command,app/services/meta_routes.py,21,7,21,22,exploits/FVULN-c140meta.md
+FVULN-c141cb01,CWE-78,Registered hook command executed with shell,app/services/callback_registry.py,24,7,24,22,exploits/FVULN-c141cb01.md
+FVULN-c142bus1,CWE-78,Event subscriber shells out with event detail,app/services/event_bus.py,28,7,28,22,exploits/FVULN-c142bus1.md
+FVULN-c143que1,CWE-78,Queue worker executes job command,app/services/queue_bridge.py,54,7,54,22,exploits/FVULN-c143que1.md
+FVULN-c144sch1,CWE-78,Scheduler executes command stored in SQLite,app/services/scheduler_jobs.py,35,15,35,30,exploits/FVULN-c144sch1.md
+FVULN-c145so01,CWE-79,Stored note rendered as raw HTML,app/services/second_order.py,59,7,59,22,exploits/FVULN-c145so01.md
+FVULN-c146cach,CWE-89,Cached string executed as SQL,app/services/cache_store.py,47,11,47,26,exploits/FVULN-c146cach.md
+FVULN-c147b2b1,CWE-79,Admin echo reflects browser HTML,app/routes/api.py,167,7,167,22,exploits/FVULN-c147b2b1.md
+FVULN-c147b2b2,CWE-79,Browser client posts HTML fragment (source),app/static/js/app.js,10,10,10,25,
+FVULN-c147b2b3,CWE-79,TypeScript client posts HTML fragment (source),frontend/src/api_client.ts,11,8,11,23,
+FVULN-c148http,CWE-78,Relay service runs posted hook in shell,app/relay.py,25,7,25,22,exploits/FVULN-c148http.md
+FVULN-c149tmpl,CWE-89,SQL injection in included Jinja report partial,app/templates/reports/_query_partial.jinja2,1,61,1,76,exploits/FVULN-c149tmpl.md
+FVULN-d151rte1,CWE-284,Admin impersonation (auth-gated),app/routes/admin.py,27,7,27,22,

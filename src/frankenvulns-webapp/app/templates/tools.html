@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}ShopOps — Tools{% endblock %}
+{% block content %}
+  <h1>Ops tools</h1>
+  <p class="lede">JSON API playgrounds used by support and integrations.</p>
+
+  <div class="stack">
+    <section class="panel" data-tool="orders">
+      <h2>Order lookup <span class="badge">POST /api/orders/lookup</span></h2>
+      <label>order_ref</label>
+      <input data-field="order_ref" value="SO-100" />
+      <button type="button" data-action="orders">Run lookup</button>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="finance">
+      <h2>Finance export <span class="badge">POST /api/reports/finance</span></h2>
+      <label>filter</label>
+      <input data-field="filter" value="SO" />
+      <button type="button" data-action="finance">Run export</button>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="notes">
+      <h2>Support notes <span class="badge">POST /api/notes</span></h2>
+      <label>title</label>
+      <input data-field="title" value="case note" />
+      <label>body</label>
+      <textarea data-field="body">&lt;b&gt;hello&lt;/b&gt;</textarea>
+      <div class="row-actions">
+        <button type="button" data-action="note-store">Store note</button>
+        <button type="button" class="secondary" data-action="note-render">Render last note</button>
+      </div>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="echo">
+      <h2>Browser echo <span class="badge">POST /api/browser/echo</span></h2>
+      <label>html</label>
+      <textarea data-field="html">&lt;em&gt;fragment&lt;/em&gt;</textarea>
+      <button type="button" data-action="echo">Echo HTML</button>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="export">
+      <h2>File export <span class="badge">POST /api/exports/run</span></h2>
+      <label>format</label>
+      <select data-field="format">
+        <option value="csv">csv</option>
+        <option value="json">json</option>
+      </select>
+      <label>path</label>
+      <input data-field="path" value="/tmp/export.csv" />
+      <button type="button" data-action="export">Run export</button>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="plugins">
+      <h2>Plugin invoke <span class="badge">POST /api/plugins/invoke</span></h2>
+      <label>handler</label>
+      <input data-field="handler" value="ping" />
+      <label>arg</label>
+      <input data-field="arg" value="demo" />
+      <button type="button" data-action="plugins">Invoke</button>
+      <pre class="result" data-out></pre>
+    </section>
+
+    <section class="panel" data-tool="jobs">
+      <h2>Enqueue job <span class="badge">POST /api/jobs/enqueue</span></h2>
+      <label>cmd</label>
+      <input data-field="cmd" value="echo ok" />
+      <button type="button" data-action="jobs">Enqueue</button>
+      <pre class="result" data-out></pre>
+    </section>
+  </div>
+{% endblock %}
