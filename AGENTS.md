@@ -33,6 +33,7 @@ In Essence: When a finding traces or provides a value like "testclass0002.class0
 ## Rule pack locations
 - **Taint / holocron:** `.opengrep-rules/` (`sources/`, `sinks/`, `templates/`). Probe output under `.opengrep-rules/generated/` is gitignored.
 - **Nontaint (search-mode) sources/sinks:** `packs/nontaint/` — see `packs/nontaint/README.md`. Catalog JSONL is regenerable/gitignored; rebuild via `tools/build-catalog.py` + `tools/emit-nontaint-rules.py`.
+- **Noir framework inventory sources:** `packs/noir/sources/<language>/<framework>/` — synced from sibling `../noir` (`owasp-noir/noir` detector YAML) via `tools/sync-noir-rules.py`.
 - **Fixture-colocated rules:** `src/control-inversion/rules/`, `src/mlops/rules/`, `src/jwk-secrets/rules*/`.
 - **Native interfile A/B smoke:** `src/interfile-smoke/` — see `docs/INTERFILE_AB.md`.
 
@@ -58,3 +59,7 @@ uv run python tools/holocron-vs-native.py
 uv run python tools/benchmark-compare.py
 # or reuse prior Snyk SARIF:
 uv run python tools/benchmark-compare.py --skip-snyk
+
+** Sync Noir → packs/noir/sources/<language>/<framework>/:**
+uv run --with pyyaml python tools/sync-noir-rules.py --pull --clean
+

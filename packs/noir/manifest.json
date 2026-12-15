@@ -1,0 +1,1774 @@
+{
+  "origin": "owasp-noir/noir",
+  "noir_path": "G:\\GitHub\\noir",
+  "noir_commit": "eeff1dce19e1f65abdeeb27fb8e6750f4321c4c2",
+  "rule_count": 252,
+  "skipped": 0,
+  "layout": "sources/<language>/<framework>/detect.yml",
+  "rules": [
+    {
+      "id": "noir.apex.salesforce.detect",
+      "language": "apex",
+      "framework": "salesforce",
+      "noir_key": "apex_salesforce",
+      "path": "sources/apex/salesforce/detect.yml"
+    },
+    {
+      "id": "noir.asp.classic.detect",
+      "language": "asp",
+      "framework": "classic",
+      "noir_key": "asp_classic",
+      "path": "sources/asp/classic/detect.yml"
+    },
+    {
+      "id": "noir.c.civetweb.detect",
+      "language": "c",
+      "framework": "civetweb",
+      "noir_key": "c_civetweb",
+      "path": "sources/c/civetweb/detect.yml"
+    },
+    {
+      "id": "noir.c.libmicrohttpd.detect",
+      "language": "c",
+      "framework": "libmicrohttpd",
+      "noir_key": "c_libmicrohttpd",
+      "path": "sources/c/libmicrohttpd/detect.yml"
+    },
+    {
+      "id": "noir.c.mongoose.detect",
+      "language": "c",
+      "framework": "mongoose",
+      "noir_key": "c_mongoose",
+      "path": "sources/c/mongoose/detect.yml"
+    },
+    {
+      "id": "noir.cfml.fw1.detect",
+      "language": "cfml",
+      "framework": "fw1",
+      "noir_key": "cfml_fw1",
+      "path": "sources/cfml/fw1/detect.yml"
+    },
+    {
+      "id": "noir.cfml.pure.detect",
+      "language": "cfml",
+      "framework": "pure",
+      "noir_key": "cfml_pure",
+      "path": "sources/cfml/pure/detect.yml"
+    },
+    {
+      "id": "noir.cfml.taffy.detect",
+      "language": "cfml",
+      "framework": "taffy",
+      "noir_key": "cfml_taffy",
+      "path": "sources/cfml/taffy/detect.yml"
+    },
+    {
+      "id": "noir.clojure.cli.detect",
+      "language": "clojure",
+      "framework": "cli",
+      "noir_key": "clojure_cli",
+      "path": "sources/clojure/cli/detect.yml"
+    },
+    {
+      "id": "noir.clojure.compojure.detect",
+      "language": "clojure",
+      "framework": "compojure",
+      "noir_key": "clojure_compojure",
+      "path": "sources/clojure/compojure/detect.yml"
+    },
+    {
+      "id": "noir.clojure.pedestal.detect",
+      "language": "clojure",
+      "framework": "pedestal",
+      "noir_key": "clojure_pedestal",
+      "path": "sources/clojure/pedestal/detect.yml"
+    },
+    {
+      "id": "noir.clojure.reitit.detect",
+      "language": "clojure",
+      "framework": "reitit",
+      "noir_key": "clojure_reitit",
+      "path": "sources/clojure/reitit/detect.yml"
+    },
+    {
+      "id": "noir.clojure.ring.detect",
+      "language": "clojure",
+      "framework": "ring",
+      "noir_key": "clojure_ring",
+      "path": "sources/clojure/ring/detect.yml"
+    },
+    {
+      "id": "noir.cpp.cli.detect",
+      "language": "cpp",
+      "framework": "cli",
+      "noir_key": "cpp_cli",
+      "path": "sources/cpp/cli/detect.yml"
+    },
+    {
+      "id": "noir.cpp.crow.detect",
+      "language": "cpp",
+      "framework": "crow",
+      "noir_key": "cpp_crow",
+      "path": "sources/cpp/crow/detect.yml"
+    },
+    {
+      "id": "noir.cpp.drogon.detect",
+      "language": "cpp",
+      "framework": "drogon",
+      "noir_key": "cpp_drogon",
+      "path": "sources/cpp/drogon/detect.yml"
+    },
+    {
+      "id": "noir.cpp.httplib.detect",
+      "language": "cpp",
+      "framework": "httplib",
+      "noir_key": "cpp_httplib",
+      "path": "sources/cpp/httplib/detect.yml"
+    },
+    {
+      "id": "noir.cpp.oatpp.detect",
+      "language": "cpp",
+      "framework": "oatpp",
+      "noir_key": "cpp_oatpp",
+      "path": "sources/cpp/oatpp/detect.yml"
+    },
+    {
+      "id": "noir.crystal.amber.detect",
+      "language": "crystal",
+      "framework": "amber",
+      "noir_key": "crystal_amber",
+      "path": "sources/crystal/amber/detect.yml"
+    },
+    {
+      "id": "noir.crystal.cli.detect",
+      "language": "crystal",
+      "framework": "cli",
+      "noir_key": "crystal_cli",
+      "path": "sources/crystal/cli/detect.yml"
+    },
+    {
+      "id": "noir.crystal.grip.detect",
+      "language": "crystal",
+      "framework": "grip",
+      "noir_key": "crystal_grip",
+      "path": "sources/crystal/grip/detect.yml"
+    },
+    {
+      "id": "noir.crystal.http.detect",
+      "language": "crystal",
+      "framework": "http",
+      "noir_key": "crystal_http",
+      "path": "sources/crystal/http/detect.yml"
+    },
+    {
+      "id": "noir.crystal.kemal.detect",
+      "language": "crystal",
+      "framework": "kemal",
+      "noir_key": "crystal_kemal",
+      "path": "sources/crystal/kemal/detect.yml"
+    },
+    {
+      "id": "noir.crystal.lucky.detect",
+      "language": "crystal",
+      "framework": "lucky",
+      "noir_key": "crystal_lucky",
+      "path": "sources/crystal/lucky/detect.yml"
+    },
+    {
+      "id": "noir.crystal.marten.detect",
+      "language": "crystal",
+      "framework": "marten",
+      "noir_key": "crystal_marten",
+      "path": "sources/crystal/marten/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-abp.detect",
+      "language": "csharp",
+      "framework": "cs-abp",
+      "noir_key": "cs_abp",
+      "path": "sources/csharp/cs-abp/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-aspnet-core-minimal-api.detect",
+      "language": "csharp",
+      "framework": "cs-aspnet-core-minimal-api",
+      "noir_key": "cs_aspnet_core_minimal_api",
+      "path": "sources/csharp/cs-aspnet-core-minimal-api/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-aspnet-core-mvc.detect",
+      "language": "csharp",
+      "framework": "cs-aspnet-core-mvc",
+      "noir_key": "cs_aspnet_core_mvc",
+      "path": "sources/csharp/cs-aspnet-core-mvc/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-carter.detect",
+      "language": "csharp",
+      "framework": "cs-carter",
+      "noir_key": "cs_carter",
+      "path": "sources/csharp/cs-carter/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-cli.detect",
+      "language": "csharp",
+      "framework": "cs-cli",
+      "noir_key": "cs_cli",
+      "path": "sources/csharp/cs-cli/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-fastendpoints.detect",
+      "language": "csharp",
+      "framework": "cs-fastendpoints",
+      "noir_key": "cs_fastendpoints",
+      "path": "sources/csharp/cs-fastendpoints/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-hotchocolate.detect",
+      "language": "csharp",
+      "framework": "cs-hotchocolate",
+      "noir_key": "cs_hotchocolate",
+      "path": "sources/csharp/cs-hotchocolate/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-httplistener.detect",
+      "language": "csharp",
+      "framework": "cs-httplistener",
+      "noir_key": "cs_httplistener",
+      "path": "sources/csharp/cs-httplistener/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-razor.detect",
+      "language": "csharp",
+      "framework": "cs-razor",
+      "noir_key": "cs_razor",
+      "path": "sources/csharp/cs-razor/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-servicestack.detect",
+      "language": "csharp",
+      "framework": "cs-servicestack",
+      "noir_key": "cs_servicestack",
+      "path": "sources/csharp/cs-servicestack/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-signalr.detect",
+      "language": "csharp",
+      "framework": "cs-signalr",
+      "noir_key": "cs_signalr",
+      "path": "sources/csharp/cs-signalr/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-wcf.detect",
+      "language": "csharp",
+      "framework": "cs-wcf",
+      "noir_key": "cs_wcf",
+      "path": "sources/csharp/cs-wcf/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-wolverine.detect",
+      "language": "csharp",
+      "framework": "cs-wolverine",
+      "noir_key": "cs_wolverine",
+      "path": "sources/csharp/cs-wolverine/detect.yml"
+    },
+    {
+      "id": "noir.csharp.cs-mcp.detect",
+      "language": "csharp",
+      "framework": "cs-mcp",
+      "noir_key": "cs_mcp",
+      "path": "sources/csharp/cs-mcp/detect.yml"
+    },
+    {
+      "id": "noir.dart.alfred.detect",
+      "language": "dart",
+      "framework": "alfred",
+      "noir_key": "dart_alfred",
+      "path": "sources/dart/alfred/detect.yml"
+    },
+    {
+      "id": "noir.dart.angel3.detect",
+      "language": "dart",
+      "framework": "angel3",
+      "noir_key": "dart_angel3",
+      "path": "sources/dart/angel3/detect.yml"
+    },
+    {
+      "id": "noir.dart.cli.detect",
+      "language": "dart",
+      "framework": "cli",
+      "noir_key": "dart_cli",
+      "path": "sources/dart/cli/detect.yml"
+    },
+    {
+      "id": "noir.dart.get-server.detect",
+      "language": "dart",
+      "framework": "get-server",
+      "noir_key": "dart_get_server",
+      "path": "sources/dart/get-server/detect.yml"
+    },
+    {
+      "id": "noir.dart.http.detect",
+      "language": "dart",
+      "framework": "http",
+      "noir_key": "dart_http",
+      "path": "sources/dart/http/detect.yml"
+    },
+    {
+      "id": "noir.dart.serverpod.detect",
+      "language": "dart",
+      "framework": "serverpod",
+      "noir_key": "dart_serverpod",
+      "path": "sources/dart/serverpod/detect.yml"
+    },
+    {
+      "id": "noir.dart.shelf.detect",
+      "language": "dart",
+      "framework": "shelf",
+      "noir_key": "dart_shelf",
+      "path": "sources/dart/shelf/detect.yml"
+    },
+    {
+      "id": "noir.elixir.absinthe.detect",
+      "language": "elixir",
+      "framework": "absinthe",
+      "noir_key": "elixir_absinthe",
+      "path": "sources/elixir/absinthe/detect.yml"
+    },
+    {
+      "id": "noir.elixir.bandit.detect",
+      "language": "elixir",
+      "framework": "bandit",
+      "noir_key": "elixir_bandit",
+      "path": "sources/elixir/bandit/detect.yml"
+    },
+    {
+      "id": "noir.elixir.cli.detect",
+      "language": "elixir",
+      "framework": "cli",
+      "noir_key": "elixir_cli",
+      "path": "sources/elixir/cli/detect.yml"
+    },
+    {
+      "id": "noir.elixir.phoenix.detect",
+      "language": "elixir",
+      "framework": "phoenix",
+      "noir_key": "elixir_phoenix",
+      "path": "sources/elixir/phoenix/detect.yml"
+    },
+    {
+      "id": "noir.elixir.phoenix-channel.detect",
+      "language": "elixir",
+      "framework": "phoenix-channel",
+      "noir_key": "elixir_phoenix_channel",
+      "path": "sources/elixir/phoenix-channel/detect.yml"
+    },
+    {
+      "id": "noir.elixir.plug.detect",
+      "language": "elixir",
+      "framework": "plug",
+      "noir_key": "elixir_plug",
+      "path": "sources/elixir/plug/detect.yml"
+    },
+    {
+      "id": "noir.erlang.cowboy.detect",
+      "language": "erlang",
+      "framework": "cowboy",
+      "noir_key": "erlang_cowboy",
+      "path": "sources/erlang/cowboy/detect.yml"
+    },
+    {
+      "id": "noir.erlang.elli.detect",
+      "language": "erlang",
+      "framework": "elli",
+      "noir_key": "erlang_elli",
+      "path": "sources/erlang/elli/detect.yml"
+    },
+    {
+      "id": "noir.fsharp.fs-giraffe.detect",
+      "language": "fsharp",
+      "framework": "fs-giraffe",
+      "noir_key": "fs_giraffe",
+      "path": "sources/fsharp/fs-giraffe/detect.yml"
+    },
+    {
+      "id": "noir.gleam.wisp.detect",
+      "language": "gleam",
+      "framework": "wisp",
+      "noir_key": "gleam_wisp",
+      "path": "sources/gleam/wisp/detect.yml"
+    },
+    {
+      "id": "noir.go.beego.detect",
+      "language": "go",
+      "framework": "beego",
+      "noir_key": "go_beego",
+      "path": "sources/go/beego/detect.yml"
+    },
+    {
+      "id": "noir.go.chi.detect",
+      "language": "go",
+      "framework": "chi",
+      "noir_key": "go_chi",
+      "path": "sources/go/chi/detect.yml"
+    },
+    {
+      "id": "noir.go.cli.detect",
+      "language": "go",
+      "framework": "cli",
+      "noir_key": "go_cli",
+      "path": "sources/go/cli/detect.yml"
+    },
+    {
+      "id": "noir.go.connect-rpc.detect",
+      "language": "go",
+      "framework": "connect-rpc",
+      "noir_key": "go_connect_rpc",
+      "path": "sources/go/connect-rpc/detect.yml"
+    },
+    {
+      "id": "noir.go.mcp.detect",
+      "language": "go",
+      "framework": "mcp",
+      "noir_key": "go_mcp",
+      "path": "sources/go/mcp/detect.yml"
+    },
+    {
+      "id": "noir.go.echo.detect",
+      "language": "go",
+      "framework": "echo",
+      "noir_key": "go_echo",
+      "path": "sources/go/echo/detect.yml"
+    },
+    {
+      "id": "noir.go.encore.detect",
+      "language": "go",
+      "framework": "encore",
+      "noir_key": "go_encore",
+      "path": "sources/go/encore/detect.yml"
+    },
+    {
+      "id": "noir.go.fasthttp.detect",
+      "language": "go",
+      "framework": "fasthttp",
+      "noir_key": "go_fasthttp",
+      "path": "sources/go/fasthttp/detect.yml"
+    },
+    {
+      "id": "noir.go.fiber.detect",
+      "language": "go",
+      "framework": "fiber",
+      "noir_key": "go_fiber",
+      "path": "sources/go/fiber/detect.yml"
+    },
+    {
+      "id": "noir.go.gf.detect",
+      "language": "go",
+      "framework": "gf",
+      "noir_key": "go_gf",
+      "path": "sources/go/gf/detect.yml"
+    },
+    {
+      "id": "noir.go.gin.detect",
+      "language": "go",
+      "framework": "gin",
+      "noir_key": "go_gin",
+      "path": "sources/go/gin/detect.yml"
+    },
+    {
+      "id": "noir.go.restful.detect",
+      "language": "go",
+      "framework": "restful",
+      "noir_key": "go_restful",
+      "path": "sources/go/restful/detect.yml"
+    },
+    {
+      "id": "noir.go.gozero.detect",
+      "language": "go",
+      "framework": "gozero",
+      "noir_key": "go_gozero",
+      "path": "sources/go/gozero/detect.yml"
+    },
+    {
+      "id": "noir.go.goyave.detect",
+      "language": "go",
+      "framework": "goyave",
+      "noir_key": "go_goyave",
+      "path": "sources/go/goyave/detect.yml"
+    },
+    {
+      "id": "noir.go.hertz.detect",
+      "language": "go",
+      "framework": "hertz",
+      "noir_key": "go_hertz",
+      "path": "sources/go/hertz/detect.yml"
+    },
+    {
+      "id": "noir.go.http.detect",
+      "language": "go",
+      "framework": "http",
+      "noir_key": "go_http",
+      "path": "sources/go/http/detect.yml"
+    },
+    {
+      "id": "noir.go.httprouter.detect",
+      "language": "go",
+      "framework": "httprouter",
+      "noir_key": "go_httprouter",
+      "path": "sources/go/httprouter/detect.yml"
+    },
+    {
+      "id": "noir.go.huma.detect",
+      "language": "go",
+      "framework": "huma",
+      "noir_key": "go_huma",
+      "path": "sources/go/huma/detect.yml"
+    },
+    {
+      "id": "noir.go.iris.detect",
+      "language": "go",
+      "framework": "iris",
+      "noir_key": "go_iris",
+      "path": "sources/go/iris/detect.yml"
+    },
+    {
+      "id": "noir.go.kratos.detect",
+      "language": "go",
+      "framework": "kratos",
+      "noir_key": "go_kratos",
+      "path": "sources/go/kratos/detect.yml"
+    },
+    {
+      "id": "noir.go.mux.detect",
+      "language": "go",
+      "framework": "mux",
+      "noir_key": "go_mux",
+      "path": "sources/go/mux/detect.yml"
+    },
+    {
+      "id": "noir.go.pocketbase.detect",
+      "language": "go",
+      "framework": "pocketbase",
+      "noir_key": "go_pocketbase",
+      "path": "sources/go/pocketbase/detect.yml"
+    },
+    {
+      "id": "noir.go.revel.detect",
+      "language": "go",
+      "framework": "revel",
+      "noir_key": "go_revel",
+      "path": "sources/go/revel/detect.yml"
+    },
+    {
+      "id": "noir.go.messaging.detect",
+      "language": "go",
+      "framework": "messaging",
+      "noir_key": "go_messaging",
+      "path": "sources/go/messaging/detect.yml"
+    },
+    {
+      "id": "noir.groovy.cli.detect",
+      "language": "groovy",
+      "framework": "cli",
+      "noir_key": "groovy_cli",
+      "path": "sources/groovy/cli/detect.yml"
+    },
+    {
+      "id": "noir.haskell.cli.detect",
+      "language": "haskell",
+      "framework": "cli",
+      "noir_key": "haskell_cli",
+      "path": "sources/haskell/cli/detect.yml"
+    },
+    {
+      "id": "noir.haskell.scotty.detect",
+      "language": "haskell",
+      "framework": "scotty",
+      "noir_key": "haskell_scotty",
+      "path": "sources/haskell/scotty/detect.yml"
+    },
+    {
+      "id": "noir.haskell.servant.detect",
+      "language": "haskell",
+      "framework": "servant",
+      "noir_key": "haskell_servant",
+      "path": "sources/haskell/servant/detect.yml"
+    },
+    {
+      "id": "noir.haskell.yesod.detect",
+      "language": "haskell",
+      "framework": "yesod",
+      "noir_key": "haskell_yesod",
+      "path": "sources/haskell/yesod/detect.yml"
+    },
+    {
+      "id": "noir.java.armeria.detect",
+      "language": "java",
+      "framework": "armeria",
+      "noir_key": "java_armeria",
+      "path": "sources/java/armeria/detect.yml"
+    },
+    {
+      "id": "noir.java.cli.detect",
+      "language": "java",
+      "framework": "cli",
+      "noir_key": "java_cli",
+      "path": "sources/java/cli/detect.yml"
+    },
+    {
+      "id": "noir.java.dropwizard.detect",
+      "language": "java",
+      "framework": "dropwizard",
+      "noir_key": "java_dropwizard",
+      "path": "sources/java/dropwizard/detect.yml"
+    },
+    {
+      "id": "noir.java.spring-messaging.detect",
+      "language": "java",
+      "framework": "spring-messaging",
+      "noir_key": "java_spring_messaging",
+      "path": "sources/java/spring-messaging/detect.yml"
+    },
+    {
+      "id": "noir.java.helidon-mp.detect",
+      "language": "java",
+      "framework": "helidon-mp",
+      "noir_key": "java_helidon_mp",
+      "path": "sources/java/helidon-mp/detect.yml"
+    },
+    {
+      "id": "noir.java.helidon-se.detect",
+      "language": "java",
+      "framework": "helidon-se",
+      "noir_key": "java_helidon_se",
+      "path": "sources/java/helidon-se/detect.yml"
+    },
+    {
+      "id": "noir.java.httpserver.detect",
+      "language": "java",
+      "framework": "httpserver",
+      "noir_key": "java_httpserver",
+      "path": "sources/java/httpserver/detect.yml"
+    },
+    {
+      "id": "noir.java.javalin.detect",
+      "language": "java",
+      "framework": "javalin",
+      "noir_key": "java_javalin",
+      "path": "sources/java/javalin/detect.yml"
+    },
+    {
+      "id": "noir.java.micronaut.detect",
+      "language": "java",
+      "framework": "micronaut",
+      "noir_key": "java_micronaut",
+      "path": "sources/java/micronaut/detect.yml"
+    },
+    {
+      "id": "noir.java.play.detect",
+      "language": "java",
+      "framework": "play",
+      "noir_key": "java_play",
+      "path": "sources/java/play/detect.yml"
+    },
+    {
+      "id": "noir.java.quarkus.detect",
+      "language": "java",
+      "framework": "quarkus",
+      "noir_key": "java_quarkus",
+      "path": "sources/java/quarkus/detect.yml"
+    },
+    {
+      "id": "noir.java.spark.detect",
+      "language": "java",
+      "framework": "spark",
+      "noir_key": "java_spark",
+      "path": "sources/java/spark/detect.yml"
+    },
+    {
+      "id": "noir.java.spring.detect",
+      "language": "java",
+      "framework": "spring",
+      "noir_key": "java_spring",
+      "path": "sources/java/spring/detect.yml"
+    },
+    {
+      "id": "noir.java.spring-data-rest.detect",
+      "language": "java",
+      "framework": "spring-data-rest",
+      "noir_key": "java_spring_data_rest",
+      "path": "sources/java/spring-data-rest/detect.yml"
+    },
+    {
+      "id": "noir.java.struts2.detect",
+      "language": "java",
+      "framework": "struts2",
+      "noir_key": "java_struts2",
+      "path": "sources/java/struts2/detect.yml"
+    },
+    {
+      "id": "noir.java.vaadin.detect",
+      "language": "java",
+      "framework": "vaadin",
+      "noir_key": "java_vaadin",
+      "path": "sources/java/vaadin/detect.yml"
+    },
+    {
+      "id": "noir.java.vertx.detect",
+      "language": "java",
+      "framework": "vertx",
+      "noir_key": "java_vertx",
+      "path": "sources/java/vertx/detect.yml"
+    },
+    {
+      "id": "noir.java.wicket.detect",
+      "language": "java",
+      "framework": "wicket",
+      "noir_key": "java_wicket",
+      "path": "sources/java/wicket/detect.yml"
+    },
+    {
+      "id": "noir.java.mcp.detect",
+      "language": "java",
+      "framework": "mcp",
+      "noir_key": "java_mcp",
+      "path": "sources/java/mcp/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-adonisjs.detect",
+      "language": "javascript",
+      "framework": "js-adonisjs",
+      "noir_key": "js_adonisjs",
+      "path": "sources/javascript/js-adonisjs/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-apollo.detect",
+      "language": "javascript",
+      "framework": "js-apollo",
+      "noir_key": "js_apollo",
+      "path": "sources/javascript/js-apollo/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-astro.detect",
+      "language": "javascript",
+      "framework": "js-astro",
+      "noir_key": "js_astro",
+      "path": "sources/javascript/js-astro/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-bun.detect",
+      "language": "javascript",
+      "framework": "js-bun",
+      "noir_key": "js_bun",
+      "path": "sources/javascript/js-bun/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-cli.detect",
+      "language": "javascript",
+      "framework": "js-cli",
+      "noir_key": "js_cli",
+      "path": "sources/javascript/js-cli/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-convex.detect",
+      "language": "javascript",
+      "framework": "js-convex",
+      "noir_key": "js_convex",
+      "path": "sources/javascript/js-convex/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-deno.detect",
+      "language": "javascript",
+      "framework": "js-deno",
+      "noir_key": "js_deno",
+      "path": "sources/javascript/js-deno/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-egg.detect",
+      "language": "javascript",
+      "framework": "js-egg",
+      "noir_key": "js_egg",
+      "path": "sources/javascript/js-egg/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-express.detect",
+      "language": "javascript",
+      "framework": "js-express",
+      "noir_key": "js_express",
+      "path": "sources/javascript/js-express/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-fastify.detect",
+      "language": "javascript",
+      "framework": "js-fastify",
+      "noir_key": "js_fastify",
+      "path": "sources/javascript/js-fastify/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-feathers.detect",
+      "language": "javascript",
+      "framework": "js-feathers",
+      "noir_key": "js_feathers",
+      "path": "sources/javascript/js-feathers/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-firebase-functions.detect",
+      "language": "javascript",
+      "framework": "js-firebase-functions",
+      "noir_key": "js_firebase_functions",
+      "path": "sources/javascript/js-firebase-functions/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-fresh.detect",
+      "language": "javascript",
+      "framework": "js-fresh",
+      "noir_key": "js_fresh",
+      "path": "sources/javascript/js-fresh/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-graphql-yoga.detect",
+      "language": "javascript",
+      "framework": "js-graphql-yoga",
+      "noir_key": "js_graphql_yoga",
+      "path": "sources/javascript/js-graphql-yoga/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-hono.detect",
+      "language": "javascript",
+      "framework": "js-hono",
+      "noir_key": "js_hono",
+      "path": "sources/javascript/js-hono/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-honox.detect",
+      "language": "javascript",
+      "framework": "js-honox",
+      "noir_key": "js_honox",
+      "path": "sources/javascript/js-honox/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-http.detect",
+      "language": "javascript",
+      "framework": "js-http",
+      "noir_key": "js_http",
+      "path": "sources/javascript/js-http/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-koa.detect",
+      "language": "javascript",
+      "framework": "js-koa",
+      "noir_key": "js_koa",
+      "path": "sources/javascript/js-koa/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-mcp.detect",
+      "language": "javascript",
+      "framework": "js-mcp",
+      "noir_key": "js_mcp",
+      "path": "sources/javascript/js-mcp/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-moleculer.detect",
+      "language": "javascript",
+      "framework": "js-moleculer",
+      "noir_key": "js_moleculer",
+      "path": "sources/javascript/js-moleculer/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-nestjs.detect",
+      "language": "javascript",
+      "framework": "js-nestjs",
+      "noir_key": "js_nestjs",
+      "path": "sources/javascript/js-nestjs/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-nitro.detect",
+      "language": "javascript",
+      "framework": "js-nitro",
+      "noir_key": "js_nitro",
+      "path": "sources/javascript/js-nitro/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-nuxtjs.detect",
+      "language": "javascript",
+      "framework": "js-nuxtjs",
+      "noir_key": "js_nuxtjs",
+      "path": "sources/javascript/js-nuxtjs/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-oak.detect",
+      "language": "javascript",
+      "framework": "js-oak",
+      "noir_key": "js_oak",
+      "path": "sources/javascript/js-oak/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-qwik-city.detect",
+      "language": "javascript",
+      "framework": "js-qwik-city",
+      "noir_key": "js_qwik_city",
+      "path": "sources/javascript/js-qwik-city/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-restify.detect",
+      "language": "javascript",
+      "framework": "js-restify",
+      "noir_key": "js_restify",
+      "path": "sources/javascript/js-restify/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-sails.detect",
+      "language": "javascript",
+      "framework": "js-sails",
+      "noir_key": "js_sails",
+      "path": "sources/javascript/js-sails/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-socketio.detect",
+      "language": "javascript",
+      "framework": "js-socketio",
+      "noir_key": "js_socketio",
+      "path": "sources/javascript/js-socketio/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-solidstart.detect",
+      "language": "javascript",
+      "framework": "js-solidstart",
+      "noir_key": "js_solidstart",
+      "path": "sources/javascript/js-solidstart/detect.yml"
+    },
+    {
+      "id": "noir.javascript.js-bullmq.detect",
+      "language": "javascript",
+      "framework": "js-bullmq",
+      "noir_key": "js_bullmq",
+      "path": "sources/javascript/js-bullmq/detect.yml"
+    },
+    {
+      "id": "noir.kotlin.cli.detect",
+      "language": "kotlin",
+      "framework": "cli",
+      "noir_key": "kotlin_cli",
+      "path": "sources/kotlin/cli/detect.yml"
+    },
+    {
+      "id": "noir.kotlin.http4k.detect",
+      "language": "kotlin",
+      "framework": "http4k",
+      "noir_key": "kotlin_http4k",
+      "path": "sources/kotlin/http4k/detect.yml"
+    },
+    {
+      "id": "noir.kotlin.ktor.detect",
+      "language": "kotlin",
+      "framework": "ktor",
+      "noir_key": "kotlin_ktor",
+      "path": "sources/kotlin/ktor/detect.yml"
+    },
+    {
+      "id": "noir.kotlin.spring.detect",
+      "language": "kotlin",
+      "framework": "spring",
+      "noir_key": "kotlin_spring",
+      "path": "sources/kotlin/spring/detect.yml"
+    },
+    {
+      "id": "noir.kotlin.mcp.detect",
+      "language": "kotlin",
+      "framework": "mcp",
+      "noir_key": "kotlin_mcp",
+      "path": "sources/kotlin/mcp/detect.yml"
+    },
+    {
+      "id": "noir.lua.cli.detect",
+      "language": "lua",
+      "framework": "cli",
+      "noir_key": "lua_cli",
+      "path": "sources/lua/cli/detect.yml"
+    },
+    {
+      "id": "noir.lua.lapis.detect",
+      "language": "lua",
+      "framework": "lapis",
+      "noir_key": "lua_lapis",
+      "path": "sources/lua/lapis/detect.yml"
+    },
+    {
+      "id": "noir.lua.lor.detect",
+      "language": "lua",
+      "framework": "lor",
+      "noir_key": "lua_lor",
+      "path": "sources/lua/lor/detect.yml"
+    },
+    {
+      "id": "noir.perl.catalyst.detect",
+      "language": "perl",
+      "framework": "catalyst",
+      "noir_key": "perl_catalyst",
+      "path": "sources/perl/catalyst/detect.yml"
+    },
+    {
+      "id": "noir.perl.cli.detect",
+      "language": "perl",
+      "framework": "cli",
+      "noir_key": "perl_cli",
+      "path": "sources/perl/cli/detect.yml"
+    },
+    {
+      "id": "noir.perl.dancer2.detect",
+      "language": "perl",
+      "framework": "dancer2",
+      "noir_key": "perl_dancer2",
+      "path": "sources/perl/dancer2/detect.yml"
+    },
+    {
+      "id": "noir.perl.mojolicious.detect",
+      "language": "perl",
+      "framework": "mojolicious",
+      "noir_key": "perl_mojolicious",
+      "path": "sources/perl/mojolicious/detect.yml"
+    },
+    {
+      "id": "noir.php.api-platform.detect",
+      "language": "php",
+      "framework": "api-platform",
+      "noir_key": "php_api_platform",
+      "path": "sources/php/api-platform/detect.yml"
+    },
+    {
+      "id": "noir.php.cakephp.detect",
+      "language": "php",
+      "framework": "cakephp",
+      "noir_key": "php_cakephp",
+      "path": "sources/php/cakephp/detect.yml"
+    },
+    {
+      "id": "noir.php.cli.detect",
+      "language": "php",
+      "framework": "cli",
+      "noir_key": "php_cli",
+      "path": "sources/php/cli/detect.yml"
+    },
+    {
+      "id": "noir.php.codeigniter.detect",
+      "language": "php",
+      "framework": "codeigniter",
+      "noir_key": "php_codeigniter",
+      "path": "sources/php/codeigniter/detect.yml"
+    },
+    {
+      "id": "noir.php.drupal.detect",
+      "language": "php",
+      "framework": "drupal",
+      "noir_key": "php_drupal",
+      "path": "sources/php/drupal/detect.yml"
+    },
+    {
+      "id": "noir.php.folio.detect",
+      "language": "php",
+      "framework": "folio",
+      "noir_key": "php_folio",
+      "path": "sources/php/folio/detect.yml"
+    },
+    {
+      "id": "noir.php.hyperf.detect",
+      "language": "php",
+      "framework": "hyperf",
+      "noir_key": "php_hyperf",
+      "path": "sources/php/hyperf/detect.yml"
+    },
+    {
+      "id": "noir.php.laminas.detect",
+      "language": "php",
+      "framework": "laminas",
+      "noir_key": "php_laminas",
+      "path": "sources/php/laminas/detect.yml"
+    },
+    {
+      "id": "noir.php.livewire.detect",
+      "language": "php",
+      "framework": "livewire",
+      "noir_key": "php_livewire",
+      "path": "sources/php/livewire/detect.yml"
+    },
+    {
+      "id": "noir.php.lumen.detect",
+      "language": "php",
+      "framework": "lumen",
+      "noir_key": "php_lumen",
+      "path": "sources/php/lumen/detect.yml"
+    },
+    {
+      "id": "noir.php.mautic.detect",
+      "language": "php",
+      "framework": "mautic",
+      "noir_key": "php_mautic",
+      "path": "sources/php/mautic/detect.yml"
+    },
+    {
+      "id": "noir.php.nextcloud.detect",
+      "language": "php",
+      "framework": "nextcloud",
+      "noir_key": "php_nextcloud",
+      "path": "sources/php/nextcloud/detect.yml"
+    },
+    {
+      "id": "noir.php.phalcon.detect",
+      "language": "php",
+      "framework": "phalcon",
+      "noir_key": "php_phalcon",
+      "path": "sources/php/phalcon/detect.yml"
+    },
+    {
+      "id": "noir.php.pure.detect",
+      "language": "php",
+      "framework": "pure",
+      "noir_key": "php_pure",
+      "path": "sources/php/pure/detect.yml"
+    },
+    {
+      "id": "noir.php.slim.detect",
+      "language": "php",
+      "framework": "slim",
+      "noir_key": "php_slim",
+      "path": "sources/php/slim/detect.yml"
+    },
+    {
+      "id": "noir.php.symfony.detect",
+      "language": "php",
+      "framework": "symfony",
+      "noir_key": "php_symfony",
+      "path": "sources/php/symfony/detect.yml"
+    },
+    {
+      "id": "noir.php.thinkphp.detect",
+      "language": "php",
+      "framework": "thinkphp",
+      "noir_key": "php_thinkphp",
+      "path": "sources/php/thinkphp/detect.yml"
+    },
+    {
+      "id": "noir.python.aiohttp.detect",
+      "language": "python",
+      "framework": "aiohttp",
+      "noir_key": "python_aiohttp",
+      "path": "sources/python/aiohttp/detect.yml"
+    },
+    {
+      "id": "noir.python.aws-lambda-powertools.detect",
+      "language": "python",
+      "framework": "aws-lambda-powertools",
+      "noir_key": "python_aws_lambda_powertools",
+      "path": "sources/python/aws-lambda-powertools/detect.yml"
+    },
+    {
+      "id": "noir.python.bottle.detect",
+      "language": "python",
+      "framework": "bottle",
+      "noir_key": "python_bottle",
+      "path": "sources/python/bottle/detect.yml"
+    },
+    {
+      "id": "noir.python.chalice.detect",
+      "language": "python",
+      "framework": "chalice",
+      "noir_key": "python_chalice",
+      "path": "sources/python/chalice/detect.yml"
+    },
+    {
+      "id": "noir.python.cherrypy.detect",
+      "language": "python",
+      "framework": "cherrypy",
+      "noir_key": "python_cherrypy",
+      "path": "sources/python/cherrypy/detect.yml"
+    },
+    {
+      "id": "noir.python.cli.detect",
+      "language": "python",
+      "framework": "cli",
+      "noir_key": "python_cli",
+      "path": "sources/python/cli/detect.yml"
+    },
+    {
+      "id": "noir.python.connexion.detect",
+      "language": "python",
+      "framework": "connexion",
+      "noir_key": "python_connexion",
+      "path": "sources/python/connexion/detect.yml"
+    },
+    {
+      "id": "noir.python.django.detect",
+      "language": "python",
+      "framework": "django",
+      "noir_key": "python_django",
+      "path": "sources/python/django/detect.yml"
+    },
+    {
+      "id": "noir.python.django-ninja.detect",
+      "language": "python",
+      "framework": "django-ninja",
+      "noir_key": "python_django_ninja",
+      "path": "sources/python/django-ninja/detect.yml"
+    },
+    {
+      "id": "noir.python.falcon.detect",
+      "language": "python",
+      "framework": "falcon",
+      "noir_key": "python_falcon",
+      "path": "sources/python/falcon/detect.yml"
+    },
+    {
+      "id": "noir.python.fastapi.detect",
+      "language": "python",
+      "framework": "fastapi",
+      "noir_key": "python_fastapi",
+      "path": "sources/python/fastapi/detect.yml"
+    },
+    {
+      "id": "noir.python.fasthtml.detect",
+      "language": "python",
+      "framework": "fasthtml",
+      "noir_key": "python_fasthtml",
+      "path": "sources/python/fasthtml/detect.yml"
+    },
+    {
+      "id": "noir.python.fastmcp.detect",
+      "language": "python",
+      "framework": "fastmcp",
+      "noir_key": "python_fastmcp",
+      "path": "sources/python/fastmcp/detect.yml"
+    },
+    {
+      "id": "noir.python.mcp.detect",
+      "language": "python",
+      "framework": "mcp",
+      "noir_key": "python_mcp",
+      "path": "sources/python/mcp/detect.yml"
+    },
+    {
+      "id": "noir.python.flask.detect",
+      "language": "python",
+      "framework": "flask",
+      "noir_key": "python_flask",
+      "path": "sources/python/flask/detect.yml"
+    },
+    {
+      "id": "noir.python.frappe.detect",
+      "language": "python",
+      "framework": "frappe",
+      "noir_key": "python_frappe",
+      "path": "sources/python/frappe/detect.yml"
+    },
+    {
+      "id": "noir.python.graphene.detect",
+      "language": "python",
+      "framework": "graphene",
+      "noir_key": "python_graphene",
+      "path": "sources/python/graphene/detect.yml"
+    },
+    {
+      "id": "noir.python.http-server.detect",
+      "language": "python",
+      "framework": "http-server",
+      "noir_key": "python_http_server",
+      "path": "sources/python/http-server/detect.yml"
+    },
+    {
+      "id": "noir.python.litestar.detect",
+      "language": "python",
+      "framework": "litestar",
+      "noir_key": "python_litestar",
+      "path": "sources/python/litestar/detect.yml"
+    },
+    {
+      "id": "noir.python.masonite.detect",
+      "language": "python",
+      "framework": "masonite",
+      "noir_key": "python_masonite",
+      "path": "sources/python/masonite/detect.yml"
+    },
+    {
+      "id": "noir.python.odoo.detect",
+      "language": "python",
+      "framework": "odoo",
+      "noir_key": "python_odoo",
+      "path": "sources/python/odoo/detect.yml"
+    },
+    {
+      "id": "noir.python.pyramid.detect",
+      "language": "python",
+      "framework": "pyramid",
+      "noir_key": "python_pyramid",
+      "path": "sources/python/pyramid/detect.yml"
+    },
+    {
+      "id": "noir.python.quart.detect",
+      "language": "python",
+      "framework": "quart",
+      "noir_key": "python_quart",
+      "path": "sources/python/quart/detect.yml"
+    },
+    {
+      "id": "noir.python.robyn.detect",
+      "language": "python",
+      "framework": "robyn",
+      "noir_key": "python_robyn",
+      "path": "sources/python/robyn/detect.yml"
+    },
+    {
+      "id": "noir.python.sanic.detect",
+      "language": "python",
+      "framework": "sanic",
+      "noir_key": "python_sanic",
+      "path": "sources/python/sanic/detect.yml"
+    },
+    {
+      "id": "noir.python.starlette.detect",
+      "language": "python",
+      "framework": "starlette",
+      "noir_key": "python_starlette",
+      "path": "sources/python/starlette/detect.yml"
+    },
+    {
+      "id": "noir.python.strawberry.detect",
+      "language": "python",
+      "framework": "strawberry",
+      "noir_key": "python_strawberry",
+      "path": "sources/python/strawberry/detect.yml"
+    },
+    {
+      "id": "noir.python.tornado.detect",
+      "language": "python",
+      "framework": "tornado",
+      "noir_key": "python_tornado",
+      "path": "sources/python/tornado/detect.yml"
+    },
+    {
+      "id": "noir.python.celery.detect",
+      "language": "python",
+      "framework": "celery",
+      "noir_key": "python_celery",
+      "path": "sources/python/celery/detect.yml"
+    },
+    {
+      "id": "noir.r.plumber.detect",
+      "language": "r",
+      "framework": "plumber",
+      "noir_key": "r_plumber",
+      "path": "sources/r/plumber/detect.yml"
+    },
+    {
+      "id": "noir.ruby.actioncable.detect",
+      "language": "ruby",
+      "framework": "actioncable",
+      "noir_key": "ruby_actioncable",
+      "path": "sources/ruby/actioncable/detect.yml"
+    },
+    {
+      "id": "noir.ruby.cli.detect",
+      "language": "ruby",
+      "framework": "cli",
+      "noir_key": "ruby_cli",
+      "path": "sources/ruby/cli/detect.yml"
+    },
+    {
+      "id": "noir.ruby.grape.detect",
+      "language": "ruby",
+      "framework": "grape",
+      "noir_key": "ruby_grape",
+      "path": "sources/ruby/grape/detect.yml"
+    },
+    {
+      "id": "noir.ruby.graphql.detect",
+      "language": "ruby",
+      "framework": "graphql",
+      "noir_key": "ruby_graphql",
+      "path": "sources/ruby/graphql/detect.yml"
+    },
+    {
+      "id": "noir.ruby.hanami.detect",
+      "language": "ruby",
+      "framework": "hanami",
+      "noir_key": "ruby_hanami",
+      "path": "sources/ruby/hanami/detect.yml"
+    },
+    {
+      "id": "noir.ruby.padrino.detect",
+      "language": "ruby",
+      "framework": "padrino",
+      "noir_key": "ruby_padrino",
+      "path": "sources/ruby/padrino/detect.yml"
+    },
+    {
+      "id": "noir.ruby.rails.detect",
+      "language": "ruby",
+      "framework": "rails",
+      "noir_key": "ruby_rails",
+      "path": "sources/ruby/rails/detect.yml"
+    },
+    {
+      "id": "noir.ruby.roda.detect",
+      "language": "ruby",
+      "framework": "roda",
+      "noir_key": "ruby_roda",
+      "path": "sources/ruby/roda/detect.yml"
+    },
+    {
+      "id": "noir.ruby.sinatra.detect",
+      "language": "ruby",
+      "framework": "sinatra",
+      "noir_key": "ruby_sinatra",
+      "path": "sources/ruby/sinatra/detect.yml"
+    },
+    {
+      "id": "noir.ruby.webrick.detect",
+      "language": "ruby",
+      "framework": "webrick",
+      "noir_key": "ruby_webrick",
+      "path": "sources/ruby/webrick/detect.yml"
+    },
+    {
+      "id": "noir.ruby.sidekiq.detect",
+      "language": "ruby",
+      "framework": "sidekiq",
+      "noir_key": "ruby_sidekiq",
+      "path": "sources/ruby/sidekiq/detect.yml"
+    },
+    {
+      "id": "noir.rust.actix-web.detect",
+      "language": "rust",
+      "framework": "actix-web",
+      "noir_key": "rust_actix_web",
+      "path": "sources/rust/actix-web/detect.yml"
+    },
+    {
+      "id": "noir.rust.axum.detect",
+      "language": "rust",
+      "framework": "axum",
+      "noir_key": "rust_axum",
+      "path": "sources/rust/axum/detect.yml"
+    },
+    {
+      "id": "noir.rust.cli.detect",
+      "language": "rust",
+      "framework": "cli",
+      "noir_key": "rust_cli",
+      "path": "sources/rust/cli/detect.yml"
+    },
+    {
+      "id": "noir.rust.dioxus.detect",
+      "language": "rust",
+      "framework": "dioxus",
+      "noir_key": "rust_dioxus",
+      "path": "sources/rust/dioxus/detect.yml"
+    },
+    {
+      "id": "noir.rust.gotham.detect",
+      "language": "rust",
+      "framework": "gotham",
+      "noir_key": "rust_gotham",
+      "path": "sources/rust/gotham/detect.yml"
+    },
+    {
+      "id": "noir.rust.leptos.detect",
+      "language": "rust",
+      "framework": "leptos",
+      "noir_key": "rust_leptos",
+      "path": "sources/rust/leptos/detect.yml"
+    },
+    {
+      "id": "noir.rust.loco.detect",
+      "language": "rust",
+      "framework": "loco",
+      "noir_key": "rust_loco",
+      "path": "sources/rust/loco/detect.yml"
+    },
+    {
+      "id": "noir.rust.ntex.detect",
+      "language": "rust",
+      "framework": "ntex",
+      "noir_key": "rust_ntex",
+      "path": "sources/rust/ntex/detect.yml"
+    },
+    {
+      "id": "noir.rust.poem.detect",
+      "language": "rust",
+      "framework": "poem",
+      "noir_key": "rust_poem",
+      "path": "sources/rust/poem/detect.yml"
+    },
+    {
+      "id": "noir.rust.rocket.detect",
+      "language": "rust",
+      "framework": "rocket",
+      "noir_key": "rust_rocket",
+      "path": "sources/rust/rocket/detect.yml"
+    },
+    {
+      "id": "noir.rust.rwf.detect",
+      "language": "rust",
+      "framework": "rwf",
+      "noir_key": "rust_rwf",
+      "path": "sources/rust/rwf/detect.yml"
+    },
+    {
+      "id": "noir.rust.salvo.detect",
+      "language": "rust",
+      "framework": "salvo",
+      "noir_key": "rust_salvo",
+      "path": "sources/rust/salvo/detect.yml"
+    },
+    {
+      "id": "noir.rust.tide.detect",
+      "language": "rust",
+      "framework": "tide",
+      "noir_key": "rust_tide",
+      "path": "sources/rust/tide/detect.yml"
+    },
+    {
+      "id": "noir.rust.warp.detect",
+      "language": "rust",
+      "framework": "warp",
+      "noir_key": "rust_warp",
+      "path": "sources/rust/warp/detect.yml"
+    },
+    {
+      "id": "noir.rust.mcp.detect",
+      "language": "rust",
+      "framework": "mcp",
+      "noir_key": "rust_mcp",
+      "path": "sources/rust/mcp/detect.yml"
+    },
+    {
+      "id": "noir.scala.akka.detect",
+      "language": "scala",
+      "framework": "akka",
+      "noir_key": "scala_akka",
+      "path": "sources/scala/akka/detect.yml"
+    },
+    {
+      "id": "noir.scala.cli.detect",
+      "language": "scala",
+      "framework": "cli",
+      "noir_key": "scala_cli",
+      "path": "sources/scala/cli/detect.yml"
+    },
+    {
+      "id": "noir.scala.finatra.detect",
+      "language": "scala",
+      "framework": "finatra",
+      "noir_key": "scala_finatra",
+      "path": "sources/scala/finatra/detect.yml"
+    },
+    {
+      "id": "noir.scala.http4s.detect",
+      "language": "scala",
+      "framework": "http4s",
+      "noir_key": "scala_http4s",
+      "path": "sources/scala/http4s/detect.yml"
+    },
+    {
+      "id": "noir.scala.play.detect",
+      "language": "scala",
+      "framework": "play",
+      "noir_key": "scala_play",
+      "path": "sources/scala/play/detect.yml"
+    },
+    {
+      "id": "noir.scala.scalatra.detect",
+      "language": "scala",
+      "framework": "scalatra",
+      "noir_key": "scala_scalatra",
+      "path": "sources/scala/scalatra/detect.yml"
+    },
+    {
+      "id": "noir.scala.tapir.detect",
+      "language": "scala",
+      "framework": "tapir",
+      "noir_key": "scala_tapir",
+      "path": "sources/scala/tapir/detect.yml"
+    },
+    {
+      "id": "noir.scala.zio-http.detect",
+      "language": "scala",
+      "framework": "zio-http",
+      "noir_key": "scala_zio_http",
+      "path": "sources/scala/zio-http/detect.yml"
+    },
+    {
+      "id": "noir.swift.cli.detect",
+      "language": "swift",
+      "framework": "cli",
+      "noir_key": "swift_cli",
+      "path": "sources/swift/cli/detect.yml"
+    },
+    {
+      "id": "noir.swift.hummingbird.detect",
+      "language": "swift",
+      "framework": "hummingbird",
+      "noir_key": "swift_hummingbird",
+      "path": "sources/swift/hummingbird/detect.yml"
+    },
+    {
+      "id": "noir.swift.kitura.detect",
+      "language": "swift",
+      "framework": "kitura",
+      "noir_key": "swift_kitura",
+      "path": "sources/swift/kitura/detect.yml"
+    },
+    {
+      "id": "noir.swift.vapor.detect",
+      "language": "swift",
+      "framework": "vapor",
+      "noir_key": "swift_vapor",
+      "path": "sources/swift/vapor/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-effect.detect",
+      "language": "typescript",
+      "framework": "ts-effect",
+      "noir_key": "ts_effect",
+      "path": "sources/typescript/ts-effect/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-encore.detect",
+      "language": "typescript",
+      "framework": "ts-encore",
+      "noir_key": "ts_encore",
+      "path": "sources/typescript/ts-encore/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-inversify.detect",
+      "language": "typescript",
+      "framework": "ts-inversify",
+      "noir_key": "ts_inversify",
+      "path": "sources/typescript/ts-inversify/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-loopback.detect",
+      "language": "typescript",
+      "framework": "ts-loopback",
+      "noir_key": "ts_loopback",
+      "path": "sources/typescript/ts-loopback/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-midway.detect",
+      "language": "typescript",
+      "framework": "ts-midway",
+      "noir_key": "ts_midway",
+      "path": "sources/typescript/ts-midway/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-n8n.detect",
+      "language": "typescript",
+      "framework": "ts-n8n",
+      "noir_key": "ts_n8n",
+      "path": "sources/typescript/ts-n8n/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-nestjs.detect",
+      "language": "typescript",
+      "framework": "ts-nestjs",
+      "noir_key": "ts_nestjs",
+      "path": "sources/typescript/ts-nestjs/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-orpc.detect",
+      "language": "typescript",
+      "framework": "ts-orpc",
+      "noir_key": "ts_orpc",
+      "path": "sources/typescript/ts-orpc/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-routing-controllers.detect",
+      "language": "typescript",
+      "framework": "ts-routing-controllers",
+      "noir_key": "ts_routing_controllers",
+      "path": "sources/typescript/ts-routing-controllers/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-trpc.detect",
+      "language": "typescript",
+      "framework": "ts-trpc",
+      "noir_key": "ts_trpc",
+      "path": "sources/typescript/ts-trpc/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-tanstack-router.detect",
+      "language": "typescript",
+      "framework": "ts-tanstack-router",
+      "noir_key": "ts_tanstack_router",
+      "path": "sources/typescript/ts-tanstack-router/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-tsrest.detect",
+      "language": "typescript",
+      "framework": "ts-tsrest",
+      "noir_key": "ts_tsrest",
+      "path": "sources/typescript/ts-tsrest/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-tsed.detect",
+      "language": "typescript",
+      "framework": "ts-tsed",
+      "noir_key": "ts_tsed",
+      "path": "sources/typescript/ts-tsed/detect.yml"
+    },
+    {
+      "id": "noir.typescript.ts-tsoa.detect",
+      "language": "typescript",
+      "framework": "ts-tsoa",
+      "noir_key": "ts_tsoa",
+      "path": "sources/typescript/ts-tsoa/detect.yml"
+    },
+    {
+      "id": "noir.vb.aspnet-mvc.detect",
+      "language": "vb",
+      "framework": "aspnet-mvc",
+      "noir_key": "vb_aspnet_mvc",
+      "path": "sources/vb/aspnet-mvc/detect.yml"
+    },
+    {
+      "id": "noir.zig.cli.detect",
+      "language": "zig",
+      "framework": "cli",
+      "noir_key": "zig_cli",
+      "path": "sources/zig/cli/detect.yml"
+    },
+    {
+      "id": "noir.zig.http.detect",
+      "language": "zig",
+      "framework": "http",
+      "noir_key": "zig_http",
+      "path": "sources/zig/http/detect.yml"
+    },
+    {
+      "id": "noir.zig.httpz.detect",
+      "language": "zig",
+      "framework": "httpz",
+      "noir_key": "zig_httpz",
+      "path": "sources/zig/httpz/detect.yml"
+    },
+    {
+      "id": "noir.zig.jetzig.detect",
+      "language": "zig",
+      "framework": "jetzig",
+      "noir_key": "zig_jetzig",
+      "path": "sources/zig/jetzig/detect.yml"
+    },
+    {
+      "id": "noir.zig.tokamak.detect",
+      "language": "zig",
+      "framework": "tokamak",
+      "noir_key": "zig_tokamak",
+      "path": "sources/zig/tokamak/detect.yml"
+    },
+    {
+      "id": "noir.zig.zap.detect",
+      "language": "zig",
+      "framework": "zap",
+      "noir_key": "zig_zap",
+      "path": "sources/zig/zap/detect.yml"
+    }
+  ]
+}
