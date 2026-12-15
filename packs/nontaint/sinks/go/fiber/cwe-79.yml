@@ -1,0 +1,18 @@
+rules:
+  - id: go.fiber.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'fiber'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "fiber"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fiber"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintf(...)

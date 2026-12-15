@@ -1,0 +1,19 @@
+rules:
+  - id: python.mattermost.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)
+          - pattern: Path(...)

@@ -1,0 +1,27 @@
+rules:
+  - id: typescript.express.cwe-79.source
+    languages: [typescript, javascript]
+    message: "CWE-79: Cross-site Scripting source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $A($SOURCE)
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query
+          - pattern: $A. ... .$SANITIZE($SOURCE)

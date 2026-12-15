@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.express.cwe-94.source
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$TYPE
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query

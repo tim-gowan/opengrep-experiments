@@ -1,0 +1,25 @@
+rules:
+  - id: python.python.cwe-1236.source
+    languages: [python]
+    message: "CWE-1236 source API in library 'python'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1236"
+      library: "python"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: flask.request.args.get(...)
+          - pattern: flask.request.cookies.get(...)
+          - pattern: flask.request.form.get(...)
+          - pattern: flask.request.get_json()
+          - pattern: flask.request.headers.get(...)
+          - pattern: flask.request.url
+          - pattern: flask.request.values.get(...)
+          - pattern: flask.request.view_args.get(...)

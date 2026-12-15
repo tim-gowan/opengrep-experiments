@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract source/sink clusters from SARIF codeFlows into JSONL corpus rows."""
+"""Extract per-flow source/sink rows from SARIF codeFlows into JSONL corpus."""
 
 from __future__ import annotations
 
@@ -9,15 +9,22 @@ import json
 import os
 import re
 import sys
-from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
 
 SCHEMA_VERSION = "1.0"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+CREDENTIAL_RULE_RE = re.compile(
+    r"(NoHardcodedCredentials|HardcodedPassword|HardcodedNonCryptoSecret|HardcodedSecret|"
+    r"NoHardcodedPasswords|InsecureSecret)",
+    re.IGNORECASE,
+)
+
 LANG_TAGS = {
     "java",
     "python",
@@ -176,21 +183,15 @@ def infer_language_from_rule_id(rule_id: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------------------
-# Rule metadata loaders
-# ---------------------------------------------------------------------------
-
-
 @dataclass
 class RuleMeta:
     rule_id: str
-    cwes: list[str] = field(default_factory=list)
-    language: str | None = None
-    severity: str | None = None
+    cwes: list[str]
+    language: str | None
+    severity: str | None
 
 
 def load_yaml_rule_metadata(rules_dir: Path) -> dict[str, RuleMeta]:
-    """Index rule YAML files under rules_dir by id suffix and full id."""
     cache: dict[str, RuleMeta] = {}
     if not rules_dir.is_dir():
         return cache
@@ -203,7 +204,7 @@ def load_yaml_rule_metadata(rules_dir: Path) -> dict[str, RuleMeta]:
         rule_ids = re.findall(r"^\s*-\s*id:\s*(\S+)", text, re.MULTILINE)
         if not rule_ids:
             continue
-        meta_block = {}
+        meta_block: dict[str, Any] = {}
         cwe_match = re.search(r"^\s*cwe:\s*\n((?:\s*-\s*.+\n)+)", text, re.MULTILINE)
         if cwe_match:
             meta_block["cwe"] = re.findall(r"-\s*(.+)", cwe_match.group(1))
@@ -297,19 +298,23 @@ def resolve_language(
     return None
 
 
+def finding_message(result: dict[str, Any]) -> str:
+    msg = result.get("message") or {}
+    return str(msg.get("text") or "")
+
+
 # ---------------------------------------------------------------------------
-# Flow step classification
+# Flow step extraction
 # ---------------------------------------------------------------------------
 
 
 @dataclass
 class FlowStep:
     segment: str
-    file_path: str
     rel_file: str
     line: int
     column: int
-    role: str  # source | sink | propagator
+    role: str
 
 
 def location_message(location: dict[str, Any]) -> str:
@@ -374,10 +379,12 @@ def extract_flow_steps(
             pass
 
         role = classify_step(index, num_locations, location, tool)
+        segment = normalize_segment(snippet or "")
+        if not segment:
+            segment = f"<empty@{rel_file.replace(chr(92), '/')}:{start_line}>"
         steps.append(
             FlowStep(
-                segment=normalize_segment(snippet or ""),
-                file_path=file_path,
+                segment=segment,
                 rel_file=rel_file.replace("\\", "/"),
                 line=start_line,
                 column=start_column,
@@ -387,60 +394,90 @@ def extract_flow_steps(
     return steps
 
 
-# ---------------------------------------------------------------------------
-# Cluster aggregation
-# ---------------------------------------------------------------------------
+def step_to_dict(step: FlowStep) -> dict[str, Any]:
+    return {
+        "segment": step.segment,
+        "file": step.rel_file,
+        "line": step.line,
+        "column": step.column,
+    }
 
 
-@dataclass
-class ClusterBucket:
-    segment: str
-    count: int = 0
-    examples: list[dict[str, Any]] = field(default_factory=list)
-
-    def add(self, step: FlowStep, max_examples: int = 5) -> None:
-        self.count += 1
-        if len(self.examples) < max_examples:
-            self.examples.append(
-                {"file": step.rel_file, "line": step.line, "column": step.column}
-            )
+def is_credential_rule(rule_id: str) -> bool:
+    return bool(CREDENTIAL_RULE_RE.search(rule_id))
 
 
-def aggregate_rule_clusters(
-    code_flows: list[list[dict[str, Any]]],
+def classify_flow_kind(rule_id: str, steps: list[FlowStep], source: FlowStep, sink: FlowStep) -> str:
+    if is_credential_rule(rule_id):
+        return "credential"
+    if len(steps) <= 1:
+        return "point"
+    same_line = len({(s.rel_file, s.line) for s in steps}) == 1
+    if same_line and source.segment == sink.segment:
+        return "point"
+    if source.rel_file == sink.rel_file and source.line == sink.line and source.segment == sink.segment:
+        return "point"
+    return "path"
+
+
+def extract_flow_row(
+    *,
+    result: dict[str, Any],
+    result_index: int,
+    flow_index: int,
+    thread_index: int,
+    locations: list[dict[str, Any]],
     repo_path: str,
     uri_bases: dict[str, str],
     tool: str,
-) -> tuple[int, dict[str, ClusterBucket], dict[str, ClusterBucket], dict[str, ClusterBucket]]:
-    findings_with_flows = 0
-    sources: dict[str, ClusterBucket] = {}
-    sinks: dict[str, ClusterBucket] = {}
-    propagators: dict[str, ClusterBucket] = {}
+    tool_version: str | None,
+    scan_id: str,
+    repo_meta: dict[str, Any],
+    rule_index: dict[str, dict[str, Any]],
+    yaml_cache: dict[str, RuleMeta],
+) -> dict[str, Any] | None:
+    rule_id = result.get("ruleId") or ""
+    if not rule_id:
+        return None
 
-    for code_flow_list in code_flows:
-        for code_flow in code_flow_list:
-            for thread_flow in code_flow.get("threadFlows") or []:
-                locations = thread_flow.get("locations") or []
-                if not locations:
-                    continue
-                findings_with_flows += 1
-                steps = extract_flow_steps(locations, repo_path, uri_bases, tool)
-                for step in steps:
-                    key = step.segment or f"<empty@{step.rel_file}:{step.line}>"
-                    if step.role == "source":
-                        bucket = sources.setdefault(key, ClusterBucket(segment=key))
-                    elif step.role == "sink":
-                        bucket = sinks.setdefault(key, ClusterBucket(segment=key))
-                    else:
-                        bucket = propagators.setdefault(key, ClusterBucket(segment=key))
-                    bucket.add(step)
+    steps = extract_flow_steps(locations, repo_path, uri_bases, tool)
+    if not steps:
+        return None
 
-    return findings_with_flows, sources, sinks, propagators
+    source_steps = [s for s in steps if s.role == "source"]
+    sink_steps = [s for s in steps if s.role == "sink"]
+    propagator_steps = [s for s in steps if s.role == "propagator"]
 
+    source = source_steps[0] if source_steps else steps[0]
+    sink = sink_steps[-1] if sink_steps else steps[-1]
 
-def top_propagators(propagators: dict[str, ClusterBucket], n: int = 10) -> list[dict[str, Any]]:
-    ranked = sorted(propagators.values(), key=lambda b: b.count, reverse=True)
-    return [{"segment": b.segment, "count": b.count} for b in ranked[:n]]
+    rule = rule_index.get(rule_id)
+    sample_file = source.rel_file or sink.rel_file
+
+    row: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "scan_id": scan_id,
+        "tool": tool,
+        "tool_version": tool_version,
+        "repo": repo_meta,
+        "rule_id": rule_id,
+        "cwe": resolve_cwe(tool, rule_id, rule, yaml_cache),
+        "language": resolve_language(tool, rule_id, rule, yaml_cache, sample_file),
+        "severity": resolve_severity(result, rule),
+        "finding_message": finding_message(result),
+        "flow_kind": classify_flow_kind(rule_id, steps, source, sink),
+        "flow_steps": len(steps),
+        "source": step_to_dict(source),
+        "sink": step_to_dict(sink),
+        "propagators": [step_to_dict(s) for s in propagator_steps],
+        "flow_chain": [
+            {"step": i, "role": s.role, **step_to_dict(s)} for i, s in enumerate(steps)
+        ],
+        "result_index": result_index,
+        "flow_index": flow_index,
+        "thread_index": thread_index,
+    }
+    return row
 
 
 def build_corpus_rows(
@@ -449,111 +486,91 @@ def build_corpus_rows(
     tool: str,
     scan_id: str,
     repo_meta: dict[str, Any],
-    rules_dir: str | None,
+    rules_dir: str | None = None,
     tool_version: str | None = None,
+    workers: int = 1,
 ) -> list[dict[str, Any]]:
     with open(sarif_path, encoding="utf-8") as handle:
         sarif = json.load(handle)
 
     yaml_cache = load_yaml_rule_metadata(Path(rules_dir)) if rules_dir else {}
-    rows: list[dict[str, Any]] = []
+    flow_jobs: list[dict[str, Any]] = []
 
     for run in sarif.get("runs") or []:
         uri_bases = build_uri_base_map(run, repo_path)
         rule_index = build_rule_index(run)
         driver = ((run.get("tool") or {}).get("driver") or {})
-        if not tool_version:
-            tool_version = driver.get("semanticVersion") or driver.get("version")
+        run_tool_version = tool_version or driver.get("semanticVersion") or driver.get("version")
 
-        rule_flows: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
-        rule_results: dict[str, list[dict[str, Any]]] = defaultdict(list)
-
-        for result in run.get("results") or []:
-            rule_id = result.get("ruleId")
-            if not rule_id:
+        for result_index, result in enumerate(run.get("results") or []):
+            if not result.get("codeFlows"):
                 continue
-            rule_results[rule_id].append(result)
-            if result.get("codeFlows"):
-                rule_flows[rule_id].append(result["codeFlows"])
-
-        for rule_id, flow_groups in rule_flows.items():
-            rule = rule_index.get(rule_id)
-            severity = resolve_severity(rule_results[rule_id][0], rule)
-            sample_file = None
-            for result in rule_results[rule_id]:
-                for cf in result.get("codeFlows") or []:
-                    for tf in cf.get("threadFlows") or []:
-                        locs = tf.get("locations") or []
-                        if locs:
-                            loc = (locs[0].get("location") or {}).get("physicalLocation") or {}
-                            art = loc.get("artifactLocation") or {}
-                            try:
-                                sample_file = resolve_artifact_path(art, uri_bases, repo_path)
-                            except ValueError:
-                                pass
-                            break
-                    if sample_file:
-                        break
-                if sample_file:
-                    break
-
-            language = resolve_language(tool, rule_id, rule, yaml_cache, sample_file)
-            cwes = resolve_cwe(tool, rule_id, rule, yaml_cache)
-
-            findings_count, sources, sinks, propagators = aggregate_rule_clusters(
-                flow_groups, repo_path, uri_bases, tool
-            )
-            if findings_count <= 0 or not sources or not sinks:
-                continue
-
-            for source_key, source_bucket in sorted(
-                sources.items(), key=lambda item: item[1].count, reverse=True
-            ):
-                for sink_key, sink_bucket in sorted(
-                    sinks.items(), key=lambda item: item[1].count, reverse=True
-                ):
-                    rows.append(
+            for flow_index, code_flow in enumerate(result.get("codeFlows") or []):
+                for thread_index, thread_flow in enumerate(code_flow.get("threadFlows") or []):
+                    locations = thread_flow.get("locations") or []
+                    if not locations:
+                        continue
+                    flow_jobs.append(
                         {
-                            "schema_version": SCHEMA_VERSION,
-                            "scan_id": scan_id,
+                            "result": result,
+                            "result_index": result_index,
+                            "flow_index": flow_index,
+                            "thread_index": thread_index,
+                            "locations": locations,
+                            "repo_path": repo_path,
+                            "uri_bases": uri_bases,
                             "tool": tool,
-                            "tool_version": tool_version,
-                            "repo": repo_meta,
-                            "rule_id": rule_id,
-                            "cwe": cwes,
-                            "language": language,
-                            "severity": severity,
-                            "source": {
-                                "segment": source_bucket.segment,
-                                "count": source_bucket.count,
-                                "examples": source_bucket.examples,
-                            },
-                            "sink": {
-                                "segment": sink_bucket.segment,
-                                "count": sink_bucket.count,
-                                "examples": sink_bucket.examples,
-                            },
-                            "propagators_top": top_propagators(propagators),
-                            "findings_with_flows": findings_count,
-                            "cluster_findings": min(source_bucket.count, sink_bucket.count),
+                            "tool_version": run_tool_version,
+                            "scan_id": scan_id,
+                            "repo_meta": repo_meta,
+                            "rule_index": rule_index,
+                            "yaml_cache": yaml_cache,
                         }
                     )
+
+    rows: list[dict[str, Any]] = []
+    if workers <= 1 or len(flow_jobs) <= 1:
+        for job in flow_jobs:
+            row = _extract_flow_job(job)
+            if row:
+                rows.append(row)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_extract_flow_job, job) for job in flow_jobs]
+            for future in as_completed(futures):
+                row = future.result()
+                if row:
+                    rows.append(row)
 
     rows.sort(
         key=lambda row: (
             row.get("repo", {}).get("name", ""),
             row.get("tool", ""),
             row.get("rule_id", ""),
-            row.get("source", {}).get("segment", ""),
-            row.get("sink", {}).get("segment", ""),
+            row.get("result_index", 0),
+            row.get("flow_index", 0),
+            row.get("thread_index", 0),
         )
     )
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Parallel worker (must be top-level for ProcessPoolExecutor)
-# ---------------------------------------------------------------------------
+def _extract_flow_job(job: dict[str, Any]) -> dict[str, Any] | None:
+    return extract_flow_row(
+        result=job["result"],
+        result_index=job["result_index"],
+        flow_index=job["flow_index"],
+        thread_index=job["thread_index"],
+        locations=job["locations"],
+        repo_path=job["repo_path"],
+        uri_bases=job["uri_bases"],
+        tool=job["tool"],
+        tool_version=job["tool_version"],
+        scan_id=job["scan_id"],
+        repo_meta=job["repo_meta"],
+        rule_index=job["rule_index"],
+        yaml_cache=job["yaml_cache"],
+    )
 
 
 def _worker_extract(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -565,7 +582,57 @@ def _worker_extract(payload: dict[str, Any]) -> list[dict[str, Any]]:
         repo_meta=payload["repo_meta"],
         rules_dir=payload.get("rules_dir"),
         tool_version=payload.get("tool_version"),
+        workers=payload.get("workers", 1),
     )
+
+
+# ---------------------------------------------------------------------------
+# Manifest helpers
+# ---------------------------------------------------------------------------
+
+
+def build_regenerate_manifest(
+    snyk_root: Path,
+    work_root: Path,
+    tool: str = "snyk",
+) -> dict[str, Any]:
+    scans: list[dict[str, Any]] = []
+    if not snyk_root.is_dir():
+        return {"scans": scans}
+
+    for repo_dir in sorted(snyk_root.iterdir()):
+        if not repo_dir.is_dir():
+            continue
+        sarif_path = repo_dir / "snyk.sarif"
+        if not sarif_path.exists() or sarif_path.stat().st_size == 0:
+            continue
+        repo_name = repo_dir.name
+        repo_path = work_root / repo_name
+        if not repo_path.is_dir():
+            continue
+        status_path = repo_dir / "scan_status.json"
+        scan_id = f"regen_{repo_name}"
+        if status_path.exists():
+            try:
+                status = json.loads(status_path.read_text(encoding="utf-8"))
+                scan_id = status.get("scan_id") or scan_id
+            except (json.JSONDecodeError, OSError):
+                pass
+        scans.append(
+            {
+                "sarif": str(sarif_path.resolve()),
+                "repo": str(repo_path.resolve()),
+                "tool": tool,
+                "scan_id": scan_id,
+                "repo_meta": {
+                    "name": repo_name,
+                    "url": "",
+                    "ref": "",
+                    "path": str(repo_path.resolve()),
+                },
+            }
+        )
+    return {"scans": scans}
 
 
 # ---------------------------------------------------------------------------
@@ -589,16 +656,22 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "cwe",
         "language",
         "severity",
+        "flow_kind",
         "source_segment",
-        "source_count",
+        "source_file",
+        "source_line",
         "sink_segment",
-        "sink_count",
-        "findings_with_flows",
+        "sink_file",
+        "sink_line",
+        "flow_steps",
+        "result_index",
     ]
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         for row in rows:
+            src = row.get("source") or {}
+            snk = row.get("sink") or {}
             writer.writerow(
                 {
                     "tool": row.get("tool"),
@@ -607,11 +680,15 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
                     "cwe": ",".join(row.get("cwe") or []),
                     "language": row.get("language"),
                     "severity": row.get("severity"),
-                    "source_segment": (row.get("source") or {}).get("segment"),
-                    "source_count": (row.get("source") or {}).get("count"),
-                    "sink_segment": (row.get("sink") or {}).get("segment"),
-                    "sink_count": (row.get("sink") or {}).get("count"),
-                    "findings_with_flows": row.get("findings_with_flows"),
+                    "flow_kind": row.get("flow_kind"),
+                    "source_segment": src.get("segment"),
+                    "source_file": src.get("file"),
+                    "source_line": src.get("line"),
+                    "sink_segment": snk.get("segment"),
+                    "sink_file": snk.get("file"),
+                    "sink_line": snk.get("line"),
+                    "flow_steps": row.get("flow_steps"),
+                    "result_index": row.get("result_index"),
                 }
             )
 
@@ -633,6 +710,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
         scan_id=scan_id,
         repo_meta=repo_meta,
         rules_dir=args.rules_dir,
+        workers=max(1, args.workers),
     )
 
     output = Path(args.output)
@@ -653,6 +731,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
     scans = manifest.get("scans") or []
     all_rows: list[dict[str, Any]] = []
     workers = max(1, args.workers)
+    per_repo_workers = max(1, getattr(args, "flow_workers", 1))
 
     payloads = []
     for scan in scans:
@@ -662,23 +741,43 @@ def cmd_batch(args: argparse.Namespace) -> int:
                 "repo_path": scan["repo"],
                 "tool": scan.get("tool", "snyk"),
                 "scan_id": scan.get("scan_id", ""),
-                "repo_meta": scan.get("repo_meta") or {"name": Path(scan["repo"]).name, "path": scan["repo"]},
+                "repo_meta": scan.get("repo_meta")
+                or {"name": Path(scan["repo"]).name, "path": scan["repo"]},
                 "rules_dir": scan.get("rules_dir"),
                 "tool_version": scan.get("tool_version"),
+                "workers": per_repo_workers,
             }
         )
 
-    if workers == 1 or len(payloads) <= 1:
-        for payload in payloads:
-            all_rows.extend(_worker_extract(payload))
-    else:
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(_worker_extract, p) for p in payloads]
-            for future in as_completed(futures):
-                all_rows.extend(future.result())
-
     output_dir = Path(args.output_dir)
     fmt = args.format
+
+    if workers == 1 or len(payloads) <= 1:
+        for payload in payloads:
+            rows = _worker_extract(payload)
+            all_rows.extend(rows)
+            if args.per_repo:
+                repo_name = (payload["repo_meta"] or {}).get("name") or Path(payload["repo_path"]).name
+                repo_out = output_dir / "snyk" / repo_name / f"corpus.{fmt}"
+                if fmt == "csv":
+                    write_csv(repo_out, rows)
+                else:
+                    write_jsonl(repo_out, rows)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(_worker_extract, p): p for p in payloads}
+            for future in as_completed(futures):
+                payload = futures[future]
+                rows = future.result()
+                all_rows.extend(rows)
+                if args.per_repo:
+                    repo_name = (payload["repo_meta"] or {}).get("name") or Path(payload["repo_path"]).name
+                    repo_out = output_dir / "snyk" / repo_name / f"corpus.{fmt}"
+                    if fmt == "csv":
+                        write_csv(repo_out, rows)
+                    else:
+                        write_jsonl(repo_out, rows)
+
     out_file = output_dir / f"corpus.{fmt}"
     if fmt == "csv":
         write_csv(out_file, all_rows)
@@ -689,8 +788,19 @@ def cmd_batch(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build_manifest(args: argparse.Namespace) -> int:
+    snyk_root = Path(args.snyk_root).resolve()
+    work_root = Path(args.work_root).resolve()
+    manifest = build_regenerate_manifest(snyk_root, work_root, tool=args.tool)
+    out = Path(args.output).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"Wrote manifest with {len(manifest['scans'])} scans to {out}", file=sys.stderr)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Extract source/sink clusters from SARIF.")
+    parser = argparse.ArgumentParser(description="Extract per-flow source/sink rows from SARIF.")
     sub = parser.add_subparsers(dest="command")
 
     extract = sub.add_parser("extract", help="Extract from a single SARIF file")
@@ -703,9 +813,39 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--repo-name", default=None)
     extract.add_argument("--repo-url", default=None)
     extract.add_argument("--repo-ref", default=None)
-    extract.add_argument("--workers", type=int, default=1)
+    extract.add_argument("--workers", type=int, default=8)
     extract.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
     extract.set_defaults(func=cmd_extract)
+
+    batch = sub.add_parser("batch", help="Extract from a scan manifest")
+    batch.add_argument("--manifest", required=True)
+    batch.add_argument("--output-dir", required=True)
+    batch.add_argument("--workers", type=int, default=8, help="Parallel SARIF files")
+    batch.add_argument(
+        "--flow-workers",
+        type=int,
+        default=4,
+        help="Parallel threadFlows within each SARIF file",
+    )
+    batch.add_argument("--per-repo", action="store_true", help="Write per-repo corpus files")
+    batch.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
+    batch.set_defaults(func=cmd_batch)
+
+    manifest = sub.add_parser("build-manifest", help="Build batch manifest from existing SARIF outputs")
+    manifest.add_argument(
+        "--snyk-root",
+        default=str(REPO_ROOT / "outputs" / "corpus" / "snyk"),
+    )
+    manifest.add_argument(
+        "--work-root",
+        default=str(REPO_ROOT / "work" / "corpus-repos"),
+    )
+    manifest.add_argument("--tool", default="snyk", choices=["snyk", "opengrep"])
+    manifest.add_argument(
+        "--output",
+        default=str(REPO_ROOT / "outputs" / "corpus" / "regenerate-manifest.json"),
+    )
+    manifest.set_defaults(func=cmd_build_manifest)
 
     # Legacy single-file invocation (no subcommand)
     parser.add_argument("--sarif", default=None)
@@ -720,13 +860,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
 
-    batch = sub.add_parser("batch", help="Extract from a scan manifest")
-    batch.add_argument("--manifest", required=True)
-    batch.add_argument("--output-dir", required=True)
-    batch.add_argument("--workers", type=int, default=8)
-    batch.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
-    batch.set_defaults(func=cmd_batch)
-
     return parser
 
 
@@ -737,7 +870,6 @@ def main() -> int:
     if args.command:
         return args.func(args)
 
-    # Back-compat: python sarif-extract.py --sarif ... --repo ...
     if args.sarif and args.repo and args.tool and args.output:
         return cmd_extract(args)
 

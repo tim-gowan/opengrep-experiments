@@ -1,0 +1,19 @@
+rules:
+  - id: python.django.cwe-94.sink
+    languages: [python]
+    message: "CWE-94: Code Injection sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: import_module(...)
+          - pattern: $OBJ.import_module(...)

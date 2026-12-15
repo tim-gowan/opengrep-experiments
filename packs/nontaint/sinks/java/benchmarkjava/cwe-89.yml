@@ -1,0 +1,24 @@
+rules:
+  - id: java.benchmarkjava.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.prepareCall(...)
+          - pattern: $OBJ.prepareStatement(...)
+          - pattern: $OBJ.outputUpdateComplete(...)
+          - pattern: $OBJ.addBatch(...)
+          - pattern: $OBJ.execute(...)
+          - pattern: $OBJ.executeQuery(...)
+          - pattern: $OBJ.executeUpdate(...)

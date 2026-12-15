@@ -1,0 +1,27 @@
+rules:
+  - id: javascript.webiny.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'webiny'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "webiny"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: ANTHROPIC_API_KEY(...)
+          - pattern: API_TOKEN(...)
+          - pattern: apiKey(...)
+          - pattern: AUTHORIZATION_TOKEN_KEY(...)
+          - pattern: CYPRESS_MAILOSAUR_API_KEY(...)
+          - pattern: KEY(...)
+          - pattern: PULUMI_SECRETS_PROVIDER(...)
+          - pattern: SECRET(...)
+          - pattern: SELF_HOSTED_AUTH_TOKEN_KEY(...)
+          - pattern: signingSecret(...)

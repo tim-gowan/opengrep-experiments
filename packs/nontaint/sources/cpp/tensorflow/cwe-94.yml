@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.tensorflow.cwe-94.source
+    languages: [cpp]
+    message: "CWE-94: Code Injection source API in library 'tensorflow'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "tensorflow"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)
+          - pattern: getenv(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: rust.sqlx.cwe-89.sink
+    languages: [rust]
+    message: "CWE-89: SQL Injection sink API in library 'sqlx'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sqlx"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "sqlx"
+    patterns:
+      - pattern-either:
+          - pattern: "sqlx::query(...)"

@@ -1,0 +1,22 @@
+rules:
+  - id: go.tensorflow.cwe-23.sink
+    languages: [go]
+    message: "CWE-23 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: os.Open(...)
+          - pattern: os.OpenFile(...)
+          - pattern: os.ReadFile(...)
+          - pattern: os.Remove(...)
+          - pattern: os.WriteFile(...)

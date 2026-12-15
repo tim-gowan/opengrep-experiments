@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: MASKED_TEST_SECRET1(...)
+          - pattern: MASKED_TEST_SECRET2(...)
+          - pattern: SECRET_KEY(...)
+          - pattern: TEST_SECRET(...)

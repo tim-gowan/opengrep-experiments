@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.oasis-nest.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'oasis-nest'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "oasis-nest"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-nest"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)

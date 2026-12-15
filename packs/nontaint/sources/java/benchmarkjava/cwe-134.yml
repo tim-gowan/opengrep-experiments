@@ -1,0 +1,19 @@
+rules:
+  - id: java.benchmarkjava.cwe-134.source
+    languages: [java]
+    message: "CWE-134: Use of Externally-Controlled Format String source API in library 'benchmarkjava'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "benchmarkjava"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getHeader(...)
+          - pattern: $OBJ.getHeaders(...)

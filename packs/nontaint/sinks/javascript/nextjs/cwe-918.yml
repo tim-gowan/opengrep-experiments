@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.nextjs.cwe-918.sink
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: fetch(...)
+          - pattern: path(...)
+          - pattern: request(...)
+          - pattern: route.ts

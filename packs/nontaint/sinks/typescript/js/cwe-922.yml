@@ -1,0 +1,20 @@
+rules:
+  - id: typescript.js.cwe-922.sink
+    languages: [typescript, javascript]
+    message: "CWE-922 sink API in library 'js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-922"
+      library: "js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: localStorage
+          - pattern: sessionStorage
+          - pattern: "$STORE.setItem($NAME, <... $TOKEN ...>)"

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.fs.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'fs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "fs"
+      finding_type: sink
+      category: security
+      origin: "mined,mined-local"
+      confidence: "low"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.readFile(...)
+          - pattern: fs.readFileSync(...)

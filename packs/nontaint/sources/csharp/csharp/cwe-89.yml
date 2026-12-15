@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.csharp.cwe-89.source
+    languages: [csharp]
+    message: "CWE-89: SQL Injection source API in library 'csharp'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "csharp"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "csharp"
+    patterns:
+      - pattern-either:
+          - pattern: (string $X)

@@ -1,0 +1,20 @@
+rules:
+  - id: go.traefik.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'traefik'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "traefik"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "traefik"
+    patterns:
+      - pattern-either:
+          - pattern: auth(...)
+          - pattern: Password(...)
+          - pattern: Username(...)

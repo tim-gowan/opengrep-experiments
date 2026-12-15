@@ -1,0 +1,31 @@
+rules:
+  - id: javascript.express.cwe-918.sink
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: needle.$METHOD($URL, ...)
+          - pattern: needle($URL, ...)
+          - pattern: $PAGE.addInitScript($INPUT,...)
+          - pattern: $PAGE.evaluate($INPUT,...)
+          - pattern: $PAGE.evaluateHandle($INPUT,...)
+          - pattern: $PAGE.evaluateJavaScript($SINK,...)
+          - pattern: $PAGE.evaluateOnNewDocument($INPUT,...)
+          - pattern: $PAGE.goto($INPUT,...)
+          - pattern: $PAGE.open($SINK,...)
+          - pattern: $PAGE.openUrl($SINK,...)
+          - pattern: "$PAGE.property(\"content\",$SINK,...)"
+          - pattern: $PAGE.setContent($INPUT,...)
+          - pattern: $WK($SINK,...)
+          - pattern: $WK.generate($SINK,...)

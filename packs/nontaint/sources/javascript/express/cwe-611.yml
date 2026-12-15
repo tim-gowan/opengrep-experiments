@@ -1,0 +1,29 @@
+rules:
+  - id: javascript.express.cwe-611.source
+    languages: [javascript, typescript]
+    message: "CWE-611 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$TYPE
+          - pattern: $REQUEST.$METHOD
+          - pattern: "files.$ANYTHING.data.toString('utf8')"
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query
+          - pattern: "files.$ANYTHING['data'].toString('utf8')"

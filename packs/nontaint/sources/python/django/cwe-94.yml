@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-94.source
+    languages: [python]
+    message: "CWE-94: Code Injection source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: input(...)
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv

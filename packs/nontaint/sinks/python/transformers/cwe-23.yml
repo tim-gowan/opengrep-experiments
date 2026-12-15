@@ -1,0 +1,36 @@
+rules:
+  - id: python.transformers.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'transformers'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "transformers"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.extract(...)
+          - pattern: copyfile(...)
+          - pattern: findings.json
+          - pattern: input_path(...)
+          - pattern: $OBJ.dump(...)
+          - pattern: number.txt
+          - pattern: open(...)
+          - pattern: os.remove(...)
+          - pattern: os.rename(...)
+          - pattern: os.walk(...)
+          - pattern: Path(...)
+          - pattern: $OBJ.Path(...)
+          - pattern: self.model_card_dir
+          - pattern: $OBJ.copy2(...)
+          - pattern: $OBJ.copyfile(...)
+          - pattern: $OBJ.copytree(...)
+          - pattern: $OBJ.rmtree(...)
+          - pattern: $OBJ.extractall(...)
+          - pattern: $OBJ.urlretrieve(...)

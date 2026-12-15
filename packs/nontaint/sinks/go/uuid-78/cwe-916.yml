@@ -1,0 +1,18 @@
+rules:
+  - id: go.uuid-78.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'uuid-78'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "uuid-78"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "uuid-78"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)

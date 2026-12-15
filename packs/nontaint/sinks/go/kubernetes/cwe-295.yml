@@ -1,0 +1,19 @@
+rules:
+  - id: go.kubernetes.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: cfg.InsecureSkipVerify
+          - pattern: InsecureSkipVerify(...)

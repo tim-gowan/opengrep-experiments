@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.babel.cwe-916.sink
+    languages: [javascript, typescript]
+    message: "CWE-916 sink API in library 'babel'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "babel"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "babel"
+    patterns:
+      - pattern-either:
+          - pattern: createHash(...)

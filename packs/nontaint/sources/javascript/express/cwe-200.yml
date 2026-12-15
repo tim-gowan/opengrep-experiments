@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.express.cwe-200.source
+    languages: [javascript, typescript]
+    message: "CWE-200 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-200"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: err(...)

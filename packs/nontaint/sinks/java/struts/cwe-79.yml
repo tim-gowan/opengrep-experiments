@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-79.sink
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.print(...)

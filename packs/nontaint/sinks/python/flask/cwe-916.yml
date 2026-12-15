@@ -1,0 +1,18 @@
+rules:
+  - id: python.flask.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "flask"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.sha1(...)

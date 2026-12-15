@@ -1,0 +1,13 @@
+rules:
+  - id: dbg-cmdi
+    languages: [python]
+    severity: ERROR
+    mode: taint
+    options:
+      taint_interfile: true
+    pattern-sources:
+      - pattern: sys.argv[$INDEX]
+    pattern-sinks:
+      - pattern: sp.run(...)
+      - pattern: sp.Popen(...)
+      - pattern: subprocess.run(...)

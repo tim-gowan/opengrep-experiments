@@ -1,0 +1,19 @@
+rules:
+  - id: java.benchmarkjava.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'benchmarkjava'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "benchmarkjava"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getHeader(...)
+          - pattern: $OBJ.getHeaders(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: python.sentry.cwe-521.source
+    languages: [python]
+    message: "CWE-521 source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-521"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: form.cleaned_data
+          - pattern: request.data
+          - pattern: self.cleaned_data

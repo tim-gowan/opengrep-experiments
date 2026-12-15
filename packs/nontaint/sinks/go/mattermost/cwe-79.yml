@@ -1,0 +1,19 @@
+rules:
+  - id: go.mattermost.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintf(...)
+          - pattern: $OBJ.Write(...)

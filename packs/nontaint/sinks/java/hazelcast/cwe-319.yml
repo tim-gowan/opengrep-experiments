@@ -1,0 +1,20 @@
+rules:
+  - id: java.hazelcast.cwe-319.sink
+    languages: [java]
+    message: "CWE-319 sink API in library 'hazelcast'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "hazelcast"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)
+          - pattern: $OBJ.getOutputStream(...)
+          - pattern: Socket(...)

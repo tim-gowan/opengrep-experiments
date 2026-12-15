@@ -1,0 +1,21 @@
+rules:
+  - id: go.kubernetes.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Args(...)
+          - pattern: $OBJ.String(...)
+          - pattern: os.Args
+          - pattern: r.URL.Path

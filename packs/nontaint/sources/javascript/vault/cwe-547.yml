@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.vault.cwe-547.source
+    languages: [javascript, typescript]
+    message: "CWE-547 source API in library 'vault'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "vault"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: "`-----BEGIN RSA PRIVATE KEY-----\\nMIIEogIBAAKCAQEAtc9yU`,(...)"
+          - pattern: vault.cluster.secrets
+          - pattern: vault.cluster.secrets.backend
+          - pattern: vault.cluster.secrets.backend.kv.secret.index
+          - pattern: vault.cluster.secrets.backends

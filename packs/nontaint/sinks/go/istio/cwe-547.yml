@@ -1,0 +1,24 @@
+rules:
+  - id: go.istio.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: CaPrivateKeyA(...)
+          - pattern: CaPrivateKeyB(...)
+          - pattern: rsaKeyPEM(...)
+          - pattern: TLSClientKeyA(...)
+          - pattern: TLSClientKeyB(...)
+          - pattern: TLSServerKeyA(...)
+          - pattern: TLSServerKeyB(...)

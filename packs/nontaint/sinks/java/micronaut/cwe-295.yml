@@ -1,0 +1,21 @@
+rules:
+  - id: java.micronaut.cwe-295.sink
+    languages: [java]
+    message: "CWE-295 sink API in library 'micronaut'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "micronaut"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "micronaut"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.trustManager(...)
+          - pattern: checkClientTrusted(...)
+          - pattern: checkServerTrusted(...)
+          - pattern: forClient(...)

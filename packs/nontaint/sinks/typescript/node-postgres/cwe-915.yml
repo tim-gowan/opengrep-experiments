@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.node-postgres.cwe-915.sink
+    languages: [typescript, javascript]
+    message: "CWE-915 sink API in library 'node-postgres'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-915"
+      library: "node-postgres"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "node-postgres"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query($QUERY,...)

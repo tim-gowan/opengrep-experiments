@@ -26,8 +26,10 @@ taint_assume_safe_comparisons	false	Assume comparisons are safe
 taint_assume_safe_booleans	false	Assume boolean operations are safe
 taint_assume_safe_numbers	false	Assume numeric operations are safe
 taint_only_propagate_through_assignments	false	Only propagate taint via assignments
-taint_intrafile	false	Enable intra-file interprocedural taint analysis
-taint_fixpoint_timeout	(optional)	Override default taint fixpoint timeout
+taint_intrafile	false	Enable intra-file interprocedural taint analysis (also CLI `--taint-intrafile`)
+taint_interfile	false	Enable project-wide cross-file taint for this rule; requires CLI `--enable-interfile` (AND). Alias: `interfile: true` (do not set both)
+taint_interfile_depth	3	BFS depth bound for interfile relevant subgraph; CLI `--interfile-depth` overrides all rules (`-1` = unbounded)
+taint_fixpoint_timeout	(optional)	Deprecated / unused in current Opengrep — historical fixpoint timeout knob
 Generic Engine Options
 Option	Default	Description
 generic_caseless	false	Case-insensitive matching (aliengrep only)

@@ -1,0 +1,20 @@
+rules:
+  - id: java.jenkins.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'jenkins'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "jenkins"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.accept(...)
+          - pattern: System.getenv(...)
+          - pattern: $OBJ.openConnection(...)

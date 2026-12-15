@@ -1,0 +1,18 @@
+rules:
+  - id: go.gin.cwe-1004.sink
+    languages: [go]
+    message: "CWE-1004 sink API in library 'gin'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1004"
+      library: "gin"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gin"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.SetCookie(...)

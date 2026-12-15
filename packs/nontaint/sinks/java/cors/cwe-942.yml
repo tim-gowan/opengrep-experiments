@@ -1,0 +1,19 @@
+rules:
+  - id: java.cors.cwe-942.sink
+    languages: [java]
+    message: "CWE-942 sink API in library 'cors'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "cors"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "cors"
+    patterns:
+      - pattern-either:
+          - pattern: "(HttpServletResponse $RES).addHeader(\"$HEADER\", ...)"
+          - pattern: "(HttpServletResponse $RES).setHeader(\"$HEADER\", ...)"

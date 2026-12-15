@@ -1,0 +1,19 @@
+rules:
+  - id: python.home-assistant.cwe-22.source
+    languages: [python]
+    message: "CWE-22: Path Traversal source API in library 'home-assistant'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "home-assistant"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.open(...)
+          - pattern: $OBJ.ZipFile(...)

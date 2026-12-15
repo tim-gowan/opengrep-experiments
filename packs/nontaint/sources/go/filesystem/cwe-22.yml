@@ -1,0 +1,26 @@
+rules:
+  - id: go.filesystem.cwe-22.source
+    languages: [go]
+    message: "CWE-22: Path Traversal source API in library 'filesystem'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "filesystem"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "filesystem"
+    patterns:
+      - pattern-either:
+          - pattern: $TAINTED + ...
+          - pattern: ... + $TAINTED
+          - pattern: filepath.Join(...)
+          - pattern: fmt.Sprintf(...)
+          - pattern: "($REQUEST : http.Request).$SOURCE_METHOD"
+          - pattern: os.Getenv(...)
+          - pattern: path.Join(...)
+          - pattern: tar.OpenReader(...)
+          - pattern: zip.OpenReader(...)

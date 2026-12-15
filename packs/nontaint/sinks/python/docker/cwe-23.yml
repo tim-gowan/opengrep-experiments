@@ -1,0 +1,18 @@
+rules:
+  - id: python.docker.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'docker'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "docker"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)

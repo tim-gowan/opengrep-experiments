@@ -1,0 +1,20 @@
+rules:
+  - id: typescript.angular.cwe-79.sink
+    languages: [typescript, javascript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: $sce.trustAs(...)
+          - pattern: $sce.trustAsHtml(...)
+          - pattern: $X.$TRUST($Y)

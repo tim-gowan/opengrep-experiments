@@ -1,0 +1,22 @@
+rules:
+  - id: java.guava.cwe-916.sink
+    languages: [java]
+    message: "CWE-916 sink API in library 'guava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "guava"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "guava"
+    patterns:
+      - pattern-either:
+          - pattern: Hashing.md5(...)
+          - pattern: Hashing.sha1(...)
+          - pattern: Mac.getInstance(...)
+          - pattern: md5(...)
+          - pattern: sha1(...)

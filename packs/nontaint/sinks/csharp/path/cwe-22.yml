@@ -1,0 +1,25 @@
+rules:
+  - id: csharp.path.cwe-22.sink
+    languages: [csharp]
+    message: "CWE-22: Path Traversal sink API in library 'path'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "path"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "path"
+    patterns:
+      - pattern-either:
+          - pattern: System.IO.File.Copy(...)
+          - pattern: System.IO.File.Create(...)
+          - pattern: System.IO.File.Delete(...)
+          - pattern: System.IO.File.Move(...)
+          - pattern: System.IO.File.Open(...)
+          - pattern: System.IO.File.OpenRead(...)
+          - pattern: System.IO.File.Replace(...)
+          - pattern: new System.IO.FileInfo(...)

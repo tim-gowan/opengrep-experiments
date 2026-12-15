@@ -1,0 +1,18 @@
+rules:
+  - id: go.prometheus.cwe-601.sink
+    languages: [go]
+    message: "CWE-601 sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Redirect(...)

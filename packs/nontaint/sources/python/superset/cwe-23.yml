@@ -1,0 +1,23 @@
+rules:
+  - id: python.superset.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: filename(...)
+          - pattern: lang(...)
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv
+          - pattern: uuid(...)

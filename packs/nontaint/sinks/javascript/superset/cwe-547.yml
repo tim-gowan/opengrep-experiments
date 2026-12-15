@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.superset.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: apiKey(...)
+          - pattern: $OBJ.sign(...)
+          - pattern: jwtCookieName(...)
+          - pattern: KEY(...)
+          - pattern: MAPBOX_API_KEY(...)
+          - pattern: mapboxApiKey(...)
+          - pattern: OAUTH_STORAGE_EVENT_KEY(...)
+          - pattern: SUPERSET_SECRET_KEY(...)

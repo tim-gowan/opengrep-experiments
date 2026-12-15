@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.scikit-learn.cwe-190.source
+    languages: [cpp]
+    message: "CWE-190 source API in library 'scikit-learn'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-190"
+      library: "scikit-learn"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scikit-learn"
+    patterns:
+      - pattern-either:
+          - pattern: nr_class(...)
+          - pattern: nr_feature(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: python.transformers.cwe-22.sink
+    languages: [python]
+    message: "CWE-22: Path Traversal sink API in library 'transformers'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "transformers"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.extract(...)
+          - pattern: $OBJ.extractall(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.curl.cwe-312.source
+    languages: [cpp]
+    message: "CWE-312 source API in library 'curl'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-312"
+      library: "curl"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "curl"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

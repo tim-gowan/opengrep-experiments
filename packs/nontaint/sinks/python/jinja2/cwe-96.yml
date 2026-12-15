@@ -1,0 +1,18 @@
+rules:
+  - id: python.jinja2.cwe-96.sink
+    languages: [python]
+    message: "CWE-96 sink API in library 'jinja2'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-96"
+      library: "jinja2"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "jinja2"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.from_string(...)

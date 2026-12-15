@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.curl.cwe-170.sink
+    languages: [cpp]
+    message: "CWE-170 sink API in library 'curl'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-170"
+      library: "curl"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "curl"
+    patterns:
+      - pattern-either:
+          - pattern: malloc(...)
+          - pattern: strlen(...)

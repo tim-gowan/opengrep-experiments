@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.express.cwe-915.sink
+    languages: [typescript, javascript]
+    message: "CWE-915 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-915"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: Object.assign(...)

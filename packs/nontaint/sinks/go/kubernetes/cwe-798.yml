@@ -1,0 +1,36 @@
+rules:
+  - id: go.kubernetes.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: authInfoWithBasic.Password
+          - pattern: authInfoWithBasic.Username
+          - pattern: c.Password
+          - pattern: c.Username
+          - pattern: clientConfig.Impersonate.UserName
+          - pattern: config.Impersonate.UserName
+          - pattern: config.Username
+          - pattern: expectedConfig.AuthInfos
+          - pattern: expectedPasswd(...)
+          - pattern: impersonationConfig.Impersonate.UserName
+          - pattern: p.Spec.SecurityContext.SELinuxOptions.User
+          - pattern: pandaConfig.Impersonate.UserName
+          - pattern: passwd(...)
+          - pattern: Password(...)
+          - pattern: r.Status.User.Username
+          - pattern: StorageDriverPassword(...)
+          - pattern: testUserConfig.Impersonate.UserName
+          - pattern: User(...)
+          - pattern: username(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Hostname(...)

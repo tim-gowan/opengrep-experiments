@@ -1,0 +1,22 @@
+rules:
+  - id: java.java.cwe-22.source
+    languages: [java]
+    message: "CWE-22: Path Traversal source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: "$PARAM = $VALS[$INDEX];"
+          - pattern: (HttpServletRequest $REQ)
+          - pattern: $COOKIE.getValue(...)
+          - pattern: (ServletRequest $REQ).$METHOD(...)
+          - pattern: (ServletRequest $REQ).$REQFUNC(...)

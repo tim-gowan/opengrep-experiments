@@ -1,0 +1,28 @@
+rules:
+  - id: java.java.cwe-22.sink
+    languages: [java]
+    message: "CWE-22: Path Traversal sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $CLASS.getResource($FILE, ...)
+          - pattern: $CLASS.getResourceAsStream($FILE, ...)
+          - pattern: $CLASS.getResources($FILE, ...)
+          - pattern: (java.nio.file.Paths $PATHS).get(...)
+          - pattern: (Class $CLASS).getResource($FILE, ...)
+          - pattern: (Class $CLASS).getResources($FILE, ...)
+          - pattern: (java.io.File $FILE) = ...
+          - pattern: new java.io.FileInputStream(...)
+          - pattern: (java.io.FileOutputStream $FOS) = ...
+          - pattern: new java.io.FileReader($FILE, ...)
+          - pattern: new javax.xml.transform.stream.StreamSource(...)

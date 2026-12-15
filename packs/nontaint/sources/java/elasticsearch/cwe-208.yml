@@ -1,0 +1,19 @@
+rules:
+  - id: java.elasticsearch.cwe-208.source
+    languages: [java]
+    message: "CWE-208 source API in library 'elasticsearch'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "elasticsearch"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: digest(...)
+          - pattern: $OBJ.getKeyValue(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.eval.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'eval'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "eval"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "eval"
+    patterns:
+      - pattern-either:
+          - pattern: require($REQ, ...)

@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.express.cwe-1287.source
+    languages: [javascript, typescript]
+    message: "CWE-1287 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined,mined-local"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: req.body.email
+          - pattern: req.body.links
+          - pattern: req.body.password
+          - pattern: req.body.passwordRepeat
+          - pattern: req.query.key
+          - pattern: req.query.keys
+          - pattern: req.query.return_to
+          - pattern: req.query.test

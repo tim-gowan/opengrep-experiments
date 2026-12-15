@@ -1,0 +1,20 @@
+rules:
+  - id: csharp.injection.cwe-611.sink
+    languages: [csharp]
+    message: "CWE-611 sink API in library 'injection'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "injection"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "injection"
+    patterns:
+      - pattern-either:
+          - pattern: (XmlDocument $DOC).Load(...);
+          - pattern: (XmlDocument $DOC).LoadXml(...);
+          - pattern: System.Xml.XmlReader.Create(..., $SETTINGS);

@@ -1,0 +1,26 @@
+rules:
+  - id: python.flask.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: flask.request.args.get(...)
+          - pattern: flask.request.cookies.get(...)
+          - pattern: flask.request.form.get(...)
+          - pattern: flask.request.get_json()
+          - pattern: flask.request.headers.get(...)
+          - pattern: flask.request.url
+          - pattern: flask.request.values.get(...)
+          - pattern: flask.request.view_args.get(...)
+          - pattern: request

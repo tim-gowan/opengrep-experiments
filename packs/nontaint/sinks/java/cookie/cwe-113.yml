@@ -1,0 +1,21 @@
+rules:
+  - id: java.cookie.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'cookie'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "cookie"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "cookie"
+    patterns:
+      - pattern-either:
+          - pattern: "($X.servlet.http.HttpServletResponse $RES).addHeader(\"$KEY\", ...);"
+          - pattern: $C.setValue(...);
+          - pattern: "new javax.servlet.http.Cookie(\"$KEY\", ...);"
+          - pattern: "($X.servlet.http.HttpServletResponse $RES).setHeader(\"$KEY\", ...);"

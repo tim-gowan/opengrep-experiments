@@ -1,0 +1,18 @@
+rules:
+  - id: python.python-dateutil.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'python-dateutil'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "python-dateutil"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "python-dateutil"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)

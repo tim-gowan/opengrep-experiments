@@ -1,0 +1,30 @@
+rules:
+  - id: java.lucene.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'lucene'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "lucene"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: Files.delete(...)
+          - pattern: Files.list(...)
+          - pattern: Files.move(...)
+          - pattern: Files.newBufferedReader(...)
+          - pattern: Files.newBufferedWriter(...)
+          - pattern: Files.newDirectoryStream(...)
+          - pattern: Files.newInputStream(...)
+          - pattern: Files.newOutputStream(...)
+          - pattern: Files.readAllBytes(...)
+          - pattern: Files.readString(...)
+          - pattern: Files.walkFileTree(...)
+          - pattern: FSDirectory.open(...)
+          - pattern: IndexWriter(...)

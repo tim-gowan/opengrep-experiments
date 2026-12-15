@@ -1,0 +1,18 @@
+rules:
+  - id: python.superset.cwe-89.source
+    languages: [python]
+    message: "CWE-89: SQL Injection source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.post(...)

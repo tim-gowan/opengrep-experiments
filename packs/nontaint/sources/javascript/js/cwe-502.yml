@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.js.cwe-502.source
+    languages: [javascript, typescript]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: decodeURIComponent(document.cookie)
+          - pattern: document.cookie

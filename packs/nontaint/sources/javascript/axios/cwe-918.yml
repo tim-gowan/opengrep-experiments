@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.axios.cwe-918.source
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'axios'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "axios"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: url(...)

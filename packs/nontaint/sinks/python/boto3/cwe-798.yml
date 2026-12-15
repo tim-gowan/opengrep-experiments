@@ -1,0 +1,18 @@
+rules:
+  - id: python.boto3.cwe-798.sink
+    languages: [python]
+    message: "CWE-798 sink API in library 'boto3'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "boto3"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "boto3"
+    patterns:
+      - pattern-either:
+          - pattern: "$W(...,$TOKEN=\"$VALUE\",...)"

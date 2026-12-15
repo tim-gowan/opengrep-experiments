@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.vault.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)
+          - pattern: root_password_ttl(...)
+          - pattern: USER_PASSWORD(...)

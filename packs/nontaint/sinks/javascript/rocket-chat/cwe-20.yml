@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.rocket-chat.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'rocket-chat'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "rocket-chat"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)
+          - pattern: msg(...)
+          - pattern: url(...)
+          - pattern: "{ data, source })(...)"

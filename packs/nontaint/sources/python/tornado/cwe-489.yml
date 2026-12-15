@@ -1,0 +1,18 @@
+rules:
+  - id: python.tornado.cwe-489.source
+    languages: [python]
+    message: "CWE-489 source API in library 'tornado'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-489"
+      library: "tornado"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: True(...)

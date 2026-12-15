@@ -1,0 +1,18 @@
+rules:
+  - id: go.beego.cwe-614.sink
+    languages: [go]
+    message: "CWE-614 sink API in library 'beego'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "beego"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "beego"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.SetCookie(...)

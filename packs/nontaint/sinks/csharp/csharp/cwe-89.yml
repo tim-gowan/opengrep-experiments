@@ -1,0 +1,19 @@
+rules:
+  - id: csharp.csharp.cwe-89.sink
+    languages: [csharp]
+    message: "CWE-89: SQL Injection sink API in library 'csharp'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "csharp"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "csharp"
+    patterns:
+      - pattern-either:
+          - pattern: $CMD.$PATTERN = $VALUE;
+          - pattern: new $PATTERN($CMD,...)

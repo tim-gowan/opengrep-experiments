@@ -1,0 +1,19 @@
+rules:
+  - id: go.kubernetes.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Printf(...)
+          - pattern: $OBJ.Println(...)

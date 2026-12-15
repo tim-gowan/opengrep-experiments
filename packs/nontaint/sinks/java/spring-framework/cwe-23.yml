@@ -1,0 +1,21 @@
+rules:
+  - id: java.spring-framework.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: FileCopyUtils.copy(...)
+          - pattern: FileCopyUtils.copyToByteArray(...)
+          - pattern: Files.copy(...)
+          - pattern: Files.newInputStream(...)

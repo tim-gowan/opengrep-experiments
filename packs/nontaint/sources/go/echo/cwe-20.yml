@@ -1,0 +1,18 @@
+rules:
+  - id: go.echo.cwe-20.source
+    languages: [go]
+    message: "CWE-20: Improper Input Validation source API in library 'echo'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "echo"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "echo"
+    patterns:
+      - pattern-either:
+          - pattern: $C.QueryParam(...)

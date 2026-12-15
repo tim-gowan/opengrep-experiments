@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.nestjs.cwe-79.source
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting source API in library 'nestjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "nestjs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nestjs"
+    patterns:
+      - pattern-either:
+          - pattern: req(...)
+          - pattern: tenant(...)

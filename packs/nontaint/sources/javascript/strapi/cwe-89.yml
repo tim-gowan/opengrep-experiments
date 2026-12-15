@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.strapi.cwe-89.source
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection source API in library 'strapi'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "strapi"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: body(...)
+          - pattern: select(...)

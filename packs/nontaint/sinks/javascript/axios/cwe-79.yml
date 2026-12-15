@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.axios.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'axios'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "axios"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: end(...)
+          - pattern: err.message
+          - pattern: formatDate(...)
+          - pattern: JSON.stringify(...)
+          - pattern: $OBJ.map(...)
+          - pattern: response.data.message
+          - pattern: send(...)
+          - pattern: user.data.name

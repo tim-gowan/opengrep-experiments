@@ -1,0 +1,25 @@
+rules:
+  - id: go.injection.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'injection'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "injection"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "injection"
+    patterns:
+      - pattern-either:
+          - pattern: $C.Get(...)
+          - pattern: $C.Head(...)
+          - pattern: ftp.Dial(...)
+          - pattern: http.Get(...)
+          - pattern: http.Head(...)
+          - pattern: http.Post(...)
+          - pattern: ldap.DialURL(...)
+          - pattern: smtp.Dial(...)

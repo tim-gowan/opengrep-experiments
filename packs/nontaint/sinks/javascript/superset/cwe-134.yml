@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.superset.cwe-134.sink
+    languages: [javascript, typescript]
+    message: "CWE-134: Use of Externally-Controlled Format String sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: error(...)

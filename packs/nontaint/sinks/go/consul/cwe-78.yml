@@ -1,0 +1,18 @@
+rules:
+  - id: go.consul.cwe-78.sink
+    languages: [go]
+    message: "CWE-78: OS Command Injection sink API in library 'consul'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "consul"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: os.StartProcess(...)

@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.express.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: body
+          - pattern: cookies
+          - pattern: get(...)
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query

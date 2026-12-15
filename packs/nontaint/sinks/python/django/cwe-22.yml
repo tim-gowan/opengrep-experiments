@@ -1,0 +1,23 @@
+rules:
+  - id: python.django.cwe-22.sink
+    languages: [python]
+    message: "CWE-22: Path Traversal sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: $ENV.get_template(...)
+          - pattern: os.$METHOD($VAR)
+          - pattern: "open(f\"...\", ...)"
+          - pattern: shutil.copy($SRC, $DEST)
+          - pattern: shutil.move($SRC, $DEST)
+          - pattern: shutil.rmtree($DIR)

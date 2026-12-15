@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.webpack.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'webpack'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "webpack"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webpack"
+    patterns:
+      - pattern-either:
+          - pattern: require(...)
+          - pattern: stringify(...)

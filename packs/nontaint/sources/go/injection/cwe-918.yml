@@ -1,0 +1,20 @@
+rules:
+  - id: go.injection.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'injection'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "injection"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "injection"
+    patterns:
+      - pattern-either:
+          - pattern: "($REQ : *http.Request)"
+          - pattern: os.Getenv(...)
+          - pattern: os.Stdin

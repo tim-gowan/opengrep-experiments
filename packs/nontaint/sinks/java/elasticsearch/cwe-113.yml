@@ -1,0 +1,24 @@
+rules:
+  - id: java.elasticsearch.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getOptions(...)
+          - pattern: $OBJ.addHeader(...)
+          - pattern: OtlpHttpLogRecordExporter.builder(...)
+          - pattern: OtlpHttpMetricExporter.builder(...)
+          - pattern: OtlpHttpSpanExporter.builder(...)
+          - pattern: RequestOptions.DEFAULT.toBuilder(...)
+          - pattern: systemIndexWarningHandlerOptions(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.tensorflow.cwe-862.sink
+    languages: [cpp]
+    message: "CWE-862 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-862"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: fchmod(...)

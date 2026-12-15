@@ -1,0 +1,18 @@
+rules:
+  - id: java.java.cwe-90.sink
+    languages: [java]
+    message: "CWE-90 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-90"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.naming.directory.DirContext $CTX).search(...)

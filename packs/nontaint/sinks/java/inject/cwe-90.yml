@@ -1,0 +1,25 @@
+rules:
+  - id: java.inject.cwe-90.sink
+    languages: [java]
+    message: "CWE-90 sink API in library 'inject'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-90"
+      library: "inject"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "inject"
+    patterns:
+      - pattern-either:
+          - pattern: (DirContext $C)
+          - pattern: (EventDirContext $EDC)
+          - pattern: (InitialDirContext $IDC)
+          - pattern: (LdapContext $LC)
+          - pattern: (LdapCtx $LC)
+          - pattern: (LdapOperations $LO)
+          - pattern: (LdapTemplate $LT)
+          - pattern: $CTX.lookup(...)

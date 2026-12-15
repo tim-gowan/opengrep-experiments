@@ -1,0 +1,19 @@
+rules:
+  - id: python.os.cwe-78.sink
+    languages: [python]
+    message: "CWE-78: OS Command Injection sink API in library 'os'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "os"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "os"
+    patterns:
+      - pattern-either:
+          - pattern: os.popen(...)
+          - pattern: os.system(...)

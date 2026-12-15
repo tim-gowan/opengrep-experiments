@@ -1,0 +1,41 @@
+rules:
+  - id: cpp.tensorflow.cwe-401.sink
+    languages: [cpp]
+    message: "CWE-401 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-401"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: absl(...)
+          - pattern: AddressToWorkerMap(...)
+          - pattern: aligned_alloc(...)
+          - pattern: AsyncOpKernelDoneCallback(...)
+          - pattern: AsyncState(...)
+          - pattern: atomic_int_fast32_t(...)
+          - pattern: BasicEchoFdPoll(...)
+          - pattern: Batch(...)
+          - pattern: Bucket(...)
+          - pattern: Call(...)
+          - pattern: "Call<Service, GrpcService, RequestMessage, ResponseMessage>(...)"
+          - pattern: calloc(...)
+          - pattern: CancellationManager(...)
+          - pattern: char(...)
+          - pattern: CleanupBroadcastHelper(...)
+          - pattern: CollectiveParams(...)
+          - pattern: CollGroupParams(...)
+          - pattern: Delegate(...)
+          - pattern: DeviceCompilationProfiler(...)
+          - pattern: DummyResourceForTest(...)
+          - pattern: DynamicBuffer(...)
+          - pattern: EagerContext(...)
+          - pattern: EnsureUint8WeightsSafeForFastInt8Kernels(...)
+          - pattern: EventsWriter(...)

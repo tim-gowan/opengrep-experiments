@@ -1,0 +1,19 @@
+rules:
+  - id: java.kafka.cwe-470.source
+    languages: [java]
+    message: "CWE-470 source API in library 'kafka'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-470"
+      library: "kafka"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)
+          - pattern: legacyArgs(...)

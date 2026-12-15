@@ -1,0 +1,18 @@
+rules:
+  - id: java.cassandra.cwe-470.sink
+    languages: [java]
+    message: "CWE-470 sink API in library 'cassandra'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-470"
+      library: "cassandra"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: Class.forName(...)

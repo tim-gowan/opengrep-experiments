@@ -1,0 +1,19 @@
+rules:
+  - id: java.fs.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'fs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "fs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.s3a.access.key
+          - pattern: fs.s3a.secret.key

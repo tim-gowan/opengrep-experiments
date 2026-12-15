@@ -1,0 +1,27 @@
+rules:
+  - id: javascript.express.cwe-918.source
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$TYPE
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: req.body.$PARAM
+          - pattern: "req.headers[$HEADER]"
+          - pattern: req.params.$PARAM
+          - pattern: req.query.$PARAM

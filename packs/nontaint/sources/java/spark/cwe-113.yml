@@ -1,0 +1,18 @@
+rules:
+  - id: java.spark.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'spark'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "spark"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getHeader(...)

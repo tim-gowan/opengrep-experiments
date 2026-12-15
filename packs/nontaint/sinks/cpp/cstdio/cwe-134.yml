@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.cstdio.cwe-134.sink
+    languages: [cpp]
+    message: "CWE-134: Use of Externally-Controlled Format String sink API in library 'cstdio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "cstdio"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "cstdio"
+    patterns:
+      - pattern-either:
+          - pattern: "std::printf(...)"

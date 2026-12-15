@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.nextjs.cwe-547.source
+    languages: [javascript, typescript]
+    message: "CWE-547 source API in library 'nextjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "nextjs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: DVgHU.feqOSsssV5gHY
+          - pattern: process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.uuid.cwe-916.sink
+    languages: [javascript, typescript]
+    message: "CWE-916 sink API in library 'uuid'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "uuid"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "uuid"
+    patterns:
+      - pattern-either:
+          - pattern: createHash(...)

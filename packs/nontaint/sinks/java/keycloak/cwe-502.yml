@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-502.sink
+    languages: [java]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: ObjectInputStream(...)

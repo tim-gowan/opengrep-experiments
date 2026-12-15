@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.js.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: $PROC.$EXEC($CMD)
+          - pattern: $PROC($CMD)

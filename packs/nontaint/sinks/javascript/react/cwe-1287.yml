@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.react.cwe-1287.sink
+    languages: [javascript, typescript]
+    message: "CWE-1287 sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: includes(...)
+          - pattern: slice(...)

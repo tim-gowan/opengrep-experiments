@@ -1,0 +1,21 @@
+rules:
+  - id: java.apache-struts-2.cwe-917.source
+    languages: [java]
+    message: "CWE-917 source API in library 'apache-struts-2'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-917"
+      library: "apache-struts-2"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-struts-2"
+    patterns:
+      - pattern-either:
+          - pattern: "(Map<String, ?> $M)"
+          - pattern: "(Map<String, Object> $M)"
+          - pattern: "(Map<String, String> $M)"
+          - pattern: (String $S)

@@ -1,0 +1,27 @@
+rules:
+  - id: java.java.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $X + $INPUT
+          - pattern: $X += $INPUT
+          - pattern: (HttpServletRequest $REQ)
+          - pattern: (String $INPUT)
+          - pattern: (String $STR).concat($INPUT)
+          - pattern: $INPUT.concat(...)
+          - pattern: new $STRB(..., $INPUT, ...)
+          - pattern: $STRB.append($INPUT)
+          - pattern: String.format(..., $INPUT, ...)
+          - pattern: String.join(..., $INPUT, ...)

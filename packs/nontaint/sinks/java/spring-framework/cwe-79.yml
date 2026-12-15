@@ -1,0 +1,25 @@
+rules:
+  - id: java.spring-framework.cwe-79.sink
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: body(...)
+          - pattern: content(...)
+          - pattern: data.param1
+          - pattern: $OBJ.hasErrors(...)
+          - pattern: Flux.just(...)
+          - pattern: $OBJ.toString(...)
+          - pattern: StreamUtils.copyToString(...)
+          - pattern: String.format(...)

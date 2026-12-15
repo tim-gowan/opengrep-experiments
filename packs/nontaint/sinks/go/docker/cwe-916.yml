@@ -1,0 +1,19 @@
+rules:
+  - id: go.docker.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'docker'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "docker"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)
+          - pattern: $OBJ.Sum(...)

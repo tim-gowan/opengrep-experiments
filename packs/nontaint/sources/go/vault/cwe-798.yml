@@ -1,0 +1,19 @@
+rules:
+  - id: go.vault.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'vault'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "vault"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: "`ALTER USER '{{username}}' WITH PASSWORD '{{password}}';`(...)"
+          - pattern: yourStrong(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.electron.cwe-23.sink
+    languages: [cpp]
+    message: "CWE-23 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: in(...)
+          - pattern: out(...)

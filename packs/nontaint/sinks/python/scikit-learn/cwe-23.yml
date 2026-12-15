@@ -1,0 +1,20 @@
+rules:
+  - id: python.scikit-learn.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'scikit-learn'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "scikit-learn"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scikit-learn"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.dump(...)
+          - pattern: open(...)
+          - pattern: $OBJ.copy2(...)

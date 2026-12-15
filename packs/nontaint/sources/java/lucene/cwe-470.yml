@@ -1,0 +1,18 @@
+rules:
+  - id: java.lucene.cwe-470.source
+    languages: [java]
+    message: "CWE-470 source API in library 'lucene'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-470"
+      library: "lucene"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)

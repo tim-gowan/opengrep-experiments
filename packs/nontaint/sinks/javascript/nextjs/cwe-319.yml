@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.nextjs.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: get(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: $OBJ.request(...)
+          - pattern: request(...)

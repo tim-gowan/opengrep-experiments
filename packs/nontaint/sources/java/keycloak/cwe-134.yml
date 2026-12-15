@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-134.source
+    languages: [java]
+    message: "CWE-134: Use of Externally-Controlled Format String source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: PathParam(...)

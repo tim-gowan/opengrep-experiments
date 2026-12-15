@@ -1,0 +1,20 @@
+rules:
+  - id: go.go.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'go'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "go"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: "($REQ : http.Request).$FIELD"
+          - pattern: "($CONTEXT : $LIB.Context).$FIELD"
+          - pattern: "($CONTEXT : $LIB.Context).Request.URL.Query().Get(...)"

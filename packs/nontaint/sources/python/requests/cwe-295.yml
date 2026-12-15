@@ -1,0 +1,18 @@
+rules:
+  - id: python.requests.cwe-295.source
+    languages: [python]
+    message: "CWE-295 source API in library 'requests'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "requests"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "requests"
+    patterns:
+      - pattern-either:
+          - pattern: verify(...)

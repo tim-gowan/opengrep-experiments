@@ -1,0 +1,21 @@
+rules:
+  - id: go.go.cwe-601.source
+    languages: [go]
+    message: "CWE-601 source API in library 'go'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "go"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: "fmt.Fprintf($F, \"$URLSTR\", $INPUT, ...)"
+          - pattern: "fmt.Printf(\"$URLSTR\", $INPUT, ...)"
+          - pattern: "fmt.Sprintf(\"$URLSTR\", $INPUT, ...)"
+          - pattern: "($REQUEST : http.Request).$ANYTHING"

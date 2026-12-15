@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.react.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)
+          - pattern: "{data, source})(...)"

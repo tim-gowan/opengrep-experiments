@@ -1,0 +1,21 @@
+rules:
+  - id: interfile-smoke-holocron-forward
+    message: "Forward pass: source(...) reaches Helper.process boundary"
+    severity: WARNING
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+      taint_focus_on: source
+    pattern-sources:
+      - pattern: source(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: $OBJ.process($INPUT)
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: Helper().process($INPUT)
+          - focus-metavariable: $INPUT
+    metadata:
+      finding_type: source
+      capability: holocron-forward

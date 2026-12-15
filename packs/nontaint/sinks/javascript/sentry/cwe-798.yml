@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.sentry.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: authenticate(...)
+          - pattern: password(...)
+          - pattern: passwordNew(...)

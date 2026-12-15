@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.strapi.cwe-78.source
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection source API in library 'strapi'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "strapi"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

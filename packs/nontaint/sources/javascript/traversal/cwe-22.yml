@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.traversal.cwe-22.source
+    languages: [javascript, typescript]
+    message: "CWE-22: Path Traversal source API in library 'traversal'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "traversal"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "traversal"
+    patterns:
+      - pattern-either:
+          - pattern: "function ($REQ, $RES, ...) {...}"

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.jwt.cwe-327.sink
+    languages: [javascript, typescript]
+    message: "CWE-327 sink API in library 'jwt'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "jwt"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "jwt"
+    patterns:
+      - pattern-either:
+          - pattern: "$JWT.sign($P, $X, {...,algorithm:'none',...},...)"
+          - pattern: "$JWT.verify($P, $X, {...,algorithms:[...,'none',...],...},...)"

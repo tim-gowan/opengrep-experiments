@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.lodash.cwe-400.sink
+    languages: [javascript, typescript]
+    message: "CWE-400 sink API in library 'lodash'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "lodash"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lodash"
+    patterns:
+      - pattern-either:
+          - pattern: RegExp(...)

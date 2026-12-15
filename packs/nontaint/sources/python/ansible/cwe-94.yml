@@ -1,0 +1,19 @@
+rules:
+  - id: python.ansible.cwe-94.source
+    languages: [python]
+    message: "CWE-94: Code Injection source API in library 'ansible'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "ansible"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: sys.argv

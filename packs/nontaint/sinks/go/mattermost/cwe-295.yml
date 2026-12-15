@@ -1,0 +1,18 @@
+rules:
+  - id: go.mattermost.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: InsecureSkipVerify(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: java.jenkins.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'jenkins'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "jenkins"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)
+          - pattern: $OBJ.getCookieManager(...)

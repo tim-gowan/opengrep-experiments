@@ -1,0 +1,19 @@
+rules:
+  - id: go.grafana.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)
+          - pattern: $OBJ.Sum(...)

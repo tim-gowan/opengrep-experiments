@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.ghost.cwe-347.sink
+    languages: [javascript, typescript]
+    message: "CWE-347 sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-347"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: algorithm(...)
+          - pattern: $OBJ.decode(...)

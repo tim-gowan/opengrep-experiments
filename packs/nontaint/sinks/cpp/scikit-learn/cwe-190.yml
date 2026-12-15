@@ -1,0 +1,20 @@
+rules:
+  - id: cpp.scikit-learn.cwe-190.sink
+    languages: [cpp]
+    message: "CWE-190 sink API in library 'scikit-learn'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-190"
+      library: "scikit-learn"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scikit-learn"
+    patterns:
+      - pattern-either:
+          - pattern: i(...)
+          - pattern: nr_w(...)
+          - pattern: w_size(...)

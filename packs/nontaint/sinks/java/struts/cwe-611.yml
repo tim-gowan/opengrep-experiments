@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-611.sink
+    languages: [java]
+    message: "CWE-611 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse(...)

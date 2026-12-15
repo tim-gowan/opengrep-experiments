@@ -1,0 +1,18 @@
+rules:
+  - id: java.express.cwe-502.source
+    languages: [java]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.getHeader(...)

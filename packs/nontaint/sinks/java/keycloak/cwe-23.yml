@@ -1,0 +1,32 @@
+rules:
+  - id: java.keycloak.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.listFiles(...)
+          - pattern: DB_DIR.exists(...)
+          - pattern: File(...)
+          - pattern: FileInputStream(...)
+          - pattern: Files.copy(...)
+          - pattern: Files.lines(...)
+          - pattern: FileUtils.copyFileToDirectory(...)
+          - pattern: FileUtils.deleteDirectory(...)
+          - pattern: FileUtils.deleteQuietly(...)
+          - pattern: FileWriter(...)
+          - pattern: if(...)
+          - pattern: INSTALL_DIR.listFiles(...)
+          - pattern: INSTALL_DIR.mkdirs(...)
+          - pattern: $OBJ.deleteDirectory(...)
+          - pattern: $OBJ.readFileToString(...)

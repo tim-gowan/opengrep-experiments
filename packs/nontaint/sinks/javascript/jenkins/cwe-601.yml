@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.jenkins.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'jenkins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "jenkins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: assign(...)
+          - pattern: replace(...)

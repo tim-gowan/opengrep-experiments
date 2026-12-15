@@ -1,0 +1,20 @@
+rules:
+  - id: python.scrapy.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'scrapy'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "scrapy"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scrapy"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.md5(...)
+          - pattern: $OBJ.sha1(...)
+          - pattern: sha1(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: python.superset.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.dump(...)
+          - pattern: open(...)
+          - pattern: Path(...)
+          - pattern: super(...)

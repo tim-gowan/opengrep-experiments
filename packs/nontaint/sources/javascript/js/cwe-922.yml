@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.js.cwe-922.source
+    languages: [javascript, typescript]
+    message: "CWE-922 source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-922"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: $DECODEDTOKEN = $JWT($TOKEN)
+          - pattern: $DECODEDTOKEN = $JWT.decode($TOKEN)
+          - pattern: $DECODEDTOKEN = $JWT.verify($TOKEN, $SECRET)

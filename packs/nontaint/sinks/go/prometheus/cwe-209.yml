@@ -1,0 +1,18 @@
+rules:
+  - id: go.prometheus.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintf(...)

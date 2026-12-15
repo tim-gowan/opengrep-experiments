@@ -1,0 +1,21 @@
+rules:
+  - id: python.requests.cwe-319.sink
+    languages: [python]
+    message: "CWE-319 sink API in library 'requests'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "requests"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "requests"
+    patterns:
+      - pattern-either:
+          - pattern: requests.request($METHOD, $SINK, ...)
+          - pattern: requests.Session(...).$W($SINK, ...)
+          - pattern: $SESSION.request($METHOD, $SINK, ...)
+          - pattern: $SESSION.$W($SINK, ...)

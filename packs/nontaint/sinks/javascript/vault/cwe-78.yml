@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.vault.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: execSync(...)

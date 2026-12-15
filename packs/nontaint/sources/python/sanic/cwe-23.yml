@@ -1,0 +1,18 @@
+rules:
+  - id: python.sanic.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'sanic'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "sanic"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ

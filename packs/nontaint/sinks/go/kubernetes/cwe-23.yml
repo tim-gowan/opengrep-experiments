@@ -1,0 +1,22 @@
+rules:
+  - id: go.kubernetes.cwe-23.sink
+    languages: [go]
+    message: "CWE-23 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: os.Open(...)
+          - pattern: os.OpenFile(...)
+          - pattern: os.ReadDir(...)
+          - pattern: os.ReadFile(...)
+          - pattern: os.WriteFile(...)

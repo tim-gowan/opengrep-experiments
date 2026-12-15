@@ -1,0 +1,19 @@
+rules:
+  - id: java.java.cwe-74.source
+    languages: [java]
+    message: "CWE-74 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-74"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: TransformerFactory $FACTORY = TransformerFactory.$INSTANCE();
+          - pattern: StreamSource $XSLT = new StreamSource($SOCK.$GETSTREAM());

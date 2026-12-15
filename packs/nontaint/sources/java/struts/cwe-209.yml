@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-209.source
+    languages: [java]
+    message: "CWE-209 source API in library 'struts'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "struts"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getStackTrace(...)

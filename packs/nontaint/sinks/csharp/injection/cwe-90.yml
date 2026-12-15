@@ -1,0 +1,22 @@
+rules:
+  - id: csharp.injection.cwe-90.sink
+    languages: [csharp]
+    message: "CWE-90 sink API in library 'injection'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-90"
+      library: "injection"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "injection"
+    patterns:
+      - pattern-either:
+          - pattern: (System.DirectoryServices.AccountManagement.UserPrincipal $SEARCHREQ).$PROP = $TAINTED
+          - pattern: System.DirectoryServices.AccountManagement.UserPrincipal.FindByIdentity(...)
+          - pattern: new System.DirectoryServices.DirectoryEntry(...)
+          - pattern: new System.DirectoryServices.DirectorySearcher(...)
+          - pattern: new System.DirectoryServices.Protocols.SearchRequest(...)

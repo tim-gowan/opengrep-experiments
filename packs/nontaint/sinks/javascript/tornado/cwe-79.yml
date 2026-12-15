@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.tornado.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'tornado'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "tornado"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: append(...)

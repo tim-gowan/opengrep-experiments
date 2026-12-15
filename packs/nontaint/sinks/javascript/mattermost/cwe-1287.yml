@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.mattermost.cwe-1287.sink
+    languages: [javascript, typescript]
+    message: "CWE-1287 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: length(...)
+          - pattern: toLowerCase(...)
+          - pattern: trim(...)

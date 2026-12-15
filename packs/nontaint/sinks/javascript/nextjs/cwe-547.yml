@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.nextjs.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: API_KEY(...)
+          - pattern: $OBJ.hash(...)
+          - pattern: encryptionKey(...)
+          - pattern: KEY(...)
+          - pattern: previewSecret(...)
+          - pattern: secret(...)
+          - pattern: sitecoreApiKey(...)

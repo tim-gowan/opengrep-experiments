@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.rocket-chat.cwe-1287.source
+    languages: [javascript, typescript]
+    message: "CWE-1287 source API in library 'rocket-chat'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "rocket-chat"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: membersResponse.members

@@ -1,0 +1,19 @@
+rules:
+  - id: python.requests.cwe-295.sink
+    languages: [python]
+    message: "CWE-295 sink API in library 'requests'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "requests"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "requests"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.post(...)
+          - pattern: $OBJ.get(...)

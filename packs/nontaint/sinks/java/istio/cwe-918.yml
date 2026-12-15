@@ -1,0 +1,18 @@
+rules:
+  - id: java.istio.cwe-918.sink
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: WebTarget(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.oasis-nest.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'oasis-nest'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "oasis-nest"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-nest"
+    patterns:
+      - pattern-either:
+          - pattern: createClient(...)
+          - pattern: createServer(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: request(...)

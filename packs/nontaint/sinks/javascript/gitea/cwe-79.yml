@@ -1,0 +1,30 @@
+rules:
+  - id: javascript.gitea.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: append(...)
+          - pattern: buildResultHTML(...)
+          - pattern: data(...)
+          - pattern: data.attachments
+          - pattern: data.content
+          - pattern: htmlRaw(...)
+          - pattern: htmlString(...)
+          - pattern: insertAdjacentHTML(...)
+          - pattern: $OBJ.join(...)
+          - pattern: resp.diffHtml
+          - pattern: $OBJ.text(...)
+          - pattern: respText(...)
+          - pattern: run.titleHTML

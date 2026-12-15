@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.react.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: join(...)
+          - pattern: renderApp(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.sentry.cwe-547.source
+    languages: [javascript, typescript]
+    message: "CWE-547 source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: dev.getsentry.net
+          - pattern: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.test

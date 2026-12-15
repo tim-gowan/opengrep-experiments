@@ -1,0 +1,18 @@
+rules:
+  - id: python.django-rest-framework.cwe-280.sink
+    languages: [python]
+    message: "CWE-280 sink API in library 'django-rest-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-280"
+      library: "django-rest-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django-rest-framework"
+    patterns:
+      - pattern-either:
+          - pattern: get_object(...)

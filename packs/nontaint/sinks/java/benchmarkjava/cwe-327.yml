@@ -1,0 +1,19 @@
+rules:
+  - id: java.benchmarkjava.cwe-327.sink
+    languages: [java]
+    message: "CWE-327 sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getProperty(...)
+          - pattern: $OBJ.getInstance(...)

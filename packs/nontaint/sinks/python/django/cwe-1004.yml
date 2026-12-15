@@ -1,0 +1,19 @@
+rules:
+  - id: python.django.cwe-1004.sink
+    languages: [python]
+    message: "CWE-1004 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1004"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: HttpResponse(...)
+          - pattern: $OBJ.set_cookie(...)

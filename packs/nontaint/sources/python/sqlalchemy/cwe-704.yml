@@ -1,0 +1,18 @@
+rules:
+  - id: python.sqlalchemy.cwe-704.source
+    languages: [python]
+    message: "CWE-704 source API in library 'sqlalchemy'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-704"
+      library: "sqlalchemy"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "sqlalchemy"
+    patterns:
+      - pattern-either:
+          - pattern: flask.request.$ANYTHING

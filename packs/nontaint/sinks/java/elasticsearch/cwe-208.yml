@@ -1,0 +1,18 @@
+rules:
+  - id: java.elasticsearch.cwe-208.sink
+    languages: [java]
+    message: "CWE-208 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: Arrays.equals(...)

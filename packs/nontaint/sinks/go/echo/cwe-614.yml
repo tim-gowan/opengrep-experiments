@@ -1,0 +1,18 @@
+rules:
+  - id: go.echo.cwe-614.sink
+    languages: [go]
+    message: "CWE-614 sink API in library 'echo'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "echo"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "echo"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.SetCookie(...)

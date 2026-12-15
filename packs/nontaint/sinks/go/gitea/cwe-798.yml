@@ -1,0 +1,31 @@
+rules:
+  - id: go.gitea.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: Auth(...)
+          - pattern: BindPassword(...)
+          - pattern: MirrorPassword(...)
+          - pattern: newPassword(...)
+          - pattern: OAuth2Client.Username
+          - pattern: org.UserName
+          - pattern: pass(...)
+          - pattern: passwd(...)
+          - pattern: Password(...)
+          - pattern: $OBJ.User(...)
+          - pattern: smtpConfig.Auth
+          - pattern: user(...)
+          - pattern: UserID(...)
+          - pattern: username(...)

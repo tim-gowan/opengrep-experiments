@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.vue.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'vue'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "vue"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vue"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

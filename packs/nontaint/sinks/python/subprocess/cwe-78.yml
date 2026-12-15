@@ -1,0 +1,23 @@
+rules:
+  - id: python.subprocess.cwe-78.sink
+    languages: [python]
+    message: "CWE-78: OS Command Injection sink API in library 'subprocess'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "subprocess"
+      finding_type: sink
+      category: security
+      origin: "mined,research"
+      confidence: "medium"
+      technology:
+        - "subprocess"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.create_subprocess_exec(...)
+          - pattern: subprocess.call(...)
+          - pattern: subprocess.check_call(...)
+          - pattern: subprocess.check_output(...)
+          - pattern: subprocess.Popen(...)
+          - pattern: subprocess.run(...)

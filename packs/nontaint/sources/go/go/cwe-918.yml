@@ -1,0 +1,24 @@
+rules:
+  - id: go.go.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'go'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "go"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: $X + $F
+          - pattern: "fmt.Fprintf($F, \"$URLSTR\", $INPUT, ...)"
+          - pattern: "fmt.Printf(\"$URLSTR\", $INPUT, ...)"
+          - pattern: "fmt.Sprintf(\"$URLSTR\", $INPUT, ...)"
+          - pattern: "($REQUEST : http.Request).$ANYTHING"
+          - pattern: "($CONTEXT : $VAR.Context).Request.URL.Query().Get(...)"
+          - pattern: "($CONTEXT : $VAR.Context).$FIELD"

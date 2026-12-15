@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.electron.cwe-200.source
+    languages: [javascript, typescript]
+    message: "CWE-200 source API in library 'electron'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-200"
+      library: "electron"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: e(...)
+          - pattern: err(...)

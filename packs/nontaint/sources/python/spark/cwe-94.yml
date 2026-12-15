@@ -1,0 +1,19 @@
+rules:
+  - id: python.spark.cwe-94.source
+    languages: [python]
+    message: "CWE-94: Code Injection source API in library 'spark'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "spark"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: sys.argv

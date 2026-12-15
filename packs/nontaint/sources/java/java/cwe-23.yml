@@ -1,0 +1,18 @@
+rules:
+  - id: java.java.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (java.util.zip.ZipEntry $ENTRY).getName(...)

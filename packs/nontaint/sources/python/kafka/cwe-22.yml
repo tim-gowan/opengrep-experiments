@@ -1,0 +1,19 @@
+rules:
+  - id: python.kafka.cwe-22.source
+    languages: [python]
+    message: "CWE-22: Path Traversal source API in library 'kafka'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "kafka"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.open(...)
+          - pattern: $OBJ.ZipFile(...)

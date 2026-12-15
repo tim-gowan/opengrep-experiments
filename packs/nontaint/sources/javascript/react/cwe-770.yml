@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.react.cwe-770.source
+    languages: [javascript, typescript]
+    message: "CWE-770 source API in library 'react'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "react"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: createReadStream(...)
+          - pattern: readFile(...)
+          - pattern: readFileSync(...)

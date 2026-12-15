@@ -1,0 +1,20 @@
+rules:
+  - id: java.keycloak.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)
+          - pattern: $OBJ.getEntity(...)
+          - pattern: System.getenv(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.angular.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: request(...)

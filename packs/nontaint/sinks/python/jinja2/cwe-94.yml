@@ -1,0 +1,18 @@
+rules:
+  - id: python.jinja2.cwe-94.sink
+    languages: [python]
+    message: "CWE-94: Code Injection sink API in library 'jinja2'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "jinja2"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "jinja2"
+    patterns:
+      - pattern-either:
+          - pattern: Template(...).render(...)

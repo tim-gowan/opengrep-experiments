@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

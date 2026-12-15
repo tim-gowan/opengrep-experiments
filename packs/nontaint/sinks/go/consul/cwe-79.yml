@@ -1,0 +1,19 @@
+rules:
+  - id: go.consul.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'consul'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "consul"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintf(...)
+          - pattern: $OBJ.Write(...)

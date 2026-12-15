@@ -1,0 +1,18 @@
+rules:
+  - id: java.cassandra.cwe-134.source
+    languages: [java]
+    message: "CWE-134: Use of Externally-Controlled Format String source API in library 'cassandra'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "cassandra"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)

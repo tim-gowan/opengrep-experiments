@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-918.source
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: request.GET

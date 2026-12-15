@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.system.cwe-502.sink
+    languages: [csharp]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'System'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "System"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "System"
+    patterns:
+      - pattern-either:
+          - pattern: $BF.Deserialize(...)

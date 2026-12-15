@@ -1,0 +1,25 @@
+rules:
+  - id: java.apache-struts-2.cwe-917.sink
+    languages: [java]
+    message: "CWE-917 sink API in library 'apache-struts-2'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-917"
+      library: "apache-struts-2"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-struts-2"
+    patterns:
+      - pattern-either:
+          - pattern: com.opensymphony.xwork2.util.TextParseUtil.commaDelimitedStringToSet(...)
+          - pattern: com.opensymphony.xwork2.util.TextParseUtil.shallBeIncluded(...)
+          - pattern: (org.apache.struts2.util.VelocityStrutsUtil $P).evaluate(...)
+          - pattern: (com.opensymphony.xwork2.util.ValueStack $V).findString(...)
+          - pattern: org.apache.struts2.util.StrutsUtil.findString(...)
+          - pattern: org.apache.struts2.util.StrutsUtil.findValue(..., $VAL)
+          - pattern: org.apache.struts2.util.StrutsUtil.getText(...)
+          - pattern: org.apache.struts2.util.StrutsUtil.translateVariables(...)

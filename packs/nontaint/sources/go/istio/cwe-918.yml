@@ -1,0 +1,18 @@
+rules:
+  - id: go.istio.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'istio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "istio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: r.URL.RawQuery

@@ -1,0 +1,22 @@
+rules:
+  - id: python.pycryptodome.cwe-327.source
+    languages: [python]
+    message: "CWE-327 source API in library 'pycryptodome'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "pycryptodome"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "pycryptodome"
+    patterns:
+      - pattern-either:
+          - pattern: Crypto.Hash.MD5
+          - pattern: Cryptodome.Hash.MD5
+          - pattern: cryptography.hazmat.primitives.hashes.MD5
+          - pattern: hashlib.md5
+          - pattern: "hashlib.new(..., name=\"MD5\", ...)"

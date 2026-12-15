@@ -1,0 +1,18 @@
+rules:
+  - id: java.spring-web.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'spring-web'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "spring-web"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-web"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getRequestBody(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: python.ansible.cwe-22.sink
+    languages: [python]
+    message: "CWE-22: Path Traversal sink API in library 'ansible'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "ansible"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.extractall(...)
+          - pattern: $OBJ.extract(...)

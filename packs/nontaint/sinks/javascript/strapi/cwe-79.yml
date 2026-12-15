@@ -1,0 +1,27 @@
+rules:
+  - id: javascript.strapi.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: addStatusToRelations(...)
+          - pattern: allowedActions(...)
+          - pattern: $OBJ.concat(...)
+          - pattern: ctx.body
+          - pattern: getService(...)
+          - pattern: pagination(...)
+          - pattern: $OBJ.sanitizeOutput(...)
+          - pattern: sanitizeOutput(...)
+          - pattern: $OBJ.findUniqueUID(...)
+          - pattern: $OBJ.generateUIDField(...)

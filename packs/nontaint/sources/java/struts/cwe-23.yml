@@ -1,0 +1,21 @@
+rules:
+  - id: java.struts.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'struts'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "struts"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getName(...)
+          - pattern: $OBJ.getHeader(...)
+          - pattern: $OBJ.getRequestURI(...)
+          - pattern: $OBJ.openConnection(...)

@@ -1,0 +1,24 @@
+rules:
+  - id: java.inject.cwe-22.sink
+    languages: [java]
+    message: "CWE-22: Path Traversal sink API in library 'inject'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "inject"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "inject"
+    patterns:
+      - pattern-either:
+          - pattern: (Class $C)
+          - pattern: (ClassLoader $C)
+          - pattern: $CLZ.getClassLoader()
+          - pattern: getClass()
+          - pattern: new java.io.File(...)
+          - pattern: new java.io.FileReader(...)
+          - pattern: $SRC.$METHOD(...)

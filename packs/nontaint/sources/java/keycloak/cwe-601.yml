@@ -1,0 +1,24 @@
+rules:
+  - id: java.keycloak.cwe-601.source
+    languages: [java]
+    message: "CWE-601 source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getUriInfo(...)
+          - pattern: $OBJ.getRequestUri(...)
+          - pattern: FormParam(...)
+          - pattern: Parameter(...)
+          - pattern: PathParam(...)
+          - pattern: QueryParam(...)
+          - pattern: $OBJ.getRequestURI(...)

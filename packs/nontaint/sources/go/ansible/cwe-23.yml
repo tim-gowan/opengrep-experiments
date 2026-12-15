@@ -1,0 +1,18 @@
+rules:
+  - id: go.ansible.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'ansible'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "ansible"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args

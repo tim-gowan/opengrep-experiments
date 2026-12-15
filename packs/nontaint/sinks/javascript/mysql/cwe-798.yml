@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.mysql.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'mysql'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "mysql"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mysql"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createConnection(...)

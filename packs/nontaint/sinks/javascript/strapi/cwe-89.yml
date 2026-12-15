@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.strapi.cwe-89.sink
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: query(...)
+          - pattern: raw(...)

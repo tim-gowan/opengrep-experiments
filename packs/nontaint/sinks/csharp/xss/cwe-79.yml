@@ -1,0 +1,29 @@
+rules:
+  - id: csharp.xss.cwe-79.sink
+    languages: [csharp]
+    message: "CWE-79: Cross-site Scripting sink API in library 'xss'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "xss"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "xss"
+    patterns:
+      - pattern-either:
+          - pattern: (System.Web.UI.HtmlTextWriter $E).AddAttribute(...)
+          - pattern: (System.Web.Mvc.HtmlHelper $E).Raw(...)
+          - pattern: (System.Web.UI.HtmlTextWriter $E).RenderBeginTag(...)
+          - pattern: Response.Write(...)
+          - pattern: $SCRIPTMANAGER.RegisterClientScriptBlock(...)
+          - pattern: $SCRIPTMANAGER.RegisterStartupScript(...)
+          - pattern: System.Web.UI.RegisterClientScriptBlock(...)
+          - pattern: System.Web.UI.RegisterStartupScript(...)
+          - pattern: (System.Web.UI.HtmlTextWriter $E).Write(...)
+          - pattern: (System.Web.UI.HtmlTextWriter $E).WriteAttribute(...)
+          - pattern: (System.Web.UI.HtmlTextWriter $E).WriteBeginTag(...)
+          - pattern: (System.Web.UI.HtmlTextWriter $E).WriteEndTag(...)

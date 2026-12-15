@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.tensorflow.cwe-122.sink
+    languages: [cpp]
+    message: "CWE-122 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-122"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: memcpy(...)
+          - pattern: vsprintf(...)

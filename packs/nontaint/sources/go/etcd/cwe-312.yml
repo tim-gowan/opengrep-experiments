@@ -1,0 +1,18 @@
+rules:
+  - id: go.etcd.cwe-312.source
+    languages: [go]
+    message: "CWE-312 source API in library 'etcd'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-312"
+      library: "etcd"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "etcd"
+    patterns:
+      - pattern-either:
+          - pattern: AuthUserChangePasswordResponse(...)

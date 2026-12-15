@@ -1,0 +1,30 @@
+rules:
+  - id: go.grafana.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: ActionUsersPasswordUpdate(...)
+          - pattern: BindPassword(...)
+          - pattern: cfg.BasicAuthPassword
+          - pattern: Login(...)
+          - pattern: nonScimUserInitial.Login
+          - pattern: pass(...)
+          - pattern: Password(...)
+          - pattern: RedactedPassword(...)
+          - pattern: server.BindPassword
+          - pattern: tmplResetPassword(...)
+          - pattern: updateUserCommand.Login
+          - pattern: User(...)
+          - pattern: Username(...)

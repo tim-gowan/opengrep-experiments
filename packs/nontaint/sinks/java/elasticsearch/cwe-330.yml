@@ -1,0 +1,19 @@
+rules:
+  - id: java.elasticsearch.cwe-330.sink
+    languages: [java]
+    message: "CWE-330 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-330"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: SecureRandom(...)
+          - pattern: $OBJ.setSeed(...)

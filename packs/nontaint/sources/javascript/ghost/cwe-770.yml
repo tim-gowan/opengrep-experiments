@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.ghost.cwe-770.source
+    languages: [javascript, typescript]
+    message: "CWE-770 source API in library 'ghost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "ghost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: render(...)
+          - pattern: sendFile(...)

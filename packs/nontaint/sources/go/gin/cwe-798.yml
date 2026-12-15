@@ -1,0 +1,21 @@
+rules:
+  - id: go.gin.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'gin'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "gin"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gin"
+    patterns:
+      - pattern-either:
+          - pattern: gitlab.login.only
+          - pattern: gitlab.login.only.again
+          - pattern: login.com
+          - pattern: saml.login.new

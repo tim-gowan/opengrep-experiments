@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.express.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: redirect(...)
+          - pattern: $RES.redirect(...)

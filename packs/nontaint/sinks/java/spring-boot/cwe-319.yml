@@ -1,0 +1,18 @@
+rules:
+  - id: java.spring-boot.cwe-319.sink
+    languages: [java]
+    message: "CWE-319 sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)

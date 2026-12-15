@@ -1,0 +1,19 @@
+rules:
+  - id: python.yaml.cwe-502.sink
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'yaml'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "yaml"
+      finding_type: sink
+      category: security
+      origin: "mined,research"
+      confidence: "medium"
+      technology:
+        - "yaml"
+    patterns:
+      - pattern-either:
+          - pattern: yaml.load(...)
+          - pattern: yaml.load_all(...)

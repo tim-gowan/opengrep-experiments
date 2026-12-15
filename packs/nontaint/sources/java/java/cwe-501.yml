@@ -1,0 +1,23 @@
+rules:
+  - id: java.java.cwe-501.source
+    languages: [java]
+    message: "CWE-501 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-501"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: "$PARAM = $VALS[$INDEX];"
+          - pattern: $COOKIE.getValue(...)
+          - pattern: (HttpServletRequest $REQ).$FUNC(...)
+          - pattern: (javax.servlet.http.HttpServletRequest $R). ... .getCookies(). ... .$METHOD(...)
+          - pattern: java.net.URLDecoder.decode($PARAM, ...)
+          - pattern: (javax.servlet.http.Cookie $C). ... .$METHOD(...)

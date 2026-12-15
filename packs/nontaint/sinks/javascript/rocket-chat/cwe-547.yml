@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.rocket-chat.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'rocket-chat'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "rocket-chat"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: access_token(...)
+          - pattern: apiKey(...)
+          - pattern: authToken(...)
+          - pattern: createHmac(...)
+          - pattern: iv(...)
+          - pattern: KEY(...)
+          - pattern: LivechatSecretToken(...)
+          - pattern: private_key(...)
+          - pattern: privateKey(...)

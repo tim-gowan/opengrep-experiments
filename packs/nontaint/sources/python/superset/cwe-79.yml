@@ -1,0 +1,22 @@
+rules:
+  - id: python.superset.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: activation_hash(...)
+          - pattern: job_id(...)
+          - pattern: kwargs(...)
+          - pattern: $OBJ.get(...)
+          - pattern: request.json

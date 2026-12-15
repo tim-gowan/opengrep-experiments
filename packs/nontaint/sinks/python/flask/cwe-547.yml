@@ -1,0 +1,20 @@
+rules:
+  - id: python.flask.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "flask"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: app.secret_key
+          - pattern: flask_app.config
+          - pattern: SECRET_KEY(...)

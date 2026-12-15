@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.istio.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createServer(...)

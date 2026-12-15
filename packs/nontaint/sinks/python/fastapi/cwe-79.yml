@@ -1,0 +1,18 @@
+rules:
+  - id: python.fastapi.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'fastapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "fastapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fastapi"
+    patterns:
+      - pattern-either:
+          - pattern: Template(...)

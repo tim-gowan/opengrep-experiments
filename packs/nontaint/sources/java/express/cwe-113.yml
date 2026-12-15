@@ -1,0 +1,20 @@
+rules:
+  - id: java.express.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getRequestURI(...)
+          - pattern: req.getRequestURI(...)
+          - pattern: res.getEntity(...)

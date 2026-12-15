@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.sanic.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'sanic'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "sanic"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: WebSocket(...)

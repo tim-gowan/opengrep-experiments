@@ -1,0 +1,18 @@
+rules:
+  - id: java.javax.servlet.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getParameter(...)

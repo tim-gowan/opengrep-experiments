@@ -1,0 +1,18 @@
+rules:
+  - id: go.istio.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Printf(...)

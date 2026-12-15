@@ -1,0 +1,41 @@
+rules:
+  - id: cpp.electron.cwe-401.sink
+    languages: [cpp]
+    message: "CWE-401 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-401"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: AsarURLLoader(...)
+          - pattern: AutofillAgent(...)
+          - pattern: ContentSettingsObserver(...)
+          - pattern: DataPipeReader(...)
+          - pattern: DictionaryObserver(...)
+          - pattern: ElectronApiIPCHandlerImpl(...)
+          - pattern: ElectronApiServiceImpl(...)
+          - pattern: ElectronRenderFrameObserver(...)
+          - pattern: ElectronWebContentsUtilityHandlerImpl(...)
+          - pattern: ExtensionFrameHelper(...)
+          - pattern: ExtensionWebViewHelper(...)
+          - pattern: FileChooserDialog(...)
+          - pattern: HolderT(...)
+          - pattern: LoginHandlerDelegate(...)
+          - pattern: MenuDelegate(...)
+          - pattern: NodeStreamLoader(...)
+          - pattern: ObservedURLLoader(...)
+          - pattern: PrintRenderFrameHelper(...)
+          - pattern: PromptResponder(...)
+          - pattern: ProxyingWebSocket(...)
+          - pattern: RedirectedRequest(...)
+          - pattern: SpellCheckerHolder(...)
+          - pattern: SpellCheckProvider(...)
+          - pattern: TranslatorHolder(...)

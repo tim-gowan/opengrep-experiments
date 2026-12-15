@@ -1,0 +1,18 @@
+rules:
+  - id: python.home-assistant.cwe-321.sink
+    languages: [python]
+    message: "CWE-321 sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-321"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.decode(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.babel.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'babel'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "babel"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "babel"
+    patterns:
+      - pattern-either:
+          - pattern: readFileSync(...)
+          - pattern: writeFileSync(...)

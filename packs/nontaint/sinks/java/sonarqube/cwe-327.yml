@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-327.sink
+    languages: [java]
+    message: "CWE-327 sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInstance(...)

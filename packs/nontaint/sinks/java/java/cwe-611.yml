@@ -1,0 +1,20 @@
+rules:
+  - id: java.java.cwe-611.sink
+    languages: [java]
+    message: "CWE-611 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $FACTORY.newDocumentBuilder();
+          - pattern: $FACTORY.newSAXParser();
+          - pattern: $FACTORY.newTransformer(...);

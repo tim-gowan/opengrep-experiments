@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.backbone.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'backbone'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "backbone"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "backbone"
+    patterns:
+      - pattern-either:
+          - pattern: assign(...)
+          - pattern: replace(...)
+          - pattern: setUrl(...)
+          - pattern: updatedUrl(...)

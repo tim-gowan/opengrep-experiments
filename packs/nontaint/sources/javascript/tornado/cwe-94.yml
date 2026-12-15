@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.tornado.cwe-94.source
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection source API in library 'tornado'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "tornado"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: response(...)

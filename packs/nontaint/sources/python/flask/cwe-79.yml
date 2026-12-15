@@ -1,0 +1,33 @@
+rules:
+  - id: python.flask.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: company_id(...)
+          - pattern: flask.request.$ANYTHING
+          - pattern: flask.request.args
+          - pattern: flask.request.files
+          - pattern: flask.request.form
+          - pattern: $OBJ.get_json(...)
+          - pattern: flask.request.json
+          - pattern: request.$FUNC(...)
+          - pattern: request.$FUNC.get(...)
+          - pattern: input(...)
+          - pattern: "$VAR = '...'.join(...)"
+          - pattern: request.args.$METHOD(...)
+          - pattern: path(...)
+          - pattern: "request.$FUNC[...]"
+          - pattern: "request.form[...]"
+          - pattern: test(...)

@@ -1,0 +1,54 @@
+rules:
+  # Forward pass: framework request data --> governance class boundary
+  # Bridges control inversion for MLOps governance decisions.
+  - id: python-mlops-request-to-governance-boundary
+    message: "MLOps governance: request-controlled data reaches evaluation boundary"
+    severity: WARNING
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+      taint_focus_on: source
+    pattern-sources:
+      - patterns:
+          - pattern-inside: |
+              @$APP.route(...)
+              def $FUNC(...):
+                  ...
+          - pattern-either:
+              - pattern: request.args.get(...)
+              - pattern: request.form.get(...)
+              - pattern: request.json[...]
+              - pattern: request.json.get(...)
+    pattern-propagators:
+      - pattern: $SELF.$FIELD = $VALUE
+        from: $VALUE
+        to: $SELF
+        by-side-effect: true
+      - pattern: $OBJ.$FIELD
+        from: $OBJ
+        to: $RETURN
+      - pattern: $FUNC(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+      - pattern: $OBJ.$METHOD(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+      - pattern: $CLASS(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+    pattern-sinks:
+      - patterns:
+          - pattern: $SERVICE.evaluate_candidate($INPUT)
+          - focus-metavariable: $INPUT
+    metadata:
+      finding_type: source
+      control_inversion: mlops_governance
+      version: "1.0.0"
+      description: >
+        Forward pass for MLOps governance. Traces framework request-controlled
+        data (for data snapshot, validation policy, and benchmark baseline)
+        to the model-evaluation boundary where governance decisions begin.
+      likelihood: HIGH
+      impact: HIGH
+      confidence: MEDIUM

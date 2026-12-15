@@ -1,0 +1,19 @@
+rules:
+  - id: csharp.net.cwe-611.sink
+    languages: [csharp]
+    message: "CWE-611 sink API in library '.net'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: ".net"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - ".net"
+    patterns:
+      - pattern-either:
+          - pattern: $XMLDOCUMENT.$METHOD(...)
+          - pattern: XmlReader $READER = XmlReader.Create(...,$RS,...);

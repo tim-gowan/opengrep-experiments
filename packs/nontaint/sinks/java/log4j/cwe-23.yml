@@ -1,0 +1,19 @@
+rules:
+  - id: java.log4j.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'log4j'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "log4j"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "log4j"
+    patterns:
+      - pattern-either:
+          - pattern: FileInputStream(...)
+          - pattern: if(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.flask.cwe-209.sink
+    languages: [python]
+    message: "CWE-209 sink API in library 'flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "flask"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.response_class(...)

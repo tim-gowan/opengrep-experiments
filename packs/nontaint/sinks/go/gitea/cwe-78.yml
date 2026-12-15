@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-78.sink
+    languages: [go]
+    message: "CWE-78: OS Command Injection sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: os.StartProcess(...)

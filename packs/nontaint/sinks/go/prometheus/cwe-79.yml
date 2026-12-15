@@ -1,0 +1,20 @@
+rules:
+  - id: go.prometheus.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprint(...)
+          - pattern: $OBJ.WriteString(...)
+          - pattern: $OBJ.Write(...)

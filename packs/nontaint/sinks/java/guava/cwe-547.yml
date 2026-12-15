@@ -1,0 +1,18 @@
+rules:
+  - id: java.guava.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'guava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "guava"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "guava"
+    patterns:
+      - pattern-either:
+          - pattern: SecretKeySpec(...)

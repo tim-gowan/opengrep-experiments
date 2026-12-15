@@ -1,0 +1,19 @@
+rules:
+  - id: python.scrapy.cwe-94.source
+    languages: [python]
+    message: "CWE-94: Code Injection source API in library 'scrapy'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "scrapy"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scrapy"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.json(...)

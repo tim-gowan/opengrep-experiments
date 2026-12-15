@@ -1,0 +1,19 @@
+rules:
+  - id: python.django.cwe-601.sink
+    languages: [python]
+    message: "CWE-601 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: HttpResponsePermanentRedirect(...)
+          - pattern: HttpResponseRedirect(...)

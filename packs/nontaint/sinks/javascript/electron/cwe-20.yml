@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.electron.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: e(...)
+          - pattern: ev(...)
+          - pattern: event(...)
+          - pattern: "{ data })(...)"

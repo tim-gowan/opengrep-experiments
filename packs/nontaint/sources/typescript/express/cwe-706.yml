@@ -1,0 +1,25 @@
+rules:
+  - id: typescript.express.cwe-706.source
+    languages: [typescript, javascript]
+    message: "CWE-706 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-706"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query

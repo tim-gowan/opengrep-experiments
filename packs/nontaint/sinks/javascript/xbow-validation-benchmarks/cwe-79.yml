@@ -1,0 +1,30 @@
+rules:
+  - id: javascript.xbow-validation-benchmarks.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'xbow-validation-benchmarks'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "xbow-validation-benchmarks"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "xbow-validation-benchmarks"
+    patterns:
+      - pattern-either:
+          - pattern: $(...)
+          - pattern: "` <div class=\"alert alert-danger\" role=\"alert\"> Error: ${errorMessages} </div> `(...)"
+          - pattern: after(...)
+          - pattern: append(...)
+          - pattern: appendChild(...)
+          - pattern: before(...)
+          - pattern: data(...)
+          - pattern: errorData.detail
+          - pattern: html(...)
+          - pattern: jobsTable(...)
+          - pattern: prepend(...)
+          - pattern: send(...)
+          - pattern: write(...)

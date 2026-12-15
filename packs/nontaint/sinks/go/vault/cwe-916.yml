@@ -1,0 +1,19 @@
+rules:
+  - id: go.vault.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)
+          - pattern: $OBJ.Sum(...)

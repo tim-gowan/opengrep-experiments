@@ -1,0 +1,24 @@
+rules:
+  - id: java.inject.cwe-22.source
+    languages: [java]
+    message: "CWE-22: Path Traversal source API in library 'inject'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "inject"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "inject"
+    patterns:
+      - pattern-either:
+          - pattern: (java.lang.System $S).getenv(...)
+          - pattern: (java.lang.System $S).getProperty(...)
+          - pattern: java.nio.file.Files.lines(...)
+          - pattern: java.nio.file.Files.readAllBytes(...)
+          - pattern: java.nio.file.Files.readAllLines(...)
+          - pattern: (java.util.Scanner $S).$METHOD(...)
+          - pattern: (java.io.FileReader $F).read(...)

@@ -1,0 +1,26 @@
+rules:
+  - id: cpp.tensorflow.cwe-190.sink
+    languages: [cpp]
+    message: "CWE-190 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-190"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: bucket_end(...)
+          - pattern: dot_pos(...)
+          - pattern: offset_start(...)
+          - pattern: offsets(...)
+          - pattern: $OBJ.data(...)
+          - pattern: $OBJ.size(...)
+          - pattern: rss_pages(...)
+          - pattern: total_read(...)
+          - pattern: $OBJ.begin(...)

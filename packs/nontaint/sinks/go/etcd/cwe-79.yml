@@ -1,0 +1,18 @@
+rules:
+  - id: go.etcd.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'etcd'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "etcd"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "etcd"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Write(...)

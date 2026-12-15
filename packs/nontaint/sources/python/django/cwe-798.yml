@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-798.source
+    languages: [python]
+    message: "CWE-798 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: test.com

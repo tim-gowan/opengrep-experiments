@@ -4,11 +4,13 @@ This document describes the actual implemented architecture for stitching OpenGr
 
 ## Overview
 
-OpenGrep (forked from Semgrep OSS) has a limitation: taint analysis is file-scoped. This tooling works around that limitation by:
+OpenGrep (forked from Semgrep OSS; pin **v2.1.0**) supports `--taint-intrafile` and native cross-file taint via `--enable-interfile` + rule `options.taint_interfile: true`. Holocron stitching remains the baseline for A/B comparison and residual gaps where native interfile is incomplete or unsuitable:
 
 1. **Indexing** Python source code to build a call graph
-2. **Running OpenGrep** with forward (source) and backward (sink) rules
+2. **Running OpenGrep** with forward (source) and backward (sink) rules (typically with `--taint-intrafile`)
 3. **Stitching** findings at intersection boundaries using semantic matching
+
+Native interfile smoke / A/B lives under `src/interfile-smoke/` and `tools/interfile-ab.py` (see [docs/INTERFILE_AB.md](docs/INTERFILE_AB.md)). It does **not** replace the stitch path.
 
 ## System Flow
 
@@ -113,6 +115,12 @@ Key fields:
 - `method_calls` - Call graph (PRIMARY for stitching)
 - `inheritance` - Inheritance relationships
 - `functions` - Standalone functions
+
+## Related: SARIF hotspot / corpus pipeline
+
+Separate from holocron stitching: mine source/sink/propagator clusters from tool SARIF
+`codeFlows` via `tools/semantic-cluster-analysis.py` and `tools/sarif-extract.py`.
+Origin notes (legacy `sast-grouping-strategy` scratchpad): [docs/LEGACY_SAST_GROUPING.md](docs/LEGACY_SAST_GROUPING.md).
 
 ## Project Structure
 

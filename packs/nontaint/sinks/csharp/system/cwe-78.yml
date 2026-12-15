@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.system.cwe-78.sink
+    languages: [csharp]
+    message: "CWE-78: OS Command Injection sink API in library 'System'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "System"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "System"
+    patterns:
+      - pattern-either:
+          - pattern: Process.Start(...)

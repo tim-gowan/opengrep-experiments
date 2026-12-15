@@ -1,0 +1,21 @@
+rules:
+  - id: java.javax.servlet.cwe-134.source
+    languages: [java]
+    message: "CWE-134: Use of Externally-Controlled Format String source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getParameter(...)
+          - pattern: $OBJ.getParameterMap(...)
+          - pattern: $OBJ.getParameterValues(...)
+          - pattern: $OBJ.getQueryString(...)

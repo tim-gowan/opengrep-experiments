@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.handlebars.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'handlebars'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "handlebars"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "handlebars"
+    patterns:
+      - pattern-either:
+          - pattern: "$HB.compile(..., {noEscape: true,...}, ...)(...)"
+          - pattern: new $HB.SafeString(...)

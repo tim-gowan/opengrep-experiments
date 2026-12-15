@@ -1,0 +1,18 @@
+rules:
+  - id: python.ansible.cwe-502.source
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'ansible'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "ansible"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

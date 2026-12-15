@@ -1,0 +1,41 @@
+rules:
+  - id: python.sentry.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: _TEST_SECRET(...)
+          - pattern: access_token(...)
+          - pattern: api_key(...)
+          - pattern: AUTH_V2_SECRET(...)
+          - pattern: aws_access_key_id(...)
+          - pattern: aws_secret_access_key(...)
+          - pattern: client_secret(...)
+          - pattern: CONDUIT_PUBLISH_JWT_AUDIENCE(...)
+          - pattern: CONDUIT_PUBLISH_JWT_ISSUER(...)
+          - pattern: CONDUIT_PUBLISH_SECRET(...)
+          - pattern: github_private_key(...)
+          - pattern: OPTIONS_AUTOMATOR_HMAC_SECRET(...)
+          - pattern: private_key(...)
+          - pattern: SECRET(...)
+          - pattern: secret_key(...)
+          - pattern: SEER_API_SHARED_SECRET(...)
+          - pattern: self.access_token
+          - pattern: self.client_secret
+          - pattern: self.expired_jwt
+          - pattern: self.github_webhook_secret
+          - pattern: self.invalid_secret_jwt
+          - pattern: self.none_alg_jwt
+          - pattern: self.secret
+          - pattern: self.shared_secret

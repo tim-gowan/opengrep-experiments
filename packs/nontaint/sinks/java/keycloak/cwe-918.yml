@@ -1,0 +1,22 @@
+rules:
+  - id: java.keycloak.cwe-918.sink
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: HttpDelete(...)
+          - pattern: HttpGet(...)
+          - pattern: HttpPost(...)
+          - pattern: HttpPut(...)
+          - pattern: HttpRequest.newBuilder(...)

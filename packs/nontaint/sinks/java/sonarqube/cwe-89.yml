@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.execute(...)

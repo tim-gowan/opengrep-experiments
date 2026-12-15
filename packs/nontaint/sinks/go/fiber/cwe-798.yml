@@ -1,0 +1,18 @@
+rules:
+  - id: go.fiber.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'fiber'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "fiber"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fiber"
+    patterns:
+      - pattern-either:
+          - pattern: strongestPassword(...)

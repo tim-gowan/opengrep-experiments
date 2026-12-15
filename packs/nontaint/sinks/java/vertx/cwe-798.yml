@@ -1,0 +1,19 @@
+rules:
+  - id: java.vertx.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'vertx'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "vertx"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vertx"
+    patterns:
+      - pattern-either:
+          - pattern: DUMMY_PASSWORD.toCharArray(...)
+          - pattern: toCharArray(...)

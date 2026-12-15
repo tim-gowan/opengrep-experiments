@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-942.source
+    languages: [java]
+    message: "CWE-942 source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: setAllowedOrigins(...)

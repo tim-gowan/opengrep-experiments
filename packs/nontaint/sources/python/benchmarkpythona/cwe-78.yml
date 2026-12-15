@@ -1,0 +1,18 @@
+rules:
+  - id: python.benchmarkpythona.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'benchmarkpythona'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "benchmarkpythona"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkpythona"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ

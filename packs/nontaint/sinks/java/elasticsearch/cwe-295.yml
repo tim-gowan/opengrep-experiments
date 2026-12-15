@@ -1,0 +1,20 @@
+rules:
+  - id: java.elasticsearch.cwe-295.sink
+    languages: [java]
+    message: "CWE-295 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: checkClientTrusted(...)
+          - pattern: checkServerTrusted(...)
+          - pattern: SslContextBuilder.forClient(...)

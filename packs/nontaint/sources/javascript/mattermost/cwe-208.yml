@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.mattermost.cwe-208.source
+    languages: [javascript, typescript]
+    message: "CWE-208 source API in library 'mattermost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "mattermost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

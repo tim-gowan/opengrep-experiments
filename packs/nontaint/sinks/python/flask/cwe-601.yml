@@ -1,0 +1,19 @@
+rules:
+  - id: python.flask.cwe-601.sink
+    languages: [python]
+    message: "CWE-601 sink API in library 'flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "flask"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: redirect($VAR)
+          - pattern: "response.headers['Location'] = $VAR"

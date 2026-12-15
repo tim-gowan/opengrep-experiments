@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.metabase.cwe-1321.source
+    languages: [javascript, typescript]
+    message: "CWE-1321 source API in library 'metabase'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "metabase"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: fetch(...)

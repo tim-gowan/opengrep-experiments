@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.jenkins.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'jenkins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "jenkins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: checkForLink(...)
+          - pattern: content(...)
+          - pattern: div.lastElementChild.innerHTML
+          - pattern: elem.iconXml
+          - pattern: responseText(...)
+          - pattern: rsp.statusText
+          - pattern: scell.innerHTML
+          - pattern: text(...)
+          - pattern: txt(...)

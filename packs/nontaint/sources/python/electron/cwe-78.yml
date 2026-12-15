@@ -1,0 +1,19 @@
+rules:
+  - id: python.electron.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'electron'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "electron"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv

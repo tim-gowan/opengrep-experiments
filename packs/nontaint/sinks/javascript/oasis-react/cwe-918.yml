@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.oasis-react.cwe-918.sink
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'oasis-react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "oasis-react"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-react"
+    patterns:
+      - pattern-either:
+          - pattern: path(...)

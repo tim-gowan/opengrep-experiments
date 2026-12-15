@@ -1,0 +1,19 @@
+rules:
+  - id: go.kubernetes.cwe-78.source
+    languages: [go]
+    message: "CWE-78: OS Command Injection source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Args(...)
+          - pattern: $OBJ.String(...)

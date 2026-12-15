@@ -1,0 +1,23 @@
+rules:
+  - id: python.sentry.cwe-798.sink
+    languages: [python]
+    message: "CWE-798 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: example.com
+          - pattern: PASSWORD(...)
+          - pattern: $OBJ.set_password(...)
+          - pattern: span.user
+          - pattern: user_id(...)
+          - pattern: username(...)

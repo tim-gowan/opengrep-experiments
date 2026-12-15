@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-942.source
+    languages: [java]
+    message: "CWE-942 source API in library 'sonarqube'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "sonarqube"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.setHeader(...)

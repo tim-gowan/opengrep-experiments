@@ -1,0 +1,34 @@
+rules:
+  - id: go.go.cwe-22.source
+    languages: [go]
+    message: "CWE-22: Path Traversal source API in library 'go'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "go"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: $TAINTED + ...
+          - pattern: ... + $TAINTED
+          - pattern: $CTX.Param(...)
+          - pattern: $CTX.Query(...)
+          - pattern: "($CONTEXT : echo.Context).$FIELD"
+          - pattern: "func $F($PARAM) { ... }"
+          - pattern: filepath.Clean($PARAM)
+          - pattern: filepath.Join(...)
+          - pattern: fmt.Sprintf(...)
+          - pattern: "($REQUEST : http.Request).$SOURCE_METHOD"
+          - pattern: $OBJ.Clean($PARAM)
+          - pattern: os.Getenv(...)
+          - pattern: path.Join(...)
+          - pattern: $REQ.FormValue(...)
+          - pattern: $REQ.PostFormValue(...)
+          - pattern: $REQ.URL.Query().Get(...)
+          - pattern: "($CONTEXT : echo.Context).Request.URL.Query().Get(...)"

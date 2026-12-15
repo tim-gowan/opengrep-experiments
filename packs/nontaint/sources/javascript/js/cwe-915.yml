@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.js.cwe-915.source
+    languages: [javascript, typescript]
+    message: "CWE-915 source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-915"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: "const $QUERY = `$RAW${$INP}...`;"
+          - pattern: var $INP = $REQ.body.$USERINPUT
+          - pattern: var $INP = $REQ.cookies.$USERINPUT
+          - pattern: var $INP = $REQ.headers.$USERINPUT
+          - pattern: var $INP = $REQ.params.$USERINPUT
+          - pattern: var $INP = $REQ.query.$USERINPUT
+          - pattern: "var $QUERY = \"$RAW\" + $INP + ...;"

@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-611.sink
+    languages: [python]
+    message: "CWE-611 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parseString(...)
+          - pattern: parseString(...)
+          - pattern: $OBJ.parse(...)
+          - pattern: $OBJ.fromstring(...)

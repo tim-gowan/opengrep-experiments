@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.nextjs.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)
+          - pattern: "{ data })(...)"

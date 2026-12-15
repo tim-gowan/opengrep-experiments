@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.net.cwe-94.sink
+    languages: [csharp]
+    message: "CWE-94: Code Injection sink API in library '.net'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: ".net"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - ".net"
+    patterns:
+      - pattern-either:
+          - pattern: Razor.Parse(...)

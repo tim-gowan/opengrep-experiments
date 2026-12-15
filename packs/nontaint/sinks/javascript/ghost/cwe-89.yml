@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.ghost.cwe-89.sink
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: query(...)
+          - pattern: raw(...)
+          - pattern: update(...)

@@ -1,0 +1,22 @@
+rules:
+  - id: java.keycloak.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: client.com
+          - pattern: KeyParameter(...)
+          - pattern: picketlink.wstrust.base64_encode_wstrust_secret_key
+          - pattern: SecretKeySpec(...)
+          - pattern: ya29.eQETFbFOkAs8nWHcmYXKwEi0Zz46NfsrUU_KuQLOLTwWS40y6Fb99aVzEXC0U14m61lcPMIr1hEIBA

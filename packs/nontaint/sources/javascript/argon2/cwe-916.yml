@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.argon2.cwe-916.source
+    languages: [javascript, typescript]
+    message: "CWE-916 source API in library 'argon2'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "argon2"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "argon2"
+    patterns:
+      - pattern-either:
+          - pattern: "{type: ...}"

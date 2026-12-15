@@ -1,0 +1,18 @@
+rules:
+  - id: go.chi.cwe-209.source
+    languages: [go]
+    message: "CWE-209 source API in library 'chi'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "chi"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "chi"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Stack(...)

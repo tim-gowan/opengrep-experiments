@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.mattermost.cwe-1321.sink
+    languages: [javascript, typescript]
+    message: "CWE-1321 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: acc(...)
+          - pattern: testPasses(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getString(...)

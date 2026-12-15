@@ -1,0 +1,19 @@
+rules:
+  - id: python.django.cwe-96.source
+    languages: [python]
+    message: "CWE-96 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-96"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: request.META
+          - pattern: request.method

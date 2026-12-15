@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.mattermost.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: data.follow_link
+          - pattern: data.redirect
+          - pattern: redirectUri(...)
+          - pattern: replace(...)
+          - pattern: url(...)

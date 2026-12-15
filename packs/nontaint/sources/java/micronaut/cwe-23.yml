@@ -1,0 +1,18 @@
+rules:
+  - id: java.micronaut.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'micronaut'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "micronaut"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "micronaut"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)

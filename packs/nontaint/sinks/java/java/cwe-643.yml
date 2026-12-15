@@ -1,0 +1,19 @@
+rules:
+  - id: java.java.cwe-643.sink
+    languages: [java]
+    message: "CWE-643 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.xml.xpath.XPath $XP).compile(...).evaluate(...)
+          - pattern: (javax.xml.xpath.XPath $XP).evaluate(...)

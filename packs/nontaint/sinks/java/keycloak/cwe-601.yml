@@ -1,0 +1,21 @@
+rules:
+  - id: java.keycloak.cwe-601.sink
+    languages: [java]
+    message: "CWE-601 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getResponse(...)
+          - pattern: Response.seeOther(...)
+          - pattern: Response.status(...)
+          - pattern: Response.temporaryRedirect(...)

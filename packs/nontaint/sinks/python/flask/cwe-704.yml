@@ -1,0 +1,20 @@
+rules:
+  - id: python.flask.cwe-704.sink
+    languages: [python]
+    message: "CWE-704 sink API in library 'flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-704"
+      library: "flask"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: bool(...)
+          - pattern: complex(...)
+          - pattern: float(...)

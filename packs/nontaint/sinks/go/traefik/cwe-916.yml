@@ -1,0 +1,18 @@
+rules:
+  - id: go.traefik.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'traefik'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "traefik"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "traefik"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)

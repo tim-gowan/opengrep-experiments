@@ -1,0 +1,40 @@
+rules:
+  - id: java.elasticsearch.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.toCharArray(...)
+          - pattern: ADMIN_PASSWORD.toCharArray(...)
+          - pattern: API_KEY_VALUE.toCharArray(...)
+          - pattern: Arrays.copyOf(...)
+          - pattern: BUILD.ELASTIC.CO
+          - pattern: CONSOLE_USER_PASSWORD.toCharArray(...)
+          - pattern: FACILITATOR_PASSWORD.toCharArray(...)
+          - pattern: INFERENCE_PASSWORD.toCharArray(...)
+          - pattern: KIBANA_PASSWORD.toCharArray(...)
+          - pattern: LOCAL_TEST_USER_PASSWORD.toCharArray(...)
+          - pattern: PASS.toCharArray(...)
+          - pattern: PASSWORD.toCharArray(...)
+          - pattern: password.txt
+          - pattern: SAMPLE_IDPUSER_PASSWORD.toCharArray(...)
+          - pattern: SAMPLE_USER_PASSWORD.toCharArray(...)
+          - pattern: SECRET_SETTINGS_VALUE.toCharArray(...)
+          - pattern: SERVICE_ACCOUNT_JSON_INITIAL_VALUE.toCharArray(...)
+          - pattern: TEST_ADMIN_PASSWORD.toCharArray(...)
+          - pattern: TEST_API_KEY.toCharArray(...)
+          - pattern: TEST_ENTRA_ID.toCharArray(...)
+          - pattern: TEST_PASSWORD.toCharArray(...)
+          - pattern: TEST_PWD.toCharArray(...)
+          - pattern: toCharArray(...)

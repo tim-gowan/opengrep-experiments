@@ -1,0 +1,20 @@
+rules:
+  - id: python.tornado.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'tornado'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "tornado"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: digest(...)
+          - pattern: $OBJ.sha1(...)
+          - pattern: md5(...)

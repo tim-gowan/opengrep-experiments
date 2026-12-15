@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.webpack.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'webpack'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "webpack"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webpack"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)
+          - pattern: url(...)

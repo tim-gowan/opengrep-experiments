@@ -1,0 +1,18 @@
+rules:
+  - id: python.kafka.cwe-22.sink
+    languages: [python]
+    message: "CWE-22: Path Traversal sink API in library 'kafka'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "kafka"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.extractall(...)

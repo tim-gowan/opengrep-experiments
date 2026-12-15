@@ -1,0 +1,21 @@
+rules:
+  - id: java.spring-framework.cwe-916.sink
+    languages: [java]
+    message: "CWE-916 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: DigestUtils.appendMd5DigestAsHex(...)
+          - pattern: DigestUtils.md5Digest(...)
+          - pattern: DigestUtils.md5DigestAsHex(...)
+          - pattern: MessageDigest.getInstance(...)

@@ -1,0 +1,27 @@
+rules:
+  - id: python.django.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: get_object_or_404(...)
+          - pattern: pk(...)
+          - pattern: request.$ANYTHING
+          - pattern: request.body
+          - pattern: request.FILES
+          - pattern: request.GET
+          - pattern: request.META
+          - pattern: request.method
+          - pattern: request.POST
+          - pattern: $OBJ.read(...)

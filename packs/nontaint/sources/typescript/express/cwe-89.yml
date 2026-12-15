@@ -1,0 +1,27 @@
+rules:
+  - id: typescript.express.cwe-89.source
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: "files.$ANYTHING.data.toString('utf8')"
+          - pattern: body
+          - pattern: cookies
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+          - pattern: $REQ.query
+          - pattern: "files.$ANYTHING['data'].toString('utf8')"

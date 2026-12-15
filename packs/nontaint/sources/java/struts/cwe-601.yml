@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-601.source
+    languages: [java]
+    message: "CWE-601 source API in library 'struts'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "struts"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getRequestURL(...)

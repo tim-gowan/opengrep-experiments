@@ -1,0 +1,31 @@
+rules:
+  - id: python.python.cwe-95.source
+    languages: [python]
+    message: "CWE-95 source API in library 'python'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-95"
+      library: "python"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: event
+          - pattern: flask.request.get_json()
+          - pattern: os.environ
+          - pattern: "os.environ.get('$FOO', ...)"
+          - pattern: "os.environb.get('$FOO', ...)"
+          - pattern: "os.getenv('$ANYTHING', ...)"
+          - pattern: "os.getenvb('$ANYTHING', ...)"
+          - pattern: request.$PROPERTY.get(...)
+          - pattern: $REQ.DATA.get(...)
+          - pattern: $REQ.FILES.get(...)
+          - pattern: $REQ.POST.get(...)
+          - pattern: $REQ.QUERY_PARAMS.get(...)
+          - pattern: self.headers.get(...)
+          - pattern: sys.argv

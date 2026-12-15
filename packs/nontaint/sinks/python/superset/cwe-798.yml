@@ -1,0 +1,20 @@
+rules:
+  - id: python.superset.cwe-798.sink
+    languages: [python]
+    message: "CWE-798 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: new_password(...)
+          - pattern: password(...)
+          - pattern: username(...)

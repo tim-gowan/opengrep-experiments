@@ -1,0 +1,29 @@
+rules:
+  - id: python.ansible.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'ansible'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "ansible"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.isoformat(...)
+          - pattern: open(...)
+          - pattern: os.rename(...)
+          - pattern: os.rmdir(...)
+          - pattern: os.unlink(...)
+          - pattern: os.utime(...)
+          - pattern: os.walk(...)
+          - pattern: $OBJ.Path(...)
+          - pattern: root(...)
+          - pattern: $OBJ.copy2(...)
+          - pattern: $OBJ.copyfile(...)
+          - pattern: $OBJ.copytree(...)

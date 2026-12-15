@@ -1,0 +1,21 @@
+rules:
+  - id: python.ansible.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'ansible'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "ansible"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)
+          - pattern: self.path
+          - pattern: sys.argv

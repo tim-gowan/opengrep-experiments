@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.rocket-chat.cwe-918.source
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'rocket-chat'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "rocket-chat"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: originalUrl(...)
+          - pattern: url(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: python.jinja2.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'jinja2'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "jinja2"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jinja2"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Environment(...)
+          - pattern: $OBJ.Template(...)

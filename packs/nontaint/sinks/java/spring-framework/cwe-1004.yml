@@ -1,0 +1,19 @@
+rules:
+  - id: java.spring-framework.cwe-1004.sink
+    languages: [java]
+    message: "CWE-1004 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1004"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: Cookie(...)
+          - pattern: $OBJ.Cookie(...)

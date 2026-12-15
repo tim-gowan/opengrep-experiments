@@ -1,0 +1,20 @@
+rules:
+  - id: java.kafka.cwe-502.source
+    languages: [java]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'kafka'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "kafka"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.poll(...)
+          - pattern: legacyArgs(...)
+          - pattern: $OBJ.key(...)

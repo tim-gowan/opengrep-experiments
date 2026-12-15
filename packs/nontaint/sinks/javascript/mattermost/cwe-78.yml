@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.mattermost.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.exec(...)

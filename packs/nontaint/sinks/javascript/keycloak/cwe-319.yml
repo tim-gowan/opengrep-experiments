@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.keycloak.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)

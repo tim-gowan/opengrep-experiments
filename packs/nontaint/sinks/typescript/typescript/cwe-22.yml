@@ -1,0 +1,25 @@
+rules:
+  - id: typescript.typescript.cwe-22.sink
+    languages: [typescript, javascript]
+    message: "CWE-22: Path Traversal sink API in library 'typescript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "typescript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "typescript"
+    patterns:
+      - pattern-either:
+          - pattern: chmod($FILE,...)
+          - pattern: chown($FILE,...)
+          - pattern: close($FILE,...)
+          - pattern: cp($FILE, ...)
+          - pattern: link($FILE, ...)
+          - pattern: open($FILE, ...)
+          - pattern: read($FILE, ...)
+          - pattern: rm($FILE, ...)

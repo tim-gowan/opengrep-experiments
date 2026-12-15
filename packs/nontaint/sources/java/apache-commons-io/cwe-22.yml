@@ -1,0 +1,18 @@
+rules:
+  - id: java.apache-commons-io.cwe-22.source
+    languages: [java]
+    message: "CWE-22: Path Traversal source API in library 'apache-commons-io'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "apache-commons-io"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-commons-io"
+    patterns:
+      - pattern-either:
+          - pattern: (HttpServletRequest $REQ)

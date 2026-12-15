@@ -1,0 +1,20 @@
+rules:
+  - id: csharp.deserialization.cwe-502.sink
+    languages: [csharp]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'deserialization'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "deserialization"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "deserialization"
+    patterns:
+      - pattern-either:
+          - pattern: (System.Web.UI.LosFormatter $OBJ).Deserialize(...)
+          - pattern: (System.Runtime.Serialization.Formatters.Binary.BinaryFormatter $OBJ).UnsafeDeserialize(...)
+          - pattern: (System.Runtime.Serialization.Formatters.Binary.BinaryFormatter $OBJ).UnsafeDeserializeMethod(...)

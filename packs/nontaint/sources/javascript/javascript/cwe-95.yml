@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.javascript.cwe-95.source
+    languages: [javascript, typescript]
+    message: "CWE-95 source API in library 'javascript'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-95"
+      library: "javascript"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: location.hash
+          - pattern: location.href
+          - pattern: location.search
+          - pattern: "$PROPS.get('...')"

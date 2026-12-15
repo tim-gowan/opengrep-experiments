@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-89.sink
+    languages: [python]
+    message: "CWE-89: SQL Injection sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: cursor.execute(...)

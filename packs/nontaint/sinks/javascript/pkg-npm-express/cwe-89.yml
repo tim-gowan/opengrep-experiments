@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.pkg-npm-express.cwe-89.sink
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection sink API in library 'pkg:npm/express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "pkg:npm/express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "pkg:npm/express"
+    patterns:
+      - pattern-either:
+          - pattern: connection.query($SQL, ...)
+          - pattern: $DB.execute($SQL, ...)
+          - pattern: $DB.query($SQL, ...)
+          - pattern: $DB.raw($SQL, ...)
+          - pattern: pool.query($SQL, ...)

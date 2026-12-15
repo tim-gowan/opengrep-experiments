@@ -1,0 +1,30 @@
+rules:
+  - id: typescript.react.cwe-79.source
+    languages: [typescript, javascript]
+    message: "CWE-79: Cross-site Scripting source API in library 'react'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "react"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: "$SANITIZE + <... $X ...>"
+          - pattern: $X.$Y
+          - pattern: "$X[...]"
+          - pattern: "`...${$X}...`"
+          - pattern: $A($SOURCE)
+          - pattern: "$ASSIGN.get('...')"
+          - pattern: "location.hash.split(\"...\")[1]"
+          - pattern: "$QUERY.get('...')"
+          - pattern: $A. ... .$SANITIZE($SOURCE)
+          - pattern: this.props.$VALUE
+          - pattern: $QUERY = useQueryParams(...)
+          - pattern: "$VALUE.get('...')"
+          - pattern: "$VALUE.searchParams.get('...')"

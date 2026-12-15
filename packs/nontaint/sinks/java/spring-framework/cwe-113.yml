@@ -1,0 +1,21 @@
+rules:
+  - id: java.spring-framework.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addCookie(...)
+          - pattern: $OBJ.setHeader(...)
+          - pattern: $OBJ.addHeader(...)
+          - pattern: $OBJ.getCookieManager(...)

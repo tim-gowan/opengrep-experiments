@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-601.source
+    languages: [python]
+    message: "CWE-601 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: request.GET
+          - pattern: $OBJ.get_full_path(...)
+          - pattern: request.path
+          - pattern: request.POST

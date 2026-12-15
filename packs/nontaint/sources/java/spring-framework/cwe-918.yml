@@ -1,0 +1,18 @@
+rules:
+  - id: java.spring-framework.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'spring-framework'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "spring-framework"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getName(...)

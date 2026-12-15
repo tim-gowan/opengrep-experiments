@@ -1,0 +1,25 @@
+rules:
+  - id: holocron-vs-native-cmdi-e2e-intrafile
+    message: "Intrafile-only command injection: sys.argv flows to subprocess/os sink"
+    severity: ERROR
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+    pattern-sources:
+      - pattern: sys.argv
+      - pattern: sys.argv[$INDEX]
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: subprocess.run($CMD, ...)
+              - pattern: subprocess.Popen($CMD, ...)
+              - pattern: sp.run($CMD, ...)
+              - pattern: sp.Popen($CMD, ...)
+              - pattern: os.system($CMD)
+              - pattern: os.popen($CMD, ...)
+          - focus-metavariable: $CMD
+    metadata:
+      finding_type: e2e
+      capability: intrafile-only
+      cwe: ["CWE-78"]

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.ghost.cwe-400.sink
+    languages: [javascript, typescript]
+    message: "CWE-400 sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: RegExp(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.xml.cwe-643.source
+    languages: [javascript, typescript]
+    message: "CWE-643 source API in library 'xml'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "xml"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "xml"
+    patterns:
+      - pattern-either:
+          - pattern: "function $FUNC($REQ, $RES, ...) {...}"
+          - pattern: "function ($REQ, $RES, ...) {...}"

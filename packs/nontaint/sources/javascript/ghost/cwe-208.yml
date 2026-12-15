@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.ghost.cwe-208.source
+    languages: [javascript, typescript]
+    message: "CWE-208 source API in library 'ghost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "ghost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

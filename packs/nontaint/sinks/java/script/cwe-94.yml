@@ -1,0 +1,20 @@
+rules:
+  - id: java.script.cwe-94.sink
+    languages: [java]
+    message: "CWE-94: Code Injection sink API in library 'script'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "script"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "script"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.script.ScriptEngine $ENGINE).eval($ARG, ...);
+          - pattern: (javax.script.Invocable $INVC).invokeFunction(..., $ARG)
+          - pattern: (javax.script.Invocable $INVC).invokeMethod(..., $ARG)

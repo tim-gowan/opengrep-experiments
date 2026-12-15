@@ -1,0 +1,20 @@
+rules:
+  - id: java.java.cwe-611.source
+    languages: [java]
+    message: "CWE-611 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $FACTORY = DocumentBuilderFactory.newInstance();
+          - pattern: $FACTORY = SAXParserFactory.newInstance();
+          - pattern: $FACTORY = TransformerFactory.newInstance();

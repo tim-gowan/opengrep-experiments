@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.strapi.cwe-327.sink
+    languages: [javascript, typescript]
+    message: "CWE-327 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: createCipheriv(...)
+          - pattern: createDecipheriv(...)

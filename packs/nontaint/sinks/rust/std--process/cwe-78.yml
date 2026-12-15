@@ -1,0 +1,19 @@
+rules:
+  - id: rust.std--process.cwe-78.sink
+    languages: [rust]
+    message: "CWE-78: OS Command Injection sink API in library 'std::process'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "std::process"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "std::process"
+    patterns:
+      - pattern-either:
+          - pattern: $CMD.arg(...)
+          - pattern: "Command::new(...)"

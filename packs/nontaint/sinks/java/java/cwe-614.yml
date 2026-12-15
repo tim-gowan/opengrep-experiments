@@ -1,0 +1,18 @@
+rules:
+  - id: java.java.cwe-614.sink
+    languages: [java]
+    message: "CWE-614 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $RESP.addCookie($C)

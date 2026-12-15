@@ -1,0 +1,20 @@
+rules:
+  - id: java.spring-boot.cwe-295.sink
+    languages: [java]
+    message: "CWE-295 sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: checkClientTrusted(...)
+          - pattern: checkServerTrusted(...)
+          - pattern: verify(...)

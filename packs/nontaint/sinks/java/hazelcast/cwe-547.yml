@@ -1,0 +1,19 @@
+rules:
+  - id: java.hazelcast.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'hazelcast'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "hazelcast"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: AwsConfig.builder(...)
+          - pattern: AwsCredentials.builder(...)

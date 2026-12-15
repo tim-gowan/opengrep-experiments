@@ -1,0 +1,22 @@
+rules:
+  - id: java.spring-framework.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'spring-framework'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "spring-framework"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: ByteBuf(...)
+          - pattern: CookieValue(...)
+          - pattern: $OBJ.getHeaders(...)
+          - pattern: $OBJ.getRequestURI(...)
+          - pattern: this.cookies

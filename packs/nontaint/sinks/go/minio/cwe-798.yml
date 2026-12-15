@@ -1,0 +1,35 @@
+rules:
+  - id: go.minio.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'minio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "minio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: EnvCertPassword(...)
+          - pattern: EnvElasticPassword(...)
+          - pattern: EnvKafkaSASLPassword(...)
+          - pattern: EnvKESClientPassword(...)
+          - pattern: EnvLookupBindPassword(...)
+          - pattern: EnvMQTTPassword(...)
+          - pattern: EnvNATSPassword(...)
+          - pattern: EnvPostgresPassword(...)
+          - pattern: EnvRedisPassword(...)
+          - pattern: EnvRootPassword(...)
+          - pattern: EnvRootPasswordFile(...)
+          - pattern: KafkaSASLPassword(...)
+          - pattern: LDAPPassword(...)
+          - pattern: LookupBindPassword(...)
+          - pattern: opts.Password
+          - pattern: opts.Username
+          - pattern: stsLDAPPassword(...)
+          - pattern: User(...)

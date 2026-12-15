@@ -1,0 +1,29 @@
+rules:
+  - id: javascript.express.cwe-22.source
+    languages: [javascript, typescript]
+    message: "CWE-22: Path Traversal source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$FUNC. ...
+          - pattern: body
+          - pattern: cookies
+          - pattern: function $FUNC(...)
+          - pattern: headers
+          - pattern: params
+          - pattern: query
+          - pattern: $REQ.body
+          - pattern: $REQ.cookies
+          - pattern: $REQ.headers
+          - pattern: $REQ.params
+          - pattern: $REQ.query

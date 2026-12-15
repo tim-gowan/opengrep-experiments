@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.playwright.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'playwright'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "playwright"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "playwright"
+    patterns:
+      - pattern-either:
+          - pattern: (await $OBJ.$(...)).evaluate($EXPR, ...)
+          - pattern: $FRAME.evaluate($EXPR, ...)
+          - pattern: $OBJ.evaluate($EXPR, ...)
+          - pattern: $OBJ.evaluateHandle($EXPR, ...)

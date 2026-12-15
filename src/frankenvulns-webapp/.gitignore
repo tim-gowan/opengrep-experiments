@@ -8,3 +8,4 @@ fixtures/large/*
 !fixtures/large/.gitkeep
 *.egg-info/
 .pytest_cache/
+artifacts/

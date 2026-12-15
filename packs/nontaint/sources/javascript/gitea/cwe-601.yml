@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.gitea.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'gitea'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "gitea"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: fetch(...)
+          - pattern: href(...)
+          - pattern: request(...)

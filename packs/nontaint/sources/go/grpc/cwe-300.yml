@@ -1,0 +1,20 @@
+rules:
+  - id: go.grpc.cwe-300.source
+    languages: [go]
+    message: "CWE-300 source API in library 'grpc'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-300"
+      library: "grpc"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "grpc"
+    patterns:
+      - pattern-either:
+          - pattern: grpc.Creds(...)
+          - pattern: grpc.NewServer()
+          - pattern: "grpc.ServerOption{ ... }"

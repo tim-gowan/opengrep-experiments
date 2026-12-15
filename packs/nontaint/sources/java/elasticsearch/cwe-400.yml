@@ -1,0 +1,19 @@
+rules:
+  - id: java.elasticsearch.cwe-400.source
+    languages: [java]
+    message: "CWE-400 source API in library 'elasticsearch'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "elasticsearch"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)
+          - pattern: $OBJ.getName(...)

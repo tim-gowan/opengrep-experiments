@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.express.cwe-134.sink
+    languages: [javascript, typescript]
+    message: "CWE-134: Use of Externally-Controlled Format String sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: error(...)

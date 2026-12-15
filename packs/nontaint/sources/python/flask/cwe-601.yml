@@ -1,0 +1,23 @@
+rules:
+  - id: python.flask.cwe-601.source
+    languages: [python]
+    message: "CWE-601 source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: "$VAR = $REQUEST[\"$VAR_NAME\"]"
+          - pattern: "$VAR = $REQUEST.args.get(\"$VAR_NAME\",...)"
+          - pattern: "$VAR = $REQUEST.form.get(\"$VAR_NAME\")"
+          - pattern: "$VAR = $REQUEST.get_json()[\"$VAR_NAME\"]"
+          - pattern: "$VAR = $REQUEST.json.get(\"$VAR_NAME\")"
+          - pattern: "$VAR = $REQUEST.values.get(\"$VAR_NAME\")"

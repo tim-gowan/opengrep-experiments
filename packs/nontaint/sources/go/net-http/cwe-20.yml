@@ -1,0 +1,20 @@
+rules:
+  - id: go.net-http.cwe-20.source
+    languages: [go]
+    message: "CWE-20: Improper Input Validation source API in library 'net/http'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "net/http"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "net/http"
+    patterns:
+      - pattern-either:
+          - pattern: $R.FormValue(...)
+          - pattern: $R.Header.Get(...)
+          - pattern: $R.URL.Query().Get(...)

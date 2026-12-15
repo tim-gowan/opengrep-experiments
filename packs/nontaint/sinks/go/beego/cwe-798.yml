@@ -1,0 +1,21 @@
+rules:
+  - id: go.beego.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'beego'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "beego"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "beego"
+    patterns:
+      - pattern-either:
+          - pattern: Password(...)
+          - pattern: user.Password
+          - pattern: user.UserName
+          - pattern: UserName(...)

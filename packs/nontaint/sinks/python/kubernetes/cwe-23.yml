@@ -1,0 +1,19 @@
+rules:
+  - id: python.kubernetes.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)
+          - pattern: os.walk(...)

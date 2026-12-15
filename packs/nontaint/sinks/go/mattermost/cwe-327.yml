@@ -1,0 +1,19 @@
+rules:
+  - id: go.mattermost.cwe-327.sink
+    languages: [go]
+    message: "CWE-327 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: tls.VersionTLS11
+          - pattern: tlsConfig.MinVersion

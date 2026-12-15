@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.jwt.cwe-327.source
+    languages: [javascript, typescript]
+    message: "CWE-327 source API in library 'jwt'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "jwt"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "jwt"
+    patterns:
+      - pattern-either:
+          - pattern: "import $JWT from \"jsonwebtoken\""
+          - pattern: "$JWT = require(\"jsonwebtoken\")"

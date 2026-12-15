@@ -1,0 +1,41 @@
+rules:
+  - id: go.vault.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: adminPassword(...)
+          - pattern: allowedPassword(...)
+          - pattern: bundlePassword(...)
+          - pattern: cfg.BindPassword
+          - pattern: decoyPassword(...)
+          - pattern: defaultChangePasswordCQL(...)
+          - pattern: defaultSelfManagedPassword(...)
+          - pattern: envOktaPassword(...)
+          - pattern: envRabbitMQPassword(...)
+          - pattern: errNoPasswordAndSelfManagedPassword(...)
+          - pattern: expectedPassword(...)
+          - pattern: initialPassword(...)
+          - pattern: initPassword(...)
+          - pattern: keyRedshiftPassword(...)
+          - pattern: mssqlPassword(...)
+          - pattern: NewPassword(...)
+          - pattern: OldPassword(...)
+          - pattern: paramPasswordHash(...)
+          - pattern: Password(...)
+          - pattern: passwordEnvVar(...)
+          - pattern: PasswordPolicy(...)
+          - pattern: passwordPolicySubPath(...)
+          - pattern: SelfManagedPassword(...)
+          - pattern: testInitialPassword(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.webiny.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'webiny'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "webiny"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: create(...)
+          - pattern: newPassword(...)
+          - pattern: password(...)

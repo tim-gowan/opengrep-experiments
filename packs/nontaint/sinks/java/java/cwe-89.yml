@@ -1,0 +1,20 @@
+rules:
+  - id: java.java.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (java.sql.Connection $C). ... .createStatement(...). ... .$SQLFUNC(...)
+          - pattern: (Connection $C).prepareStatement(...).$SQLFUNC(...)
+          - pattern: (java.sql.Statement $S). ... .$SQLFUNC(...)

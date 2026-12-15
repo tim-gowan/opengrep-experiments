@@ -1,0 +1,19 @@
+rules:
+  - id: python.lucene.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'lucene'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "lucene"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)

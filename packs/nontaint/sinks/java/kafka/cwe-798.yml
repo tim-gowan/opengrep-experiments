@@ -1,0 +1,20 @@
+rules:
+  - id: java.kafka.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'kafka'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "kafka"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.toCharArray(...)
+          - pattern: PASSWORD.toCharArray(...)
+          - pattern: username(...)

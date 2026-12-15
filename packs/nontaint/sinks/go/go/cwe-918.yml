@@ -1,0 +1,20 @@
+rules:
+  - id: go.go.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'go'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "go"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: "http.NewRequest(\"$METHOD\", $URL, ...)"
+          - pattern: http.$METHOD($URL)
+          - pattern: url.Parse($URL)

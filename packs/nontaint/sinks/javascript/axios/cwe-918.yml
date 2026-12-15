@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.axios.cwe-918.sink
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'axios'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "axios"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: host(...)
+          - pattern: path(...)
+          - pattern: port(...)

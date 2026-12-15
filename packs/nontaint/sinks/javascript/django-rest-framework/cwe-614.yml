@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.django-rest-framework.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'django-rest-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "django-rest-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django-rest-framework"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

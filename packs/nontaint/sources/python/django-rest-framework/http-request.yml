@@ -1,0 +1,17 @@
+rules:
+  - id: python.django-rest-framework.http-request.source
+    languages: [python]
+    message: "HTTP request source API in library 'django-rest-framework'"
+    severity: WARNING
+    metadata:
+      library: "django-rest-framework"
+      finding_type: source
+      category: security
+      origin: "entmoot-dogfood"
+      confidence: "high"
+      technology:
+        - "django-rest-framework"
+    patterns:
+      - pattern-either:
+          - pattern: request.data
+          - pattern: request.query_params

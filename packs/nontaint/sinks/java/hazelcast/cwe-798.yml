@@ -1,0 +1,18 @@
+rules:
+  - id: java.hazelcast.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'hazelcast'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "hazelcast"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: PASSWORD.toCharArray(...)

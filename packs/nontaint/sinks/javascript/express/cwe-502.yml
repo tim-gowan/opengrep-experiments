@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.express.cwe-502.sink
+    languages: [javascript, typescript]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $SER.$FUNC(...)

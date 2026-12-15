@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.oasis-angular.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'oasis-angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "oasis-angular"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-angular"
+    patterns:
+      - pattern-either:
+          - pattern: apiKey(...)
+          - pattern: pbkdf2(...)

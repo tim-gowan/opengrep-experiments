@@ -1,0 +1,15 @@
+rules:
+  - id: interfile-smoke-e2e
+    message: "Cross-file taint from source(...) to sink(...)"
+    severity: ERROR
+    languages: [python]
+    mode: taint
+    options:
+      taint_interfile: true
+    pattern-sources:
+      - pattern: source(...)
+    pattern-sinks:
+      - pattern: sink(...)
+    metadata:
+      finding_type: e2e
+      capability: native-interfile

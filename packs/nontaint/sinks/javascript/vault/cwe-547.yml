@@ -1,0 +1,34 @@
+rules:
+  - id: javascript.vault.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: access_key(...)
+          - pattern: access_key_id(...)
+          - pattern: client_secret(...)
+          - pattern: ERROR_JWT_LOGIN(...)
+          - pattern: eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJhZGRyIjoiaHR0cDovLzE5Mi4xNjguNTAuMTUwOjgyMDAiLCJleHAiOjE1MTczNjkwNzUsImlhdCI6MTUxNzM2NzI3NSwianRpIjoiN2IxZDZkZGUtZmViZC00ZGU1LTc0MWUtZDU2ZTg0ZTNjZDk2IiwidHlwZS
+          - pattern: eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJhZGRyIjoiaHR0cDovLzEyNy4wLjAuMTo4MjAwIiwiZXhwIjoxNTE3NDM0NDA2LCJpYXQiOjE1MTc0MzI2MDYsImp0aSI6IjBiYmI1ZWMyLWM0ODgtMzRjYi0wMzY5LTkxZmJiMjVkZTFiYSIsInR5cGUiOiJ3cm
+          - pattern: fullSecretPath(...)
+          - pattern: jwt(...)
+          - pattern: kvSecretOverview(...)
+          - pattern: private_key(...)
+          - pattern: rsaPrivateKey(...)
+          - pattern: secret(...)
+          - pattern: secret_key(...)
+          - pattern: secretPath(...)
+          - pattern: secrets(...)
+          - pattern: testSecret(...)
+          - pattern: USER_PASSWORD(...)

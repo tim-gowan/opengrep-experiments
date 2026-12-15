@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.child_process.cwe-78.sink
+    languages: [typescript, javascript]
+    message: "CWE-78: OS Command Injection sink API in library 'child_process'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "child_process"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "child_process"
+    patterns:
+      - pattern-either:
+          - pattern: exec(...)

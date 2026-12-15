@@ -1,0 +1,18 @@
+rules:
+  - id: java.jenkins.cwe-400.source
+    languages: [java]
+    message: "CWE-400 source API in library 'jenkins'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "jenkins"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)

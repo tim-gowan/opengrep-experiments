@@ -1,0 +1,19 @@
+rules:
+  - id: python.django.cwe-704.source
+    languages: [python]
+    message: "CWE-704 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-704"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: request.$PROPERTY.get(...)
+          - pattern: "request.$PROPERTY[...]"

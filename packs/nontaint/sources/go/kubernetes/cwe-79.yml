@@ -1,0 +1,23 @@
+rules:
+  - id: go.kubernetes.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Get(...)
+          - pattern: r.Body
+          - pattern: $OBJ.FormValue(...)
+          - pattern: r.Host
+          - pattern: r.URL.Path
+          - pattern: $OBJ.RequestURI(...)

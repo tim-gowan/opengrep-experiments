@@ -1,0 +1,21 @@
+rules:
+  - id: cpp.tensorflow.cwe-369.sink
+    languages: [cpp]
+    message: "CWE-369 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-369"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: i(...)
+          - pattern: max_vectorized_bytes(...)
+          - pattern: memory_limit_bytes(...)
+          - pattern: v0(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: java.spring-framework.cwe-942.source
+    languages: [java]
+    message: "CWE-942 source API in library 'spring-framework'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "spring-framework"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addAllowedOrigin(...)
+          - pattern: $OBJ.setAllowedOrigins(...)
+          - pattern: CrossOrigin(...)
+          - pattern: $OBJ.addEndpoint(...)

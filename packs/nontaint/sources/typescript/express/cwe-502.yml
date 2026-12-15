@@ -1,0 +1,23 @@
+rules:
+  - id: typescript.express.cwe-502.source
+    languages: [typescript, javascript]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: "files.$ANYTHING.data.toString('utf8')"
+          - pattern: body
+          - pattern: cookies
+          - pattern: params
+          - pattern: query
+          - pattern: "files.$ANYTHING['data'].toString('utf8')"

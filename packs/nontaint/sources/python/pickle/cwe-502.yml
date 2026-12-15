@@ -1,0 +1,18 @@
+rules:
+  - id: python.pickle.cwe-502.source
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'pickle'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "pickle"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "pickle"
+    patterns:
+      - pattern-either:
+          - pattern: pickle_file(...)

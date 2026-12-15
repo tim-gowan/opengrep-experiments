@@ -1,0 +1,18 @@
+rules:
+  - id: python.docker.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'docker'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "docker"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

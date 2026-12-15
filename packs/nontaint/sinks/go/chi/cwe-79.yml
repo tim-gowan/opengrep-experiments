@@ -1,0 +1,18 @@
+rules:
+  - id: go.chi.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'chi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "chi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "chi"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Write(...)

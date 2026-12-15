@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-96.source
+    languages: [go]
+    message: "CWE-96 source API in library 'gitea'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-96"
+      library: "gitea"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args

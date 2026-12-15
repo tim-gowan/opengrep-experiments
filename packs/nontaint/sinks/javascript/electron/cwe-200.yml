@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.electron.cwe-200.sink
+    languages: [javascript, typescript]
+    message: "CWE-200 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-200"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: end(...)

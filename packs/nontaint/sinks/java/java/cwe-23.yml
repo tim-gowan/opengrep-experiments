@@ -1,0 +1,30 @@
+rules:
+  - id: java.java.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: new File(...)
+          - pattern: new FileInputStream(...)
+          - pattern: new FileOutputStream(...)
+          - pattern: new FileReader(...)
+          - pattern: new FileWriter(...)
+          - pattern: $CLASS.$FUNC(...)
+          - pattern: (Paths $PATHS).get(...)
+          - pattern: new java.io.File(...)
+          - pattern: new java.io.FileReader(...)
+          - pattern: java.nio.file.Files.copy(...)
+          - pattern: java.nio.file.Files.newOutputStream(...)
+          - pattern: new RandomAccessFile(...)
+          - pattern: new StreamSource($FILE, ...)

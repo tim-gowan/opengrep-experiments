@@ -1,0 +1,25 @@
+rules:
+  - id: typescript.js.cwe-330.sink
+    languages: [typescript, javascript]
+    message: "CWE-330 sink API in library 'js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-330"
+      library: "js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: bcrypt.hash(...)
+          - pattern: jwt.sign(...)
+          - pattern: jwt.verify(...)
+          - pattern: oauth.token(...)
+          - pattern: res.append(...)
+          - pattern: res.cookie(...)
+          - pattern: res.set(...)
+          - pattern: session(...)

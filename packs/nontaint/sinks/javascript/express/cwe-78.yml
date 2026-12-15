@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.express.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($CMD, ...)
+          - pattern: child_process.execSync($CMD, ...)
+          - pattern: child_process.fork($FILE, ...)
+          - pattern: exec($CMD, ...)
+          - pattern: execFile($FILE, ...)
+          - pattern: execFileSync($FILE, ...)
+          - pattern: execSync($CMD, ...)
+          - pattern: fork($FILE, ...)

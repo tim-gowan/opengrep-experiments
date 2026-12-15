@@ -1,0 +1,30 @@
+rules:
+  - id: python.home-assistant.cwe-798.sink
+    languages: [python]
+    message: "CWE-798 sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: _password(...)
+          - pattern: API_PASSWORD(...)
+          - pattern: assistant.com
+          - pattern: assistant.io
+          - pattern: email.com
+          - pattern: example.com
+          - pattern: gmail.com
+          - pattern: me.com
+          - pattern: new_password(...)
+          - pattern: PASSWORD(...)
+          - pattern: user_id(...)
+          - pattern: user_name(...)
+          - pattern: username(...)

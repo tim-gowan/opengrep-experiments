@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.grafana.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: appendChild(...)
+          - pattern: createRelativeUrl(...)
+          - pattern: html(...)
+          - pattern: window.location.href
+          - pattern: "{!enableFiltering ? ruleViewPageLink : undefined}(...)"

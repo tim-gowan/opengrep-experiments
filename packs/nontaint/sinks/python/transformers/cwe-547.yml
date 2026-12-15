@@ -1,0 +1,18 @@
+rules:
+  - id: python.transformers.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'transformers'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "transformers"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: api_key(...)

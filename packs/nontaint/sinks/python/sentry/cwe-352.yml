@@ -1,0 +1,18 @@
+rules:
+  - id: python.sentry.cwe-352.sink
+    languages: [python]
+    message: "CWE-352 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-352"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: csrf_exempt(...)

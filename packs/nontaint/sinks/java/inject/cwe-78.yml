@@ -1,0 +1,20 @@
+rules:
+  - id: java.inject.cwe-78.sink
+    languages: [java]
+    message: "CWE-78: OS Command Injection sink API in library 'inject'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "inject"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "inject"
+    patterns:
+      - pattern-either:
+          - pattern: (ProcessBuilder $PB). ... .command(...)
+          - pattern: (Runtime $R).exec(...)
+          - pattern: new ProcessBuilder(...)

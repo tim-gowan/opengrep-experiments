@@ -1,0 +1,23 @@
+rules:
+  - id: java.javax.servlet.cwe-501.source
+    languages: [java]
+    message: "CWE-501 source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-501"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getCookies(...)
+          - pattern: $OBJ.getParameter(...)
+          - pattern: $OBJ.getParameterMap(...)
+          - pattern: $OBJ.getParameterNames(...)
+          - pattern: $OBJ.getParameterValues(...)
+          - pattern: $OBJ.getQueryString(...)

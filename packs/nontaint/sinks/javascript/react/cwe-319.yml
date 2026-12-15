@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.react.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createServer(...)
+          - pattern: $OBJ.get(...)
+          - pattern: $OBJ.request(...)

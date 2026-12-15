@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-326.sink
+    languages: [java]
+    message: "CWE-326 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-326"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: Cipher.getInstance(...)

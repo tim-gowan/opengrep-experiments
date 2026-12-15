@@ -1,0 +1,29 @@
+rules:
+  - id: javascript.javascript.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($CMD,...)
+          - pattern: child_process.execSync($CMD,...)
+          - pattern: child_process.spawn($CMD,...)
+          - pattern: child_process.spawnSync($CMD,...)
+          - pattern: $CP.exec($CMD,...)
+          - pattern: $CP.execSync($CMD,...)
+          - pattern: $CP.spawn($CMD,...)
+          - pattern: $CP.spawnSync($CMD,...)
+          - pattern: "$EXEC($CMD,[$ARG, ...],...)"
+          - pattern: execSync($CMD,...)
+          - pattern: spawn(...)
+          - pattern: spawnSync(...)

@@ -1,0 +1,23 @@
+rules:
+  - id: java.cookie.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'cookie'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "cookie"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "cookie"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getHeader(...);
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getParameter(...);
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getParameterMap();
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getParameterNames();
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getParameterValues(...);
+          - pattern: (javax.servlet.http.HttpServletRequest $REQ).getPathInfo();

@@ -1,0 +1,18 @@
+rules:
+  - id: java.java.cwe-643.source
+    languages: [java]
+    message: "CWE-643 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (HttpServletRequest $REQ).$FUNC(...)

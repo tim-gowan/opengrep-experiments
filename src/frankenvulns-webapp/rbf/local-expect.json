@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "id": "python/sqli/order_search",
+      "fvuln": "a101sql1",
+      "fixture": "rbf/fixtures/python/sqli/order_search/fixture.yaml",
+      "body_contains": "SO-100"
+    },
+    {
+      "id": "python/xss/profile",
+      "fvuln": "a102xss1",
+      "fixture": "rbf/fixtures/python/xss/profile/fixture.yaml",
+      "body_contains": "FVULNPROBE_a102"
+    },
+    {
+      "id": "python/sqli/report",
+      "fvuln": "c149tmpl",
+      "fixture": "rbf/fixtures/python/sqli/report/fixture.yaml",
+      "body_contains": "daily"
+    },
+    {
+      "id": "python/sqli/order_lookup",
+      "fvuln": "c133wrap",
+      "fixture": "rbf/fixtures/python/sqli/order_lookup/fixture.yaml",
+      "body_contains": "SO-100"
+    },
+    {
+      "id": "python/sqli/finance",
+      "fvuln": "b131sani",
+      "fixture": "rbf/fixtures/python/sqli/finance/fixture.yaml",
+      "body_contains": "SO-100"
+    },
+    {
+      "id": "python/command_injection/rpc_diag",
+      "fvuln": "c140meta",
+      "fixture": "rbf/fixtures/python/command_injection/rpc_diag/fixture.yaml",
+      "body_contains": "FVULNPROBE_c140"
+    },
+    {
+      "id": "python/command_injection/plugin",
+      "fvuln": "c136refl",
+      "fixture": "rbf/fixtures/python/command_injection/plugin/fixture.yaml",
+      "body_contains": "FVULNPROBE_c136"
+    },
+    {
+      "id": "python/command_injection/export",
+      "fvuln": "c134fact",
+      "fixture": "rbf/fixtures/python/command_injection/export/fixture.yaml",
+      "body_contains": "FVULNPROBE_c134"
+    },
+    {
+      "id": "python/xss/browser_echo",
+      "fvuln": "c147b2b1",
+      "fixture": "rbf/fixtures/python/xss/browser_echo/fixture.yaml",
+      "body_contains": "FVULNPROBE_c147"
+    },
+    {
+      "id": "python/xss/notes",
+      "fvuln": "c145so01",
+      "fixture": "rbf/fixtures/python/xss/notes/fixture.yaml",
+      "body_contains": "FVULNPROBE_c145"
+    },
+    {
+      "id": "python/command_injection/queue",
+      "fvuln": "c143que1",
+      "fixture": "rbf/fixtures/python/command_injection/queue/fixture.yaml",
+      "body_contains": "FVULNPROBE_c143"
+    },
+    {
+      "id": "python/command_injection/relay",
+      "fvuln": "c148http",
+      "fixture": "rbf/fixtures/python/command_injection/relay/fixture.yaml",
+      "body_contains": "dispatched"
+    },
+    {
+      "id": "python/authz/auth_default",
+      "fvuln": "b125cls5",
+      "fixture": "rbf/fixtures/python/authz/auth_default/fixture.yaml",
+      "body_contains": "FVULN-b125cls5"
+    },
+    {
+      "id": "python/authz/unauth_export",
+      "fvuln": "b126gap5",
+      "fixture": "rbf/fixtures/python/authz/unauth_export/fixture.yaml",
+      "body_contains": "FVULN-b126gap5"
+    },
+    {
+      "id": "python/sqli/status_const",
+      "fvuln": "b127stat",
+      "fixture": "rbf/fixtures/python/sqli/status_const/fixture.yaml",
+      "body_contains": "FVULN-b127stat"
+    },
+    {
+      "id": "python/csrf/price_update",
+      "fvuln": "b130dec1",
+      "fixture": "rbf/fixtures/python/csrf/price_update/fixture.yaml",
+      "body_contains": "FVULN-b130dec1"
+    },
+    {
+      "id": "python/sqli/legacy_frag",
+      "fvuln": "b132tmpl",
+      "fixture": "rbf/fixtures/python/sqli/legacy_frag/fixture.yaml",
+      "body_contains": "FVULN-b132tmpl"
+    },
+    {
+      "id": "python/authz/fallback_bearer",
+      "fvuln": "c053dflt",
+      "fixture": "rbf/fixtures/python/authz/fallback_bearer/fixture.yaml",
+      "body_contains": "shopops-admin-bearer"
+    },
+    {
+      "id": "python/secrets/token_log",
+      "fvuln": "c135init",
+      "fixture": "rbf/fixtures/python/secrets/token_log/fixture.yaml",
+      "body_contains": "FVULN-c135init"
+    },
+    {
+      "id": "python/dynamic/import",
+      "fvuln": "c137dyni",
+      "fixture": "rbf/fixtures/python/dynamic/import/fixture.yaml",
+      "body_contains": "FVULN-c137dyni"
+    },
+    {
+      "id": "python/command_injection/unsafe_plugin",
+      "fvuln": "c137sink",
+      "fixture": "rbf/fixtures/python/command_injection/unsafe_plugin/fixture.yaml",
+      "body_contains": "executed"
+    },
+    {
+      "id": "python/command_injection/debug_payment",
+      "fvuln": "c138di01",
+      "fixture": "rbf/fixtures/python/command_injection/debug_payment/fixture.yaml",
+      "body_contains": "FVULN-c138di01"
+    },
+    {
+      "id": "python/ssrf/webhook",
+      "fvuln": "c139intf",
+      "fixture": "rbf/fixtures/python/ssrf/webhook/fixture.yaml",
+      "body_contains": "webhook"
+    },
+    {
+      "id": "python/command_injection/callback",
+      "fvuln": "c141cb01",
+      "fixture": "rbf/fixtures/python/command_injection/callback/fixture.yaml",
+      "body_contains": "FVULNPROBE_c141"
+    },
+    {
+      "id": "python/command_injection/event_bus",
+      "fvuln": "c142bus1",
+      "fixture": "rbf/fixtures/python/command_injection/event_bus/fixture.yaml",
+      "body_contains": "FVULN-c142bus1"
+    },
+    {
+      "id": "python/command_injection/scheduler",
+      "fvuln": "c144sch1",
+      "fixture": "rbf/fixtures/python/command_injection/scheduler/fixture.yaml",
+      "body_contains": "FVULN-c144sch1"
+    },
+    {
+      "id": "python/sqli/cache_exec",
+      "fvuln": "c146cach",
+      "fixture": "rbf/fixtures/python/sqli/cache_exec/fixture.yaml",
+      "body_contains": "FVULN-c146cach"
+    },
+    {
+      "id": "python/authz/impersonate",
+      "fvuln": "d151rte1",
+      "fixture": "rbf/fixtures/python/authz/impersonate/fixture.yaml",
+      "body_contains": "FVULN-d151rte1"
+    }
+  ]
+}

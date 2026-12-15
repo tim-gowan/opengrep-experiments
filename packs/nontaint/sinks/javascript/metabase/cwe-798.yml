@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.metabase.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'metabase'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "metabase"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: NEW_PASSWORD(...)
+          - pattern: password(...)
+          - pattern: PWD(...)
+          - pattern: strongPassword(...)
+          - pattern: TENANT_USER_PASSWORD(...)
+          - pattern: userPass(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.builtins.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'builtins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "builtins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "builtins"
+    patterns:
+      - pattern-either:
+          - pattern: exec(...)

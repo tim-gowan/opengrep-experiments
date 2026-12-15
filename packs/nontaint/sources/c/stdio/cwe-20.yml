@@ -1,0 +1,20 @@
+rules:
+  - id: c.stdio.cwe-20.source
+    languages: [c]
+    message: "CWE-20: Improper Input Validation source API in library 'stdio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "stdio"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "stdio"
+    patterns:
+      - pattern-either:
+          - pattern: fgets(...)
+          - pattern: gets(...)
+          - pattern: scanf(...)

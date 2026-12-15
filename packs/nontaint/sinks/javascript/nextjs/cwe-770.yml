@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.nextjs.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: async(...)
+          - pattern: createReadStream(...)
+          - pattern: devOverlayFontMiddleware(...)
+          - pattern: devToolsConfigMiddlewareHandler(...)
+          - pattern: execSync(...)
+          - pattern: GET(...)
+          - pattern: split(...)
+          - pattern: URL(...)

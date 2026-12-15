@@ -1,0 +1,25 @@
+rules:
+  - id: python.python.cwe-502.sink
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'python'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "python"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: _pickle.load($SINK,...)
+          - pattern: _pickle.loads($SINK,...)
+          - pattern: cPickle.load($SINK,...)
+          - pattern: dill.load($SINK,...)
+          - pattern: dill.loads($SINK,...)
+          - pattern: pickle.load($SINK,...)
+          - pattern: pickle.loads($SINK,...)
+          - pattern: shelve.open($SINK,...)

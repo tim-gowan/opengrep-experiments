@@ -1,0 +1,18 @@
+rules:
+  - id: python.scikit-learn.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'scikit-learn'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "scikit-learn"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scikit-learn"
+    patterns:
+      - pattern-either:
+          - pattern: Environment(...)

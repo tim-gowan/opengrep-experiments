@@ -1,0 +1,27 @@
+rules:
+  - id: javascript.mattermost.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: adminPassword(...)
+          - pattern: AZURE_AUTH_MODE_SHARED_KEY(...)
+          - pattern: AZURITE_ACCOUNT_KEY(...)
+          - pattern: client_secret(...)
+          - pattern: CLIENT_SECRET_LABEL(...)
+          - pattern: clientSecret(...)
+          - pattern: FAKE_SECRET(...)
+          - pattern: MINIO_SECRET_KEY(...)
+          - pattern: minioSecretKey(...)
+          - pattern: Secret(...)

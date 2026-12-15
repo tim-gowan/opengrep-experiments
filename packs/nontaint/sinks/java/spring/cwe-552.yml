@@ -1,0 +1,19 @@
+rules:
+  - id: java.spring.cwe-552.sink
+    languages: [java]
+    message: "CWE-552 sink API in library 'spring'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-552"
+      library: "spring"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "spring"
+    patterns:
+      - pattern-either:
+          - pattern: $MVC.setViewName(...);
+          - pattern: new org.springframework.web.servlet.ModelAndView($FST, ...);

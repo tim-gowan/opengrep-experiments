@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.string.cwe-120.sink
+    languages: [cpp]
+    message: "CWE-120: Classic Buffer Overflow sink API in library 'string'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-120: Classic Buffer Overflow"
+      library: "string"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "string"
+    patterns:
+      - pattern-either:
+          - pattern: strcpy(...)

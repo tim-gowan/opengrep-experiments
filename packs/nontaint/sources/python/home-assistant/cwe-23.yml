@@ -1,0 +1,20 @@
+rules:
+  - id: python.home-assistant.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'home-assistant'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "home-assistant"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)
+          - pattern: request.match_info
+          - pattern: $OBJ.read(...)

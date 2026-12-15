@@ -1,0 +1,19 @@
+rules:
+  - id: go.kubernetes.cwe-601.source
+    languages: [go]
+    message: "CWE-601 source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.FormValue(...)
+          - pattern: $OBJ.Query(...)

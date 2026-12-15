@@ -1,0 +1,18 @@
+rules:
+  - id: python.python.cwe-91.source
+    languages: [python]
+    message: "CWE-91 source API in library 'python'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-91"
+      library: "python"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: "f\"...\""

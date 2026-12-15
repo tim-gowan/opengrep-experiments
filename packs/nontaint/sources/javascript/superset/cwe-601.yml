@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.superset.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: href(...)

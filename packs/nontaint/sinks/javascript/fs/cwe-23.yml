@@ -1,0 +1,28 @@
+rules:
+  - id: javascript.fs.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'fs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "fs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.copyFileSync(...)
+          - pattern: fs.createReadStream(...)
+          - pattern: fs.readdir(...)
+          - pattern: fs.readdirSync(...)
+          - pattern: fs.readFile(...)
+          - pattern: fs.readFileSync(...)
+          - pattern: fs.renameSync(...)
+          - pattern: fs.unlink(...)
+          - pattern: fs.unlinkSync(...)
+          - pattern: fs.writeFile(...)
+          - pattern: fs.writeFileSync(...)

@@ -1,0 +1,25 @@
+rules:
+  - id: typescript.jwt.cwe-798.source
+    languages: [typescript, javascript]
+    message: "CWE-798 source API in library 'jwt'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "jwt"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "jwt"
+    patterns:
+      - pattern-either:
+          - pattern: "$X = '$Y'"
+          - pattern: "$X = '...'"
+          - pattern: "$OBJ.clientSecret = \"...\""
+          - pattern: "$OBJ.consumerSecret = \"...\""
+          - pattern: "$OBJ.secretOrKey = \"...\""
+          - pattern: "{..., clientSecret: \"...\", ...}"
+          - pattern: "{..., secretOrKey: \"...\", ...}"
+          - pattern: "{..., secretOrKey: $SECRET, ...}"

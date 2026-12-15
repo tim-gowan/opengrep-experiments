@@ -1,0 +1,32 @@
+rules:
+  - id: python.python.cwe-78.sink
+    languages: [python]
+    message: "CWE-78: OS Command Injection sink API in library 'python'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "python"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: "__import__(\"os\").system(...)"
+          - pattern: asyncio.create_subprocess_exec(...)
+          - pattern: asyncio.create_subprocess_shell($CMD, ...)
+          - pattern: asyncio.subprocess.create_subprocess_exec(...)
+          - pattern: asyncio.subprocess.create_subprocess_shell($CMD, ...)
+          - pattern: subprocess.$FUNC($CMD, ...)
+          - pattern: "getattr(os, \"system\")(...)"
+          - pattern: $LOOP.subprocess_exec(...)
+          - pattern: $LOOP.subprocess_shell($PROTOCOL, $CMD)
+          - pattern: os.$METHOD(...)
+          - pattern: os.popen(...)
+          - pattern: os.popen2(...)
+          - pattern: os.popen3(...)
+          - pattern: os.popen4(...)
+          - pattern: os.system(...)

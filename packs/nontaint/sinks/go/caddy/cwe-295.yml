@@ -1,0 +1,19 @@
+rules:
+  - id: go.caddy.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'caddy'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "caddy"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "caddy"
+    patterns:
+      - pattern-either:
+          - pattern: cfg.InsecureSkipVerify
+          - pattern: InsecureSkipVerify(...)

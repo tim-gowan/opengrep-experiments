@@ -1,0 +1,19 @@
+rules:
+  - id: go.traefik.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'traefik'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "traefik"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "traefik"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintln(...)
+          - pattern: $OBJ.Write(...)

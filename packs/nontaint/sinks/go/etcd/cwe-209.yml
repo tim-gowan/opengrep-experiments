@@ -1,0 +1,18 @@
+rules:
+  - id: go.etcd.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'etcd'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "etcd"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "etcd"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintln(...)

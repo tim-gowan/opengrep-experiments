@@ -1,0 +1,19 @@
+rules:
+  - id: go.vault.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: InsecureSkipVerify(...)
+          - pattern: tlsConfig.InsecureSkipVerify

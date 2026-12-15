@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.net.cwe-915.sink
+    languages: [csharp]
+    message: "CWE-915 sink API in library '.net'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-915"
+      library: ".net"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - ".net"
+    patterns:
+      - pattern-either:
+          - pattern: View(...)

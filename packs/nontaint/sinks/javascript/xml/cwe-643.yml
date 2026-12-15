@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.xml.cwe-643.sink
+    languages: [javascript, typescript]
+    message: "CWE-643 sink API in library 'xml'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "xml"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "xml"
+    patterns:
+      - pattern-either:
+          - pattern: $XPATH.parse($REQ, ...)

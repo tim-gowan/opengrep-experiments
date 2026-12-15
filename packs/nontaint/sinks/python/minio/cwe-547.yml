@@ -1,0 +1,20 @@
+rules:
+  - id: python.minio.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'minio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "minio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: aws_access_key_id(...)
+          - pattern: aws_secret_access_key(...)
+          - pattern: client_secret(...)

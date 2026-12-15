@@ -1,0 +1,19 @@
+rules:
+  - id: python.tornado.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'tornado'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "tornado"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.finish(...)
+          - pattern: $OBJ.write(...)

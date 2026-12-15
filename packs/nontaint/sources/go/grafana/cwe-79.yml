@@ -1,0 +1,20 @@
+rules:
+  - id: go.grafana.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: r.Body
+          - pattern: $OBJ.FormValue(...)
+          - pattern: r.URL.Path

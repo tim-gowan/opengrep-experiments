@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.toCharArray(...)

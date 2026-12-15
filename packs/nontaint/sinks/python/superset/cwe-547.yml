@@ -1,0 +1,23 @@
+rules:
+  - id: python.superset.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: access_token(...)
+          - pattern: api_key(...)
+          - pattern: aws_access_key_id(...)
+          - pattern: aws_secret_access_key(...)
+          - pattern: jwt(...)
+          - pattern: jwt_token(...)

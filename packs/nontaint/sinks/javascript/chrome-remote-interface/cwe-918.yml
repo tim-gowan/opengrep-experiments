@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.chrome-remote-interface.cwe-918.sink
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'chrome-remote-interface'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "chrome-remote-interface"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "chrome-remote-interface"
+    patterns:
+      - pattern-either:
+          - pattern: "$PAGE.navigate({url: $SINK},...)"
+          - pattern: "$PAGE.setDocumentContent({html: $SINK},...)"
+          - pattern: "$RUNTIME.compileScript({expression: $SINK},...)"
+          - pattern: "$RUNTIME.evaluate({expression: $SINK},...)"
+          - pattern: "$RUNTIME.printToPDF({headerTemplate: $SINK},...)"

@@ -1,0 +1,18 @@
+rules:
+  - id: go.etcd.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'etcd'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "etcd"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "etcd"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Get(...)

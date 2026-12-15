@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.cookies.cwe-614.source
+    languages: [csharp]
+    message: "CWE-614 source API in library 'cookies'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "cookies"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "cookies"
+    patterns:
+      - pattern-either:
+          - pattern: var $COOKIE = new HttpCookie(...);

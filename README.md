@@ -61,21 +61,17 @@ holocron probe --cwe CWE-89 --sinks "cursor.execute,cursor.executescript" --sour
 ## Project Structure
 
 ```
-src/holocron/
-├── core/           # Indexer, resolver, types
-├── stitching/      # 6 matching strategies
-├── probe/          # Rule generation, OpenGrep runner
-├── utils/          # Parsers, discovery
-└── cli/            # Command-line interface
-
-rules/
-├── sources/        # Forward pass rules
-├── sinks/          # Backward pass rules
-└── templates/      # Jinja2 rule templates
-
-tools/
-└── semantic-cluster-analysis.py  # SARIF hotspot analysis utility
+src/holocron/                 # Indexer, stitcher, probe CLI
+.opengrep-rules/              # Taint (holocron) sources/sinks/templates
+packs/nontaint/               # Search-mode source/sink packs (SARIF-mined)
+config/                       # research-builtins + scan-manifest.example
+src/interfile-smoke/          # Opengrep 2.x native interfile A/B fixture
+src/*/rules/                  # Fixture-colocated rules (control-inversion, mlops, jwk-secrets)
+tools/                        # SARIF extract + nontaint catalog/emit/validate + interfile-ab
+work/ outputs/                # Local regenerable artifacts (gitignored)
 ```
+
+Engine pin: **Opengrep v2.1.0**. See [docs/INTERFILE_AB.md](docs/INTERFILE_AB.md) for native interfile vs holocron A/B; [packs/nontaint/README.md](packs/nontaint/README.md) for nontaint consume/rebuild.
 
 ## Documentation
 

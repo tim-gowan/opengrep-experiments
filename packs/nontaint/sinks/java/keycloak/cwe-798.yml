@@ -1,0 +1,29 @@
+rules:
+  - id: java.keycloak.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: DUMMY_PASSWORD.toCharArray(...)
+          - pattern: example.com
+          - pattern: local.org
+          - pattern: localhost.com
+          - pattern: $OBJ.toCharArray(...)
+          - pattern: register.U
+          - pattern: STORE_PASSWORD.toCharArray(...)
+          - pattern: testorg.org
+          - pattern: toCharArray(...)
+          - pattern: userCommonName(...)
+          - pattern: vault.keystore_password
+          - pattern: vault.smtp_password

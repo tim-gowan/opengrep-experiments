@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.axios.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'axios'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "axios"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: get(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: request(...)

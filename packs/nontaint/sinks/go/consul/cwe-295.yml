@@ -1,0 +1,19 @@
+rules:
+  - id: go.consul.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'consul'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "consul"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: expected.InsecureSkipVerify
+          - pattern: InsecureSkipVerify(...)

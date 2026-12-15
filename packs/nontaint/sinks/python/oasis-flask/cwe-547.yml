@@ -1,0 +1,19 @@
+rules:
+  - id: python.oasis-flask.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'oasis-flask'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "oasis-flask"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-flask"
+    patterns:
+      - pattern-either:
+          - pattern: app.secret_key
+          - pattern: SECRET_KEY(...)

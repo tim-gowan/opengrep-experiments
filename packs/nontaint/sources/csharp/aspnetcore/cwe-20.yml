@@ -1,0 +1,21 @@
+rules:
+  - id: csharp.aspnetcore.cwe-20.source
+    languages: [csharp]
+    message: "CWE-20: Improper Input Validation source API in library 'aspnetcore'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "aspnetcore"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "aspnetcore"
+    patterns:
+      - pattern-either:
+          - pattern: HttpContext.Request.Form
+          - pattern: HttpContext.Request.Query
+          - pattern: "Request.Form[$KEY]"
+          - pattern: "Request.Query[$KEY]"

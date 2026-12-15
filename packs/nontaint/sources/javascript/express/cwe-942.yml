@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.express.cwe-942.source
+    languages: [javascript, typescript]
+    message: "CWE-942 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.body.origin
+          - pattern: "req.get(\"Origin\")"
+          - pattern: "req.header(\"Origin\")"
+          - pattern: req.headers.origin
+          - pattern: req.query.origin

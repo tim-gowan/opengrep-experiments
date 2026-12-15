@@ -1,0 +1,18 @@
+rules:
+  - id: python.home-assistant.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: Template(...)

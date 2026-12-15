@@ -1,0 +1,19 @@
+rules:
+  - id: java.kafka.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'kafka'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "kafka"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.PBEKeySpec(...)
+          - pattern: SecretKeySpec(...)

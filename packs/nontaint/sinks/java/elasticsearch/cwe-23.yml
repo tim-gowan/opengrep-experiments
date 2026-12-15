@@ -1,0 +1,37 @@
+rules:
+  - id: java.elasticsearch.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.mkdirs(...)
+          - pattern: FileInputStream(...)
+          - pattern: FileOutputStream(...)
+          - pattern: Files.copy(...)
+          - pattern: Files.createFile(...)
+          - pattern: Files.createSymbolicLink(...)
+          - pattern: Files.deleteIfExists(...)
+          - pattern: Files.getFileAttributeView(...)
+          - pattern: Files.newBufferedReader(...)
+          - pattern: Files.newInputStream(...)
+          - pattern: Files.newOutputStream(...)
+          - pattern: Files.readAllBytes(...)
+          - pattern: Files.readAllLines(...)
+          - pattern: Files.walk(...)
+          - pattern: Files.write(...)
+          - pattern: Files.writeString(...)
+          - pattern: $OBJ.toFile(...)
+          - pattern: Path.of(...)
+          - pattern: PrintWriter(...)
+          - pattern: ZipInputStream(...)

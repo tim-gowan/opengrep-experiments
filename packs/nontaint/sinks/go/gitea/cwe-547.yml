@@ -1,0 +1,22 @@
+rules:
+  - id: go.gitea.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: ed25519PrivateKey(...)
+          - pattern: httpsigPrivateKey(...)
+          - pattern: otherSSHPrivateKey(...)
+          - pattern: privPem(...)
+          - pattern: sshPrivateKey(...)

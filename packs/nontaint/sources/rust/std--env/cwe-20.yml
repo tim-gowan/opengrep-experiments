@@ -1,0 +1,19 @@
+rules:
+  - id: rust.std--env.cwe-20.source
+    languages: [rust]
+    message: "CWE-20: Improper Input Validation source API in library 'std::env'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "std::env"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "std::env"
+    patterns:
+      - pattern-either:
+          - pattern: "env::args()"
+          - pattern: "env::var(...)"

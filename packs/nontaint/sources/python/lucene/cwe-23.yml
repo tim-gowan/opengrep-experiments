@@ -1,0 +1,20 @@
+rules:
+  - id: python.lucene.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'lucene'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "lucene"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: input(...)
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv

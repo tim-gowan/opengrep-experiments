@@ -1,0 +1,19 @@
+rules:
+  - id: go.filesystem.cwe-409.sink
+    languages: [go]
+    message: "CWE-409 sink API in library 'filesystem'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-409"
+      library: "filesystem"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "filesystem"
+    patterns:
+      - pattern-either:
+          - pattern: io.Copy($DST, $TAINTED)
+          - pattern: io.CopyBuffer($DST, $TAINTED, $BUF)

@@ -1,0 +1,19 @@
+rules:
+  - id: go.minio.cwe-209.source
+    languages: [go]
+    message: "CWE-209 source API in library 'minio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "minio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: buf(...)
+          - pattern: $OBJ.Stack(...)

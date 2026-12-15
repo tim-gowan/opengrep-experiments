@@ -1,0 +1,18 @@
+rules:
+  - id: go.mattermost.cwe-614.sink
+    languages: [go]
+    message: "CWE-614 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.SetCookie(...)

@@ -1,0 +1,32 @@
+rules:
+  - id: javascript.ghost.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: "`${originalCSS}\\n\\n${injectedCss}`;(...)"
+          - pattern: append(...)
+          - pattern: appendChild(...)
+          - pattern: send(...)
+          - pattern: setAttribute(...)
+          - pattern: socialLinks.bluesky
+          - pattern: socialLinks.email
+          - pattern: socialLinks.facebook
+          - pattern: socialLinks.linkedin
+          - pattern: socialLinks.threads
+          - pattern: socialLinks.twitter
+          - pattern: "{shareFavicon}(...)"
+          - pattern: "{shareImage}(...)"
+          - pattern: "{signinPortalLink}(...)"
+          - pattern: "{signupPortalLink}(...)"

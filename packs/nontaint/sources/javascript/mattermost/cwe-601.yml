@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.mattermost.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'mattermost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "mattermost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: href(...)
+          - pattern: ldapPassword(...)
+          - pattern: search(...)
+          - pattern: url(...)

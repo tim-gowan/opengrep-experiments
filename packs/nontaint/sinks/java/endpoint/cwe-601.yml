@@ -1,0 +1,19 @@
+rules:
+  - id: java.endpoint.cwe-601.sink
+    languages: [java]
+    message: "CWE-601 sink API in library 'endpoint'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "endpoint"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "endpoint"
+    patterns:
+      - pattern-either:
+          - pattern: "($X.servlet.http.HttpServletResponse $RES).addHeader(\"Location\", $URL)"
+          - pattern: ($X.servlet.http.HttpServletResponse $RES).sendRedirect($URL)

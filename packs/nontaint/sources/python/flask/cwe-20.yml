@@ -1,0 +1,21 @@
+rules:
+  - id: python.flask.cwe-20.source
+    languages: [python]
+    message: "CWE-20: Improper Input Validation source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: request.args.get(...)
+          - pattern: request.cookies.get(...)
+          - pattern: request.form.get(...)
+          - pattern: request.json

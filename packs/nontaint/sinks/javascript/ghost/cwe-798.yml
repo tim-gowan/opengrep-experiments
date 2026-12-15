@@ -1,0 +1,32 @@
+rules:
+  - id: javascript.ghost.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: authenticate(...)
+          - pattern: create(...)
+          - pattern: createUser(...)
+          - pattern: database__connection__password(...)
+          - pattern: DEFAULT_PASSWORD(...)
+          - pattern: findOne(...)
+          - pattern: hashedPassword(...)
+          - pattern: insert(...)
+          - pattern: newPassword(...)
+          - pattern: oldPassword(...)
+          - pattern: pass(...)
+          - pattern: password(...)
+          - pattern: plainPassword(...)
+          - pattern: send(...)
+          - pattern: update(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.oasis-react.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'oasis-react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "oasis-react"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-react"
+    patterns:
+      - pattern-either:
+          - pattern: join(...)
+          - pattern: renderApp(...)

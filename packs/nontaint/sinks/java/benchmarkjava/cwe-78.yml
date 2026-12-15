@@ -1,0 +1,19 @@
+rules:
+  - id: java.benchmarkjava.cwe-78.sink
+    languages: [java]
+    message: "CWE-78: OS Command Injection sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.command(...)
+          - pattern: $OBJ.exec(...)

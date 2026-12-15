@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.sentry.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: pathname(...)

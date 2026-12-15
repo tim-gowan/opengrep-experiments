@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.express.cwe-611.sink
+    languages: [javascript, typescript]
+    message: "CWE-611 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $EXPAT.toJson($SINK,...)
+          - pattern: $PARSER.parse($QUERY)
+          - pattern: $PARSER.write($QUERY)
+          - pattern: "$REQ.on('...', function(...) { ... $EXPAT.toJson($INPUT,...); ... })"

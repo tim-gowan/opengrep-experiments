@@ -1,0 +1,41 @@
+rules:
+  - id: cpp.tensorflow.cwe-415.sink
+    languages: [cpp]
+    message: "CWE-415 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-415"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: acceleration_test_config_(...)
+          - pattern: arr(...)
+          - pattern: buf(...)
+          - pattern: cancelled(...)
+          - pattern: cm(...)
+          - pattern: comp_rets(...)
+          - pattern: component_handle(...)
+          - pattern: copy(...)
+          - pattern: cpu_tensor(...)
+          - pattern: d(...)
+          - pattern: data(...)
+          - pattern: def(...)
+          - pattern: dummy_rets(...)
+          - pattern: g(...)
+          - pattern: iter_state(...)
+          - pattern: num_retvals(...)
+          - pattern: op(...)
+          - pattern: out(...)
+          - pattern: request(...)
+          - pattern: response(...)
+          - pattern: rets(...)
+          - pattern: retvals(...)
+          - pattern: run_handler_thread_pool(...)
+          - pattern: state(...)

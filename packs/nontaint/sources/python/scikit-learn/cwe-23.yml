@@ -1,0 +1,20 @@
+rules:
+  - id: python.scikit-learn.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'scikit-learn'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "scikit-learn"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scikit-learn"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv

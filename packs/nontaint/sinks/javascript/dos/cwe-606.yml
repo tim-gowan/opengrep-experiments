@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.dos.cwe-606.sink
+    languages: [javascript, typescript]
+    message: "CWE-606 sink API in library 'dos'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-606"
+      library: "dos"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "dos"
+    patterns:
+      - pattern-either:
+          - pattern: "for(...; $COND; ...){...}"
+          - pattern: $OBJ.filter
+          - pattern: $OBJ.forEach
+          - pattern: $OBJ.map
+          - pattern: $OBJ.reduce
+          - pattern: Object.keys($OBJ).map
+          - pattern: $VAR.length

@@ -1,0 +1,19 @@
+rules:
+  - id: python.python-dateutil.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'python-dateutil'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "python-dateutil"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "python-dateutil"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)

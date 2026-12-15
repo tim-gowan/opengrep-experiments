@@ -1,0 +1,18 @@
+rules:
+  - id: python.lucene.cwe-297.sink
+    languages: [python]
+    message: "CWE-297 sink API in library 'lucene'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-297"
+      library: "lucene"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ._create_unverified_context(...)

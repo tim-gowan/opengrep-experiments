@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.nestjs.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'nestjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "nestjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nestjs"
+    patterns:
+      - pattern-either:
+          - pattern: secret(...)

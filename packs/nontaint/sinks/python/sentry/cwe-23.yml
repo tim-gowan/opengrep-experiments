@@ -1,0 +1,21 @@
+rules:
+  - id: python.sentry.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.dump(...)
+          - pattern: open(...)
+          - pattern: Path(...)
+          - pattern: $OBJ.copy2(...)

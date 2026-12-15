@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.grafana.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)

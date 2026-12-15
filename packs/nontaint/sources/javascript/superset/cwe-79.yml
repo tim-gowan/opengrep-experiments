@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.superset.cwe-79.source
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: event(...)

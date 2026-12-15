@@ -1,0 +1,23 @@
+rules:
+  - id: java.keycloak.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.setHeader(...)
+          - pattern: $OBJ.addCookie(...)
+          - pattern: $OBJ.manage(...)
+          - pattern: $OBJ.getResponse(...)
+          - pattern: $OBJ.addHeader(...)
+          - pattern: $OBJ.driver(...)

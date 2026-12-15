@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.consul.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'consul'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "consul"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: get(...)
+          - pattern: $OBJ.request(...)

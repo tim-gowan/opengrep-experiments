@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-521.source
+    languages: [python]
+    message: "CWE-521 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-521"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: self.cleaned_data

@@ -1,0 +1,19 @@
+rules:
+  - id: go.docker.cwe-78.source
+    languages: [go]
+    message: "CWE-78: OS Command Injection source API in library 'docker'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "docker"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args
+          - pattern: $OBJ.NewReader(...)

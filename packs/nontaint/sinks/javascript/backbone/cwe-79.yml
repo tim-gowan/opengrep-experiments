@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.backbone.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'backbone'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "backbone"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "backbone"
+    patterns:
+      - pattern-either:
+          - pattern: appendChild(...)
+          - pattern: escapeText(...)
+          - pattern: getUrlConfigHtml(...)
+          - pattern: message(...)
+          - pattern: setUrl(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: go.prometheus.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'prometheus'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "prometheus"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: ocid1.user.oc1

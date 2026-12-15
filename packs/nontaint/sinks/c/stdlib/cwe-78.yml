@@ -1,0 +1,18 @@
+rules:
+  - id: c.stdlib.cwe-78.sink
+    languages: [c]
+    message: "CWE-78: OS Command Injection sink API in library 'stdlib'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "stdlib"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "stdlib"
+    patterns:
+      - pattern-either:
+          - pattern: system(...)

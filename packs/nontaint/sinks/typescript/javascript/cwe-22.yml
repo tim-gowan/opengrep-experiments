@@ -1,0 +1,19 @@
+rules:
+  - id: typescript.javascript.cwe-22.sink
+    languages: [typescript, javascript]
+    message: "CWE-22: Path Traversal sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: $PATH.join(...,$SINK,...)
+          - pattern: $PATH.resolve(...,$SINK,...)

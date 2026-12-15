@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.js.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addInitScript(...)
+          - pattern: $VM.runInContext($CODE, ...)
+          - pattern: $VM.runInNewContext($CODE, ...)
+          - pattern: $VM.runInThisContext($CODE, ...)
+          - pattern: new $VM.Script($CODE, ...)

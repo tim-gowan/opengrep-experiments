@@ -1,0 +1,18 @@
+rules:
+  - id: python.grafana.cwe-918.source
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)

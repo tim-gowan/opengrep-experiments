@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.grafana.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: PASSWORD(...)

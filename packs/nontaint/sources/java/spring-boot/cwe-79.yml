@@ -1,0 +1,20 @@
+rules:
+  - id: java.spring-boot.cwe-79.source
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting source API in library 'spring-boot'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "spring-boot"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: ExampleArgument(...)
+          - pattern: $OBJ.getRequestURL(...)
+          - pattern: $OBJ.findByNameAndCountryAllIgnoringCase(...)

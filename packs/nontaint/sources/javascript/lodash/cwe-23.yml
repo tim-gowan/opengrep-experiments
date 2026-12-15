@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.lodash.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'lodash'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "lodash"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lodash"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

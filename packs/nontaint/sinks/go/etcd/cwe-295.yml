@@ -1,0 +1,19 @@
+rules:
+  - id: go.etcd.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'etcd'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "etcd"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "etcd"
+    patterns:
+      - pattern-either:
+          - pattern: cfg.InsecureSkipVerify
+          - pattern: InsecureSkipVerify(...)

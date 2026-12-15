@@ -1,0 +1,38 @@
+rules:
+  - id: javascript.metabase.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'metabase'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "metabase"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: api_key(...)
+          - pattern: apiKey(...)
+          - pattern: clientSecret(...)
+          - pattern: eyJhbGciOiJIUzI1NiJ9.eyJyZXNvdXJjZSI6eyJkYXNoYm9hcmQiOjExfSwicGFyYW1zIjp7fSwiaWF0IjoxNzEyNjg0NTA1LCJfZW1iZWRkaW5nX3BhcmFtcyI6e319.WbZTB
+          - pattern: HARDCODED_JWT_SHARED_SECRET(...)
+          - pattern: jwt(...)
+          - pattern: JWT_EXP_NULL(...)
+          - pattern: JWT_SECRET(...)
+          - pattern: JWT_SHARED_SECRET(...)
+          - pattern: jwtProviderUri(...)
+          - pattern: jwtSecret(...)
+          - pattern: jwtSignLocation(...)
+          - pattern: KEY(...)
+          - pattern: METABASE_SECRET_KEY(...)
+          - pattern: MOCK_JWT_PROVIDER_URI(...)
+          - pattern: SDK_AUTH_STATE_KEY(...)
+          - pattern: secret(...)
+          - pattern: SESSION_KEY(...)
+          - pattern: sign(...)
+          - pattern: signingSecret(...)
+          - pattern: TOKEN_KEY(...)

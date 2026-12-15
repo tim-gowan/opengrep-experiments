@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.mssql.cwe-89.sink
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection sink API in library 'mssql'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "mssql"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "mssql"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.query($QUERY,...)

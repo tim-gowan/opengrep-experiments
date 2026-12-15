@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.dvcsharp-api.cwe-547.source
+    languages: [csharp]
+    message: "CWE-547 source API in library 'dvcsharp-api'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "dvcsharp-api"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "dvcsharp-api"
+    patterns:
+      - pattern-either:
+          - pattern: Encoding.UTF8.GetBytes(...)

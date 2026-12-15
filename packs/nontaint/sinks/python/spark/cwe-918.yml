@@ -1,0 +1,18 @@
+rules:
+  - id: python.spark.cwe-918.sink
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'spark'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "spark"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.urlopen(...)

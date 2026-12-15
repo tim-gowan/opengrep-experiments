@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.juice-shop.cwe-1287.sink
+    languages: [javascript, typescript]
+    message: "CWE-1287 sink API in library 'juice-shop'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "juice-shop"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "juice-shop"
+    patterns:
+      - pattern-either:
+          - pattern: filter(...)
+          - pattern: includes(...)
+          - pattern: length(...)
+          - pattern: match(...)
+          - pattern: split(...)
+          - pattern: trim(...)

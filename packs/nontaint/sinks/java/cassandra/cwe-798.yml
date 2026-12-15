@@ -1,0 +1,18 @@
+rules:
+  - id: java.cassandra.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'cassandra'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "cassandra"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.toCharArray(...)

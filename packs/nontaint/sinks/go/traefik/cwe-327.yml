@@ -1,0 +1,19 @@
+rules:
+  - id: go.traefik.cwe-327.sink
+    languages: [go]
+    message: "CWE-327 sink API in library 'traefik'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "traefik"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "traefik"
+    patterns:
+      - pattern-either:
+          - pattern: tls.VersionTLS10
+          - pattern: tls.VersionTLS11

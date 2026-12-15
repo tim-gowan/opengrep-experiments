@@ -12,7 +12,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request
 
-from app.routes import admin, api, pages
+from app.routes import admin, api, pages, rbf_stimulus
 from app.services import event_bus, meta_routes, scheduler_jobs
 from app.services.di_container import build_container
 from app.services.second_order import ensure_schema
@@ -44,6 +44,7 @@ def create_app() -> Flask:
     app.register_blueprint(pages.bp)
     app.register_blueprint(api.bp, url_prefix="/api")
     app.register_blueprint(admin.bp, url_prefix="/admin")
+    app.register_blueprint(rbf_stimulus.bp)
 
     # Framework routes registered through metaprogramming (pattern #40).
     meta_routes.register_dynamic_routes(app)

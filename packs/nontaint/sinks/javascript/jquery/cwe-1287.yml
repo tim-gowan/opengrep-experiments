@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.jquery.cwe-1287.sink
+    languages: [javascript, typescript]
+    message: "CWE-1287 sink API in library 'jquery'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "jquery"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jquery"
+    patterns:
+      - pattern-either:
+          - pattern: replace(...)
+          - pattern: split(...)

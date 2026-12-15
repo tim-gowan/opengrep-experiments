@@ -1,0 +1,18 @@
+rules:
+  - id: go.mattermost.cwe-78.source
+    languages: [go]
+    message: "CWE-78: OS Command Injection source API in library 'mattermost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "mattermost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args

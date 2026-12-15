@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.http-request.source
+    languages: [python]
+    message: "HTTP request source API in library 'django'"
+    severity: WARNING
+    metadata:
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "entmoot-dogfood"
+      confidence: "high"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: request.GET
+          - pattern: request.POST
+          - pattern: request.body

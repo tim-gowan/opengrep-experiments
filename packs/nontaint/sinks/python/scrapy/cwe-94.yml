@@ -1,0 +1,18 @@
+rules:
+  - id: python.scrapy.cwe-94.sink
+    languages: [python]
+    message: "CWE-94: Code Injection sink API in library 'scrapy'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "scrapy"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "scrapy"
+    patterns:
+      - pattern-either:
+          - pattern: import_module(...)

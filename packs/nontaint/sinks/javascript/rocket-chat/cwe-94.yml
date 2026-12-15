@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.rocket-chat.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'rocket-chat'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "rocket-chat"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: stringify(...)

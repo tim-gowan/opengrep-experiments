@@ -1,0 +1,15 @@
+rules:
+  - id: interfile-smoke-e2e-intrafile
+    message: "Intrafile-only taint from source(...) to sink(...) (expects miss on cross-file hop)"
+    severity: ERROR
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+    pattern-sources:
+      - pattern: source(...)
+    pattern-sinks:
+      - pattern: sink(...)
+    metadata:
+      finding_type: e2e
+      capability: intrafile-only

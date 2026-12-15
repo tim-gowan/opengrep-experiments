@@ -1,6 +1,12 @@
-This is a sandbox environment from which we are to attempt to stitch together complete data flows from tain analysis through a set of rules. This project is leveraging the Opengrep engine with existing limitations on Inter-file analyis that we are looking to work around since the fork from Semgrep OSS. The most recent version has supplied a Intra-file mode as to avoid modeling each function call or class boundaries (with known limitations on nested classes).
+This is a sandbox environment from which we are to attempt to stitch together complete data flows from taint analysis through a set of rules. This project leverages the Opengrep engine (forked from Semgrep OSS). Pin the host binary / sibling checkout to **Opengrep v2.1.0**.
 
-DO NOT MAKE ASSUMPTIONS AROUND CONFIGURATION OR SYNTAX OF THE RULES AND TOOL AS THIS IS THE OPENGREP ENGINE FORKED FROM SEMGREP OSS LAST YEAR.
+Opengrep 2.x supplies:
+- `--taint-intrafile` — intra-file interprocedural taint (cross-function within one file; known limits on nested classes)
+- `--enable-interfile` + rule `options.taint_interfile: true` — native project-wide cross-file taint
+
+**Holocron stitching remains the baseline** for A/B comparison and residual gaps (cases native interfile still misses). Do not assume Semgrep Pro syntax or configs; verify against this Opengrep release.
+
+DO NOT MAKE ASSUMPTIONS AROUND CONFIGURATION OR SYNTAX OF THE RULES AND TOOL — USE THE PINNED OPENGREP 2.1 ENGINE AND ITS DOCS.
 
 
 ## Parameters: 
@@ -24,6 +30,17 @@ In Essence: When a finding traces or provides a value like "testclass0002.class0
 - Likewise the same principle for: Reflection, Dynamic Programming, Pathfinding complexity of branching control flows. Treat these as an atomic program analysis unit. 
 - IMPORTANT: Rules that are generated that is modeling these class of patterns are marked accordingly.
 
+## Rule pack locations
+- **Taint / holocron:** `.opengrep-rules/` (`sources/`, `sinks/`, `templates/`). Probe output under `.opengrep-rules/generated/` is gitignored.
+- **Nontaint (search-mode) sources/sinks:** `packs/nontaint/` — see `packs/nontaint/README.md`. Catalog JSONL is regenerable/gitignored; rebuild via `tools/build-catalog.py` + `tools/emit-nontaint-rules.py`.
+- **Fixture-colocated rules:** `src/control-inversion/rules/`, `src/mlops/rules/`, `src/jwk-secrets/rules*/`.
+- **Native interfile A/B smoke:** `src/interfile-smoke/` — see `docs/INTERFILE_AB.md`.
+
+## Engine pin
+- Sibling source: `G:\GitHub\opengrep` @ tag `v2.1.0` (branch `opengrep-2.1.0`)
+- Host binary: `G:\Tools\opengrep.exe` (or `ENDOR_SCAN_OPENGREP_PATH` / `~/.opengrep/cli/latest`)
+- Verify: `opengrep --version` → `2.1.0`
+
 ## Commands Cheatsheet:
 ** Running a re-index**
 cd G:\GitHub\BenchmarkPythonA && .\venv\Scripts\Activate.ps1 && holocron build-index 
@@ -31,3 +48,13 @@ cd G:\GitHub\BenchmarkPythonA && .\venv\Scripts\Activate.ps1 && holocron build-i
 ** Running a stitch:**
 cd G:\GitHub\BenchmarkPythonA && .\venv\Scripts\Activate.ps1 && holocron stitch --findings-dir outputs/findings --index outputs/indices/class_index.json --output outputs/stitched.json 2>&1 | Select-Object -Last 40
 
+** Native interfile A/B smoke:**
+uv run python tools/interfile-ab.py
+
+** Holocron vs native (BenchmarkPythonA):**
+uv run python tools/holocron-vs-native.py
+
+** Juice-Shop + BenchmarkJava vs Snyk:**
+uv run python tools/benchmark-compare.py
+# or reuse prior Snyk SARIF:
+uv run python tools/benchmark-compare.py --skip-snyk

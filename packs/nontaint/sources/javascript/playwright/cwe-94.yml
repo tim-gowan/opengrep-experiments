@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.playwright.cwe-94.source
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection source API in library 'playwright'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "playwright"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "playwright"
+    patterns:
+      - pattern-either:
+          - pattern: $X = $REQ.$ANY.$K
+          - pattern: chromium.launch
+          - pattern: function $FUNC($ARG)
+          - pattern: process.argv
+          - pattern: $REQ.body
+          - pattern: $REQ.headers
+          - pattern: $REQ.params
+          - pattern: $REQ.query

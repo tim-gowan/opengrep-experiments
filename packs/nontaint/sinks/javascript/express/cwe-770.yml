@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.express.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: res.download(...)
+          - pattern: res.render(...)
+          - pattern: res.set(...)

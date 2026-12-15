@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.oasis-react.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'oasis-react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "oasis-react"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-react"
+    patterns:
+      - pattern-either:
+          - pattern: require(...)
+          - pattern: setTimeout(...)
+          - pattern: stringify(...)

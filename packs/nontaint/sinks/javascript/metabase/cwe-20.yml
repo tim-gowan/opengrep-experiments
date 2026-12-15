@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.metabase.cwe-20.sink
+    languages: [javascript, typescript]
+    message: "CWE-20: Improper Input Validation sink API in library 'metabase'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "metabase"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: e(...)
+          - pattern: event(...)

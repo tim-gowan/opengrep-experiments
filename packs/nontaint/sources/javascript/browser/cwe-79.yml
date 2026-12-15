@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.browser.cwe-79.source
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting source API in library 'browser'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "browser"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "browser"
+    patterns:
+      - pattern-either:
+          - pattern: location.hash
+          - pattern: location.href
+          - pattern: location.search

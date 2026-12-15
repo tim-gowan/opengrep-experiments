@@ -1,0 +1,20 @@
+rules:
+  - id: go.minio.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'minio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "minio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: r.Body
+          - pattern: $OBJ.Get(...)
+          - pattern: r.Host

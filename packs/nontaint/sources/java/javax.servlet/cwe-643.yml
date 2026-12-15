@@ -1,0 +1,22 @@
+rules:
+  - id: java.javax.servlet.cwe-643.source
+    languages: [java]
+    message: "CWE-643 source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getCookies(...)
+          - pattern: $OBJ.getParameter(...)
+          - pattern: $OBJ.getParameterNames(...)
+          - pattern: $OBJ.getParameterValues(...)
+          - pattern: $OBJ.getQueryString(...)

@@ -1,0 +1,29 @@
+rules:
+  - id: go.kubernetes.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.NewCipher(...)
+          - pattern: ecdsaPrivateKey(...)
+          - pattern: keyData(...)
+          - pattern: keyPEM(...)
+          - pattern: mismatchRSAKeyPEM(...)
+          - pattern: rsaKeyPEM(...)
+          - pattern: rsaPrivateKey(...)
+          - pattern: testGenerateECKeyPEM1(...)
+          - pattern: testGenerateECKeyPEM2(...)
+          - pattern: testGenerateECKeyPEMInsecure(...)
+          - pattern: testGenerateRSAKeyPEM1(...)
+          - pattern: testGenerateRSAKeyPEMInsecure(...)

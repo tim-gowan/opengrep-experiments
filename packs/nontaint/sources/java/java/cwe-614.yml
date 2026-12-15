@@ -1,0 +1,20 @@
+rules:
+  - id: java.java.cwe-614.source
+    languages: [java]
+    message: "CWE-614 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: new Cookie($NAME, $VAL)
+          - pattern: new jakarta.servlet.http.Cookie($NAME, $VAL)
+          - pattern: new javax.servlet.http.Cookie($NAME, $VAL)

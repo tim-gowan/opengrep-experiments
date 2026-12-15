@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.strapi.cwe-400.sink
+    languages: [javascript, typescript]
+    message: "CWE-400 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: ApolloServer(...)

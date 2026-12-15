@@ -1,0 +1,23 @@
+rules:
+  - id: java.spring.cwe-552.source
+    languages: [java]
+    message: "CWE-552 source API in library 'spring'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-552"
+      library: "spring"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "spring"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getHeader(...);
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getParameter(...)
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getParameterMap();
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getParameterNames();
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getParameterValues(...);
+          - pattern: (javax.servlet.http.HttpServletRequest $VAR).getPathInfo();

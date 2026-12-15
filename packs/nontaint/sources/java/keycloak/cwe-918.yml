@@ -1,0 +1,24 @@
+rules:
+  - id: java.keycloak.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getEntity(...)
+          - pattern: FormParam(...)
+          - pattern: Parameter(...)
+          - pattern: QueryParam(...)
+          - pattern: $OBJ.body(...)
+          - pattern: $OBJ.headers(...)
+          - pattern: StreamVerificationRequest(...)

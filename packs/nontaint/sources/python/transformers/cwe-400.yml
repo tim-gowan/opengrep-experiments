@@ -1,0 +1,21 @@
+rules:
+  - id: python.transformers.cwe-400.source
+    languages: [python]
+    message: "CWE-400 source API in library 'transformers'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "transformers"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: input(...)
+          - pattern: os.environ
+          - pattern: $OBJ.parse_known_args(...)
+          - pattern: sys.argv

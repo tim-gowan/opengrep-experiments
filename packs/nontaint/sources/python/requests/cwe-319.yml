@@ -1,0 +1,18 @@
+rules:
+  - id: python.requests.cwe-319.source
+    languages: [python]
+    message: "CWE-319 source API in library 'requests'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "requests"
+      finding_type: source
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "requests"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.post(...)

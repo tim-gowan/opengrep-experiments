@@ -1,0 +1,26 @@
+rules:
+  - id: javascript.js.cwe-94.source
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: "($ARG, ...) => { ... }"
+          - pattern: chromium.launch
+          - pattern: function $FUNC($ARG)
+          - pattern: JSON.parse(req.body.$X)
+          - pattern: process.argv
+          - pattern: $REQ.body
+          - pattern: $REQ.header
+          - pattern: $REQ.params
+          - pattern: $REQ.query

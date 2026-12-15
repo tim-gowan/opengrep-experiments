@@ -1,0 +1,18 @@
+rules:
+  - id: go.gorm.cwe-89.source
+    languages: [go]
+    message: "CWE-89: SQL Injection source API in library 'gorm'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "gorm"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "gorm"
+    patterns:
+      - pattern-either:
+          - pattern: "($REQUEST : http.Request).$ANYTHING"

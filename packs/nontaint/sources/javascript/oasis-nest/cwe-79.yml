@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.oasis-nest.cwe-79.source
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting source API in library 'oasis-nest'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "oasis-nest"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-nest"
+    patterns:
+      - pattern-either:
+          - pattern: req(...)
+          - pattern: tenant(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.traversal.cwe-22.sink
+    languages: [javascript, typescript]
+    message: "CWE-22: Path Traversal sink API in library 'traversal'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "traversal"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "traversal"
+    patterns:
+      - pattern-either:
+          - pattern: $FS.createReadStream(...)
+          - pattern: $FS.readFile($REQ, ...)
+          - pattern: $FS.readFileAsync($REQ,...)
+          - pattern: $FS.readFileSync($REQ,...)

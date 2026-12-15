@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.js.cwe-915.sink
+    languages: [javascript, typescript]
+    message: "CWE-915 sink API in library 'js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-915"
+      library: "js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.any($INP)
+          - pattern: $DB.many($INP)
+          - pattern: $DB.none($INP)
+          - pattern: $DB.one($INP)
+          - pattern: $DB.query($INP)

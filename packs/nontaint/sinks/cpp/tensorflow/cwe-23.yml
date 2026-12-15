@@ -1,0 +1,39 @@
+rules:
+  - id: cpp.tensorflow.cwe-23.sink
+    languages: [cpp]
+    message: "CWE-23 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: content(...)
+          - pattern: credentials(...)
+          - pattern: credentials_fstream(...)
+          - pattern: f(...)
+          - pattern: file(...)
+          - pattern: file_ifs_1(...)
+          - pattern: file_ifs_2(...)
+          - pattern: fin(...)
+          - pattern: fopen(...)
+          - pattern: fstream(...)
+          - pattern: header_file(...)
+          - pattern: infile(...)
+          - pattern: object_file(...)
+          - pattern: open(...)
+          - pattern: public_key_stream(...)
+          - pattern: remove(...)
+          - pattern: string(...)
+          - pattern: t(...)
+          - pattern: tflite_stream(...)
+          - pattern: toc(...)
+          - pattern: trace_file(...)
+          - pattern: unlink(...)

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "opengrep_version": "v2.1.0",
+  "semgrep_rules_root": "G:/GitHub/opengrep/tests/semgrep-rules",
+  "derived_rules_root": "work/derived-rules",
+  "output_root": "outputs/benchmark-compare",
+  "targets": [
+    {
+      "name": "BenchmarkJava",
+      "path": "G:/GitHub/BenchmarkJava",
+      "language": "java",
+      "scan_paths": ["src/main/java"],
+      "expectedresults": "G:/GitHub/BenchmarkJava/expectedresults-1.2.csv",
+      "rule_packs": [
+        "java/lang/security",
+        "java/servlets",
+        "java/spring",
+        "packs/semgrep-style/java/lang/security"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "juice-shop",
+      "path": "G:/GitHub/juice-shop",
+      "language": "typescript",
+      "scan_paths": [],
+      "expectedresults": null,
+      "rule_packs": [
+        "javascript/lang/security",
+        "javascript/express",
+        "typescript"
+      ],
+      "enabled": true
+    }
+  ],
+  "holocron_vs_native": {
+    "source_dir": "G:/GitHub/BenchmarkPythonA/src/benchmark",
+    "index_out": "outputs/holocron-vs-native/class_index.json",
+    "findings_dir": "outputs/holocron-vs-native/findings",
+    "stitched_out": "outputs/holocron-vs-native/stitched.json",
+    "source_rules": ".opengrep-rules/sources/python-source-sys.yml",
+    "sink_rules": ".opengrep-rules/sinks/python-sink-command-injection.yml",
+    "e2e_interfile_rules": "rules/holocron-vs-native/e2e-interfile.yml",
+    "e2e_intrafile_rules": "rules/holocron-vs-native/e2e-intrafile.yml"
+  }
+}

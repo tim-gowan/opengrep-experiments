@@ -1,0 +1,21 @@
+rules:
+  - id: java.cassandra.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'cassandra'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "cassandra"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createNewFile(...)
+          - pattern: Files.getLastModifiedTime(...)
+          - pattern: Files.move(...)
+          - pattern: Files.readAllLines(...)

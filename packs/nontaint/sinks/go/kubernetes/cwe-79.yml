@@ -1,0 +1,21 @@
+rules:
+  - id: go.kubernetes.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprint(...)
+          - pattern: $OBJ.Fprintf(...)
+          - pattern: $OBJ.Fprintln(...)
+          - pattern: $OBJ.Write(...)

@@ -1,0 +1,23 @@
+rules:
+  - id: java.javax.servlet.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "mined,mined-local"
+      confidence: "low"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getCookies(...)
+          - pattern: $OBJ.getParameter(...)
+          - pattern: $OBJ.getParameterMap(...)
+          - pattern: $OBJ.getParameterNames(...)
+          - pattern: $OBJ.getParameterValues(...)
+          - pattern: $OBJ.getQueryString(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.click.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'click'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "click"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "click"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ

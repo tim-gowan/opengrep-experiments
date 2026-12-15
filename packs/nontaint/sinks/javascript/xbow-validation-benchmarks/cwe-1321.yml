@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.xbow-validation-benchmarks.cwe-1321.sink
+    languages: [javascript, typescript]
+    message: "CWE-1321 sink API in library 'xbow-validation-benchmarks'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "xbow-validation-benchmarks"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "xbow-validation-benchmarks"
+    patterns:
+      - pattern-either:
+          - pattern: outMap.scopes
+          - pattern: registry(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-502.source
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.fetchall(...)
+          - pattern: request.$REQFUNC(...)
+          - pattern: request.$REQFUNC.get(...)
+          - pattern: "request.$REQFUNC[...]"

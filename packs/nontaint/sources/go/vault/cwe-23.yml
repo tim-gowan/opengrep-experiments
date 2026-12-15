@@ -1,0 +1,19 @@
+rules:
+  - id: go.vault.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'vault'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "vault"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Args(...)
+          - pattern: os.Args

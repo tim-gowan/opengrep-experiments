@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.gitea.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: assign(...)
+          - pattern: linkHref(...)
+          - pattern: replace(...)

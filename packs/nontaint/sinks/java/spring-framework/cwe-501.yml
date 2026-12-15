@@ -1,0 +1,18 @@
+rules:
+  - id: java.spring-framework.cwe-501.sink
+    languages: [java]
+    message: "CWE-501 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-501"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.setAttribute(...)

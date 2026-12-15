@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.ssrf.cwe-918.source
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'ssrf'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "ssrf"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "ssrf"
+    patterns:
+      - pattern-either:
+          - pattern: "function $FUNC($REQ, $RES, ...) {...}"
+          - pattern: "function ($REQ, $RES, ...) {...}"

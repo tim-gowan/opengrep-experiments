@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.sequelize.cwe-89.sink
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection sink API in library 'sequelize'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sequelize"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "sequelize"
+    patterns:
+      - pattern-either:
+          - pattern: sequelize.query(...)
+          - pattern: $M.sequelize.query(...)

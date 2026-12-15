@@ -1,0 +1,18 @@
+rules:
+  - id: go.sql.cwe-89.sink
+    languages: [go]
+    message: "CWE-89: SQL Injection sink API in library 'sql'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sql"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "sql"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.$METHOD(...)

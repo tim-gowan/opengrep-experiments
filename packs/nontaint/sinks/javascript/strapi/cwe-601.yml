@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.strapi.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: navigate(...)
+          - pattern: redirect(...)

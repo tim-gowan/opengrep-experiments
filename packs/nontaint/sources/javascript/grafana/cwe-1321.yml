@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.grafana.cwe-1321.source
+    languages: [javascript, typescript]
+    message: "CWE-1321 source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: search(...)

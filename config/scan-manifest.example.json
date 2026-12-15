@@ -1,0 +1,130 @@
+{
+  "schema_version": "1",
+  "description": "Example scan manifest. Copy to config/scan-manifest.json and replace LOCAL_GITHUB_ROOT with your checkout root (that file is gitignored).",
+  "snyk_output_dir": "work/sarif/local",
+  "repos": [
+    {
+      "name": "BenchmarkJava",
+      "path": "LOCAL_GITHUB_ROOT/BenchmarkJava",
+      "language": "java",
+      "category": "benchmark",
+      "enabled": true
+    },
+    {
+      "name": "BenchmarkPythonA",
+      "path": "LOCAL_GITHUB_ROOT/BenchmarkPythonA",
+      "language": "python",
+      "category": "benchmark",
+      "enabled": true
+    },
+    {
+      "name": "juice-shop",
+      "path": "LOCAL_GITHUB_ROOT/juice-shop",
+      "language": "typescript",
+      "category": "vuln-app",
+      "enabled": true
+    },
+    {
+      "name": "damn-vulnerable-golang",
+      "path": "LOCAL_GITHUB_ROOT/damn-vulnerable-golang",
+      "language": "go",
+      "category": "vuln-app",
+      "enabled": true
+    },
+    {
+      "name": "go-vuLnDAP",
+      "path": "LOCAL_GITHUB_ROOT/go-vuLnDAP",
+      "language": "go",
+      "category": "vuln-app",
+      "enabled": true
+    },
+    {
+      "name": "dvcsharp-api",
+      "path": "LOCAL_GITHUB_ROOT/dvcsharp-api",
+      "language": "csharp",
+      "category": "vuln-app",
+      "enabled": true
+    },
+    {
+      "name": "kikenscala",
+      "path": "LOCAL_GITHUB_ROOT/kikenscala",
+      "language": "scala",
+      "category": "sample",
+      "enabled": true
+    },
+    {
+      "name": "oasis-express",
+      "path": "LOCAL_GITHUB_ROOT/oasis-express",
+      "language": "javascript",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "oasis-flask",
+      "path": "LOCAL_GITHUB_ROOT/oasis-flask",
+      "language": "python",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "oasis-nest",
+      "path": "LOCAL_GITHUB_ROOT/oasis-nest",
+      "language": "typescript",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "oasis-react",
+      "path": "LOCAL_GITHUB_ROOT/oasis-react",
+      "language": "javascript",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "oasis-vue",
+      "path": "LOCAL_GITHUB_ROOT/oasis-vue",
+      "language": "javascript",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "oasis-angular",
+      "path": "LOCAL_GITHUB_ROOT/oasis-angular",
+      "language": "typescript",
+      "category": "oasis",
+      "enabled": true
+    },
+    {
+      "name": "curl",
+      "path": "LOCAL_GITHUB_ROOT/curl",
+      "language": "c",
+      "category": "native",
+      "enabled": true
+    },
+    {
+      "name": "xbow-validation-benchmarks",
+      "path": "work/repos/xbow-validation-benchmarks",
+      "url": "https://github.com/xbow-engineering/validation-benchmarks.git",
+      "language": "multi",
+      "category": "benchmark",
+      "enabled": true,
+      "clone": true
+    }
+  ],
+  "existing_snyk_corpus": {
+    "snyk_root": "outputs/corpus/snyk",
+    "work_root": "work/corpus-repos",
+    "ingest": true
+  },
+  "external_research": {
+    "builtins": "config/research-builtins.json",
+    "semgrep_rules_paths": [
+      "LOCAL_GITHUB_ROOT/semgrep-rules",
+      "LOCAL_GITHUB_ROOT/opengrep/tests/semgrep-rules",
+      "references/rule-packs/semgrep-rules"
+    ],
+    "codeql_paths": [
+      "references/rule-packs/codeql"
+    ]
+  }
+}

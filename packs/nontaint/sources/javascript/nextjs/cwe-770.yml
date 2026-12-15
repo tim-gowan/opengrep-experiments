@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.nextjs.cwe-770.source
+    languages: [javascript, typescript]
+    message: "CWE-770 source API in library 'nextjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "nextjs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: createReadStream(...)
+          - pattern: readFile(...)
+          - pattern: readFileSync(...)
+          - pattern: render(...)
+          - pattern: writeFile(...)

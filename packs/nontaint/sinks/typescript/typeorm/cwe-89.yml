@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.typeorm.cwe-89.sink
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection sink API in library 'typeorm'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "typeorm"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "typeorm"
+    patterns:
+      - pattern-either:
+          - pattern: $REPO.query(...)

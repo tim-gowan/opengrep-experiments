@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-918.sink
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.openStream(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.express.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined,mined-local"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: cookieParser(...)
+          - pattern: cookieSession(...)
+          - pattern: expressJwt(...)
+          - pattern: session(...)

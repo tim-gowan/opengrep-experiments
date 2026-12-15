@@ -1,0 +1,25 @@
+rules:
+  - id: typescript.aws-lambda.cwe-89.sink
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection sink API in library 'aws-lambda'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "aws-lambda"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "aws-lambda"
+    patterns:
+      - pattern-either:
+          - pattern: "`...${...}...`"
+          - pattern: $DB.query($QUERY, ...)
+          - pattern: $KNEX.fromRaw($QUERY, ...)
+          - pattern: $KNEX.raw($QUERY, ...)
+          - pattern: $KNEX.whereRaw($QUERY, ...)
+          - pattern: $POOL.execute($QUERY, ...)
+          - pattern: $POOL.query($QUERY, ...)
+          - pattern: util.format($SQLSTR, ...)

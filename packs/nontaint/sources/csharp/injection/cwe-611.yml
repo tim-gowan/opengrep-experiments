@@ -1,0 +1,19 @@
+rules:
+  - id: csharp.injection.cwe-611.source
+    languages: [csharp]
+    message: "CWE-611 source API in library 'injection'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "injection"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "injection"
+    patterns:
+      - pattern-either:
+          - pattern: var $DOC = new System.Xml.XmlDocument(...);
+          - pattern: var $SETTINGS = new XmlReaderSettings();

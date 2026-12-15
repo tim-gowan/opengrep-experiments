@@ -1,0 +1,18 @@
+rules:
+  - id: python.hazelcast.cwe-94.source
+    languages: [python]
+    message: "CWE-94: Code Injection source API in library 'hazelcast'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "hazelcast"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

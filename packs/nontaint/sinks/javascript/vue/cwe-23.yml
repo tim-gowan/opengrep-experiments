@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.vue.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'vue'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "vue"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vue"
+    patterns:
+      - pattern-either:
+          - pattern: createWriteStream(...)

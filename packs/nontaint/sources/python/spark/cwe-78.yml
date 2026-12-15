@@ -1,0 +1,21 @@
+rules:
+  - id: python.spark.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'spark'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "spark"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: build_arg_parser(...)
+          - pattern: os.environ
+          - pattern: $OBJ.parse_args(...)
+          - pattern: $OBJ.parse_known_args(...)

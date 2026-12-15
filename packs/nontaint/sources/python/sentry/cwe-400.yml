@@ -1,0 +1,18 @@
+rules:
+  - id: python.sentry.cwe-400.source
+    languages: [python]
+    message: "CWE-400 source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)

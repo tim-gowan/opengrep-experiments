@@ -1,0 +1,22 @@
+rules:
+  - id: python.superset.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: Environment(...)
+          - pattern: json_error_response(...)
+          - pattern: $OBJ.response(...)
+          - pattern: $OBJ.response_400(...)
+          - pattern: super(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.deno.cwe-78.sink
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection sink API in library 'deno'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "deno"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "deno"
+    patterns:
+      - pattern-either:
+          - pattern: "Deno.run({cmd: [$INPUT,...]},...)"

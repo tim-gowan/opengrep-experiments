@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.mattermost.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: create(...)
+          - pattern: newPassword(...)
+          - pattern: OPENSEARCH_ADMIN_PASSWORD(...)
+          - pattern: password(...)
+          - pattern: passwordValue(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.axios.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'axios'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "axios"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

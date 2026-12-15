@@ -1,0 +1,19 @@
+rules:
+  - id: java.elasticsearch.cwe-470.sink
+    languages: [java]
+    message: "CWE-470 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-470"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: Class.forName(...)
+          - pattern: $OBJ.getMethod(...)

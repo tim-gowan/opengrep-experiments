@@ -1,0 +1,18 @@
+rules:
+  - id: go.prometheus.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'prometheus'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "prometheus"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args

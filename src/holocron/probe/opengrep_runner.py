@@ -6,7 +6,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 OPENGREP_BIN = os.environ.get("ENDOR_SCAN_OPENGREP_PATH", "opengrep")
 
@@ -15,21 +15,40 @@ def run_opengrep(
     rules_file: str,
     source_dir: str,
     output_file: str,
+    *,
+    extra_args: Optional[Sequence[str]] = None,
+    enable_interfile: bool = False,
+    taint_intrafile: bool = False,
+    dataflow_traces: bool = False,
 ) -> Dict[str, Any]:
-    """Execute Opengrep with provided rule file and return parsed findings."""
+    """Execute Opengrep with provided rule file and return parsed findings.
+
+    Optional flags default off so the holocron probe stitch path stays unchanged.
+    Pass ``enable_interfile=True`` (and rules with ``options.taint_interfile: true``)
+    for native Opengrep 2.x cross-file taint.
+    """
 
     output_path = Path(output_file)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    cmd = [
+    cmd: List[str] = [
         OPENGREP_BIN,
+        "scan",
         "--config",
         rules_file,
         "--json",
         "--output",
         str(output_path),
-        source_dir,
     ]
+    if enable_interfile:
+        cmd.append("--enable-interfile")
+    if taint_intrafile:
+        cmd.append("--taint-intrafile")
+    if dataflow_traces:
+        cmd.append("--dataflow-traces")
+    if extra_args:
+        cmd.extend(extra_args)
+    cmd.append(source_dir)
 
     subprocess.run(cmd, check=True)
     return json.loads(output_path.read_text(encoding="utf-8"))
@@ -59,4 +78,3 @@ def validate_findings(
 
 
 __all__ = ["run_opengrep", "validate_findings"]
-

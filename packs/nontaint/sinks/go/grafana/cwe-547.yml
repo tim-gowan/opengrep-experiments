@@ -1,0 +1,19 @@
+rules:
+  - id: go.grafana.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: clientKey(...)
+          - pattern: privateKeyPem(...)

@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.webiny.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'webiny'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "webiny"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: createReadStream(...)
+          - pattern: readdir(...)
+          - pattern: readFileSync(...)
+          - pattern: stat(...)
+          - pattern: unlinkSync(...)
+          - pattern: writeFileSync(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: go.damn-vulnerable-golang.cwe-23.sink
+    languages: [go]
+    message: "CWE-23 sink API in library 'damn-vulnerable-golang'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "damn-vulnerable-golang"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "damn-vulnerable-golang"
+    patterns:
+      - pattern-either:
+          - pattern: os.ReadFile(...)

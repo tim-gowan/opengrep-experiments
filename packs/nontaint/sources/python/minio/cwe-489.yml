@@ -1,0 +1,18 @@
+rules:
+  - id: python.minio.cwe-489.source
+    languages: [python]
+    message: "CWE-489 source API in library 'minio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-489"
+      library: "minio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: True(...)

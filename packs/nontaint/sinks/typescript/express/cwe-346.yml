@@ -1,0 +1,21 @@
+rules:
+  - id: typescript.express.cwe-346.sink
+    languages: [typescript, javascript]
+    message: "CWE-346 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-346"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $RES.header($HEADER, $X)
+          - pattern: $RES.set($HEADER, $X)
+          - pattern: $RES.setHeader($HEADER, $X)
+          - pattern: "$RES.writeHead($STATUS, {$HEADER: $X}, ...)"

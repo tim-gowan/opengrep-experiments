@@ -1,0 +1,18 @@
+rules:
+  - id: python.spark.cwe-22.source
+    languages: [python]
+    message: "CWE-22: Path Traversal source API in library 'spark'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "spark"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.open(...)

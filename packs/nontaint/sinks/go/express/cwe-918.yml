@@ -1,0 +1,19 @@
+rules:
+  - id: go.express.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.Host
+          - pattern: req.URL.Host

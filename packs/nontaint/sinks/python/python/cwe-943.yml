@@ -1,0 +1,19 @@
+rules:
+  - id: python.python.cwe-943.sink
+    languages: [python]
+    message: "CWE-943 sink API in library 'python'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-943"
+      library: "python"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: $TABLE.query(..., QueryFilter = $SINK, ...)
+          - pattern: $TABLE.scan(..., ScanFilter = $SINK, ...)

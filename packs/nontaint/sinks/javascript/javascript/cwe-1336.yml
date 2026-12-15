@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.javascript.cwe-1336.sink
+    languages: [javascript, typescript]
+    message: "CWE-1336 sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1336"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: $PUG.compile(...)
+          - pattern: $PUG.render(...)
+          - pattern: $PUG.template(...)

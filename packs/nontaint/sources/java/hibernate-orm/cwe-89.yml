@@ -1,0 +1,19 @@
+rules:
+  - id: java.hibernate-orm.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'hibernate-orm'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "hibernate-orm"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hibernate-orm"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.list(...)
+          - pattern: $OBJ.getString(...)

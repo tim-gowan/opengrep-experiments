@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.prometheus.cwe-1321.sink
+    languages: [javascript, typescript]
+    message: "CWE-1321 sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: pools(...)

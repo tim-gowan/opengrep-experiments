@@ -1,0 +1,34 @@
+rules:
+  - id: java.spring.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'spring'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "spring"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "spring"
+    patterns:
+      - pattern-either:
+          - pattern: $X + $INPUT
+          - pattern: $X += $INPUT
+          - pattern: (String $STR).concat($INPUT)
+          - pattern: $INPUT.concat(...)
+          - pattern: $REQ.getCookies()
+          - pattern: $REQ.getHeader($KEY)
+          - pattern: $REQ.getInputStream()
+          - pattern: $REQ.getParameterMap()
+          - pattern: $REQ.getPart($KEY)
+          - pattern: $REQ.getParts()
+          - pattern: $REQ.getPathInfo()
+          - pattern: $REQ.getQueryString()
+          - pattern: $REQ.getReader()
+          - pattern: new $STRB(..., $INPUT, ...)
+          - pattern: $STRB.append($INPUT)
+          - pattern: String.format(..., $INPUT, ...)
+          - pattern: String.join(..., $INPUT, ...)

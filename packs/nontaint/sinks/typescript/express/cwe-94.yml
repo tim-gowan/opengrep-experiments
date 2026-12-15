@@ -1,0 +1,31 @@
+rules:
+  - id: typescript.express.cwe-94.sink
+    languages: [typescript, javascript]
+    message: "CWE-94: Code Injection sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: new NodeVM(...)
+          - pattern: $PUG.compile(...)
+          - pattern: $PUG.render(...)
+          - pattern: $PUG.template(...)
+          - pattern: $S.run(...)
+          - pattern: new $SANDBOX().run(...)
+          - pattern: new VM(...)
+          - pattern: $VM.compileFunction(...)
+          - pattern: $VM.run(...)
+          - pattern: $VM.runInContext(...)
+          - pattern: $VM.runInNewContext(...)
+          - pattern: $VM.runInThisContext(...)
+          - pattern: new $VM.Script(...)
+          - pattern: new VMScript(...)

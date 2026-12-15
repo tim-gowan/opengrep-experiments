@@ -1,0 +1,19 @@
+rules:
+  - id: python.tensorflow.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.md5(...)
+          - pattern: $OBJ.sha1(...)

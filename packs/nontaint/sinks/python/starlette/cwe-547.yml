@@ -1,0 +1,18 @@
+rules:
+  - id: python.starlette.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'starlette'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "starlette"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "starlette"
+    patterns:
+      - pattern-either:
+          - pattern: secret_key(...)

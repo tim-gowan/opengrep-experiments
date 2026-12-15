@@ -1,0 +1,22 @@
+rules:
+  - id: java.hibernate-orm.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'hibernate-orm'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "hibernate-orm"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hibernate-orm"
+    patterns:
+      - pattern-either:
+          - pattern: getConnection(...)
+          - pattern: $OBJ.execute(...)
+          - pattern: $OBJ.createNativeQuery(...)
+          - pattern: $OBJ.executeQuery(...)
+          - pattern: $OBJ.executeUpdate(...)

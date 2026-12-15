@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.babel.cwe-94.source
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection source API in library 'babel'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "babel"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "babel"
+    patterns:
+      - pattern-either:
+          - pattern: fetch(...)

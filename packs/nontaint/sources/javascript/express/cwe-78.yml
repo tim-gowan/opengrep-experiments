@@ -1,0 +1,22 @@
+rules:
+  - id: javascript.express.cwe-78.source
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: req.cookies
+          - pattern: req.get($H)
+          - pattern: req.params
+          - pattern: req.query

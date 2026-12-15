@@ -1,0 +1,19 @@
+rules:
+  - id: go.grafana.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: InsecureSkipVerify(...)
+          - pattern: tlsConfig.InsecureSkipVerify

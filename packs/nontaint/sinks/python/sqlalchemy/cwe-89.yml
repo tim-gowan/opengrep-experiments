@@ -1,0 +1,18 @@
+rules:
+  - id: python.sqlalchemy.cwe-89.sink
+    languages: [python]
+    message: "CWE-89: SQL Injection sink API in library 'sqlalchemy'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sqlalchemy"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "sqlalchemy"
+    patterns:
+      - pattern-either:
+          - pattern: sqlalchemy.text(...)

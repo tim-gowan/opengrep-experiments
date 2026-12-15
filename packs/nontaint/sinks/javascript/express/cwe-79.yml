@@ -1,0 +1,30 @@
+rules:
+  - id: javascript.express.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined,research,research-semgrep"
+      confidence: "medium"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: <$TAG ...
+          - pattern: "`...`"
+          - pattern: end(...)
+          - pattern: req.extras
+          - pattern: res.data
+          - pattern: res.data.name
+          - pattern: $RES.send($ARG)
+          - pattern: res.send(...)
+          - pattern: $RES.write($ARG)
+          - pattern: res.write(...)
+          - pattern: $RES. ... .send($INPUT)
+          - pattern: util.format($HTMLSTR, ...)
+          - pattern: $RES. ... .write($INPUT)

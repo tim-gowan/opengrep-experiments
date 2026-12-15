@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.tensorflow.cwe-910.sink
+    languages: [cpp]
+    message: "CWE-910 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-910"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.close(...)

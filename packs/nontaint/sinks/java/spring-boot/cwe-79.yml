@@ -1,0 +1,20 @@
+rules:
+  - id: java.spring-boot.cwe-79.sink
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: argument(...)
+          - pattern: $OBJ.getRequestURL(...)
+          - pattern: $OBJ.getCity(...)

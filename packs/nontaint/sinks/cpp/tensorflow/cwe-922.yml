@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.tensorflow.cwe-922.sink
+    languages: [cpp]
+    message: "CWE-922 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-922"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: sqlite3_open_v2(...)

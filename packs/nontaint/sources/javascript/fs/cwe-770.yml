@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.fs.cwe-770.source
+    languages: [javascript, typescript]
+    message: "CWE-770 source API in library 'fs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "fs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.createReadStream(...)
+          - pattern: fs.readFile(...)
+          - pattern: fs.readFileSync(...)
+          - pattern: fs.stat(...)

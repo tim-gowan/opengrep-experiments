@@ -1,0 +1,19 @@
+rules:
+  - id: python.home-assistant.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.md5(...)
+          - pattern: $OBJ.sha1(...)

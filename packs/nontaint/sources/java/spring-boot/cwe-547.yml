@@ -1,0 +1,20 @@
+rules:
+  - id: java.spring-boot.cwe-547.source
+    languages: [java]
+    message: "CWE-547 source API in library 'spring-boot'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "spring-boot"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: key.pem
+          - pattern: key1.pem
+          - pattern: key2.pem

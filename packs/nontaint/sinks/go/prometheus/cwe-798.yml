@@ -1,0 +1,23 @@
+rules:
+  - id: go.prometheus.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: Auth(...)
+          - pattern: c.Auth
+          - pattern: Password(...)
+          - pattern: robotTestPassword(...)
+          - pattern: User(...)
+          - pattern: Username(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.metabase.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'metabase'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "metabase"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: readFile(...)
+          - pattern: stat(...)

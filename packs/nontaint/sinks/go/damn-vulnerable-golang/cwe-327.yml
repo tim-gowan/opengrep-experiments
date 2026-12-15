@@ -1,0 +1,18 @@
+rules:
+  - id: go.damn-vulnerable-golang.cwe-327.sink
+    languages: [go]
+    message: "CWE-327 sink API in library 'damn-vulnerable-golang'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "damn-vulnerable-golang"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "damn-vulnerable-golang"
+    patterns:
+      - pattern-either:
+          - pattern: tls.VersionSSL30

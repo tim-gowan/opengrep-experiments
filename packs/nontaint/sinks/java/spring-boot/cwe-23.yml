@@ -1,0 +1,28 @@
+rules:
+  - id: java.spring-boot.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getParentFile(...)
+          - pattern: $OBJ.mkdir(...)
+          - pattern: $OBJ.listFiles(...)
+          - pattern: $OBJ.mkdirs(...)
+          - pattern: FileCopyUtils.copy(...)
+          - pattern: FileCopyUtils.copyToByteArray(...)
+          - pattern: FileOutputStream(...)
+          - pattern: Files.copy(...)
+          - pattern: Files.createFile(...)
+          - pattern: FileWriter(...)
+          - pattern: $OBJ.toFile(...)

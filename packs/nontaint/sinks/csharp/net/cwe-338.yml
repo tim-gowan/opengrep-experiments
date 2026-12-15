@@ -1,0 +1,25 @@
+rules:
+  - id: csharp.net.cwe-338.sink
+    languages: [csharp]
+    message: "CWE-338 sink API in library '.net'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-338"
+      library: ".net"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - ".net"
+    patterns:
+      - pattern-either:
+          - pattern: ($KEYTYPE $CIPHER).Key = $SINK;
+          - pattern: Aes
+          - pattern: new AesCcm(...)
+          - pattern: new AesGcm(...)
+          - pattern: new ChaCha20Poly1305(...)
+          - pattern: DES
+          - pattern: RC2
+          - pattern: Rijndael

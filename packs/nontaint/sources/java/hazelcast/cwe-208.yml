@@ -1,0 +1,18 @@
+rules:
+  - id: java.hazelcast.cwe-208.source
+    languages: [java]
+    message: "CWE-208 source API in library 'hazelcast'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "hazelcast"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.decode(...)

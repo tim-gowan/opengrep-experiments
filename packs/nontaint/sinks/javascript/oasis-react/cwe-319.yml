@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.oasis-react.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'oasis-react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "oasis-react"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-react"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createServer(...)
+          - pattern: $OBJ.request(...)

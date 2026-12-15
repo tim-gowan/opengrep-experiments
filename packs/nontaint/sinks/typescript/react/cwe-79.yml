@@ -1,0 +1,29 @@
+rules:
+  - id: typescript.react.cwe-79.sink
+    languages: [typescript, javascript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: $BODY. ... .$HTML = $SINK
+          - pattern: $BODY. ... .innerHTML = $SINK
+          - pattern: $BODY. ... .outerHTML = $SINK
+          - pattern: $BODY.$HTML = $SINK
+          - pattern: "<$EL href={$X} />"
+          - pattern: "<$Y ... dangerouslySetInnerHTML={{__html: $X}} />"
+          - pattern: $BODY.innerHTML = $SINK
+          - pattern: $BODY.outerHTML = $SINK
+          - pattern: document.$HTML($SINK)
+          - pattern: "React.createElement($EL, {href: $X})"
+          - pattern: ReactDOM.findDOMNode(...).$HTML = $SINK
+          - pattern: "{...,dangerouslySetInnerHTML: {__html: $X},...}"

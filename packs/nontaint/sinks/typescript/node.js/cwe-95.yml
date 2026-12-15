@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.node.js.cwe-95.sink
+    languages: [typescript, javascript]
+    message: "CWE-95 sink API in library 'node.js'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-95"
+      library: "node.js"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "node.js"
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)

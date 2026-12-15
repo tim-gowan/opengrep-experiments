@@ -1,0 +1,26 @@
+# Overlay for rbf-tools compose.yaml. Build context is relative to this file
+# (frankenvulns-webapp/). Requires Compose v2.24+ for !override / !reset.
+services:
+  target:
+    image: frankenvulns-shopops:local
+    build: !reset
+      context: ..
+      dockerfile: Dockerfile
+    ports: !override
+      - "8080:8080"
+    environment:
+      RELAY_URL: http://relay:8081
+      APP_CONFIG_PATH: /app/app/config/runtime.json
+      DATABASE_URL: sqlite:////data/shopops.db
+    depends_on:
+      - relay
+
+  relay:
+    image: frankenvulns-shopops:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    pull_policy: never
+    command: ["gunicorn", "--bind", "0.0.0.0:8081", "--workers", "1", "app.relay:app"]
+    expose:
+      - "8081"

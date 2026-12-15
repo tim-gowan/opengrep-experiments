@@ -1,0 +1,25 @@
+rules:
+  - id: java.cors.cwe-942.source
+    languages: [java]
+    message: "CWE-942 source API in library 'cors'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "cors"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "cors"
+    patterns:
+      - pattern-either:
+          - pattern: (HttpServletRequest $REQ).getAttribute(...)
+          - pattern: (HttpServletRequest $REQ).getHeader(...)
+          - pattern: (HttpServletRequest $REQ).getParameter(...)
+          - pattern: (HttpServletRequest $REQ).getParameterMap()
+          - pattern: (HttpServletRequest $REQ).getParameterNames()
+          - pattern: (HttpServletRequest $REQ).getParameterValues(...)
+          - pattern: (HttpServletRequest $REQ).getPathInfo()
+          - pattern: (HttpServletRequest $REQ).getQueryString()

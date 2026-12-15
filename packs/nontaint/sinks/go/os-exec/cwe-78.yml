@@ -1,0 +1,19 @@
+rules:
+  - id: go.os-exec.cwe-78.sink
+    languages: [go]
+    message: "CWE-78: OS Command Injection sink API in library 'os/exec'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "os/exec"
+      finding_type: sink
+      category: security
+      origin: "mined,research"
+      confidence: "medium"
+      technology:
+        - "os/exec"
+    patterns:
+      - pattern-either:
+          - pattern: exec.Command(...)
+          - pattern: exec.CommandContext(...)

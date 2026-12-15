@@ -1,0 +1,21 @@
+rules:
+  - id: typescript.aws-lambda.cwe-79.sink
+    languages: [typescript, javascript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'aws-lambda'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "aws-lambda"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "aws-lambda"
+    patterns:
+      - pattern-either:
+          - pattern: <$TAG ...
+          - pattern: "`...${...}...`"
+          - pattern: format($HTMLSTR, ...)
+          - pattern: $UTIL.format($HTMLSTR, ...)

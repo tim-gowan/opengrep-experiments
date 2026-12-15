@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.pkg-npm-express.cwe-1321.sink
+    languages: [javascript, typescript]
+    message: "CWE-1321 sink API in library 'pkg:npm/express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1321"
+      library: "pkg:npm/express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "pkg:npm/express"
+    patterns:
+      - pattern-either:
+          - pattern: _.assign($TARGET, $SOURCE)
+          - pattern: _.defaultsDeep($TARGET, $SOURCE)
+          - pattern: _.extend($TARGET, $SOURCE)
+          - pattern: _.merge($TARGET, $SOURCE)
+          - pattern: "_.set($TARGET, \"__proto__\", $SOURCE)"
+          - pattern: Object.assign($TARGET, $SOURCE)
+          - pattern: Object.create($SOURCE)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.transformers.cwe-502.source
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'transformers'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "transformers"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)

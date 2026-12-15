@@ -1,0 +1,19 @@
+rules:
+  - id: go.md5.cwe-327.source
+    languages: [go]
+    message: "CWE-327 source API in library 'md5'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "md5"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "md5"
+    patterns:
+      - pattern-either:
+          - pattern: md5.New
+          - pattern: md5.Sum

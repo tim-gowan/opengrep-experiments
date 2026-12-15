@@ -1,0 +1,19 @@
+rules:
+  - id: typescript.bluebird.cwe-94.sink
+    languages: [typescript, javascript]
+    message: "CWE-94: Code Injection sink API in library 'bluebird'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "bluebird"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "bluebird"
+    patterns:
+      - pattern-either:
+          - pattern: toFastProperties($SINK,...)
+          - pattern: $UTIL.toFastProperties($SINK,...)

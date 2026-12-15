@@ -1,0 +1,74 @@
+rules:
+- id: httpservlet-nio-path-traversal
+  metadata:
+    cwe:
+    - "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+    owasp:
+    - A05:2017 - Broken Access Control
+    - A01:2021 - Broken Access Control
+    references:
+    - https://www.owasp.org/index.php/Path_Traversal
+    category: security
+    technology:
+    - java
+    cwe2022-top25: true
+    cwe2021-top25: true
+    subcategory:
+    - vuln
+    likelihood: HIGH
+    impact: MEDIUM
+    confidence: MEDIUM
+  message: >-
+    Detected a potential path traversal via NIO APIs (`Paths.get` /
+    `Files.newInputStream` / related). A malicious actor could control the
+    location of this file, including `../` traversal. Sanitize user-controlled
+    path segments (for example with
+    org.apache.commons.io.FilenameUtils.getName(...)) before opening files.
+  mode: taint
+  options:
+    taint_interfile: true
+  languages:
+  - java
+  severity: ERROR
+  pattern-sources:
+  - patterns:
+    - pattern-either:
+      - pattern: |
+          (HttpServletRequest $REQ)
+      - patterns:
+        - pattern-inside: |
+            (javax.servlet.http.Cookie[] $COOKIES) = (HttpServletRequest $REQ).getCookies(...);
+            ...
+            for (javax.servlet.http.Cookie $COOKIE: $COOKIES) {
+              ...
+            }
+        - pattern: |
+            $COOKIE.getValue(...)
+      - patterns:
+        - pattern-inside: |
+            $TYPE[] $VALS = (HttpServletRequest $REQ).$GETFUNC(...);
+            ...
+        - pattern: |
+            $PARAM = $VALS[$INDEX];
+      - pattern: (org.owasp.benchmark.helpers.SeparateClassRequest $SCR).getTheParameter(...)
+      - pattern: (org.owasp.benchmark.helpers.SeparateClassRequest $SCR).getTheCookie(...)
+  pattern-sanitizers:
+  - pattern: org.apache.commons.io.FilenameUtils.getName(...)
+  pattern-sinks:
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern: java.nio.file.Paths.get($PATH, ...)
+        - focus-metavariable: $PATH
+      - patterns:
+        - pattern: java.nio.file.Files.newInputStream($PATH, ...)
+        - focus-metavariable: $PATH
+      - patterns:
+        - pattern: java.nio.file.Files.newOutputStream($PATH, ...)
+        - focus-metavariable: $PATH
+      - patterns:
+        - pattern: java.nio.file.Files.readAllBytes($PATH, ...)
+        - focus-metavariable: $PATH
+      - patterns:
+        - pattern: java.nio.file.Files.newBufferedReader($PATH, ...)
+        - focus-metavariable: $PATH

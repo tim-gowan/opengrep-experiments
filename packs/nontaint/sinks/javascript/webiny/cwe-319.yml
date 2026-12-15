@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.webiny.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'webiny'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "webiny"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: request(...)

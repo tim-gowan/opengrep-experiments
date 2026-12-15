@@ -1,0 +1,25 @@
+rules:
+  - id: csharp.xss.cwe-79.source
+    languages: [csharp]
+    message: "CWE-79: Cross-site Scripting source API in library 'xss'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "xss"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "xss"
+    patterns:
+      - pattern-either:
+          - pattern: $CTX.Request.Cookies.Get(...)
+          - pattern: $CTX.Request.Form.Get(...)
+          - pattern: $CTX.Request.Headers.Get(...)
+          - pattern: $CTX.Request.QueryString.Get(...)
+          - pattern: Request.Cookies.Get(...)
+          - pattern: Request.Form.Get(...)
+          - pattern: Request.Headers.Get(...)
+          - pattern: Request.QueryString.Get(...)

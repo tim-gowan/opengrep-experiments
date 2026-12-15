@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.keycloak.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: create(...)
+          - pattern: password(...)
+          - pattern: PASSWORD_MODIFY_OID(...)
+          - pattern: update(...)

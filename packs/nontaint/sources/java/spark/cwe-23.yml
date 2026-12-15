@@ -1,0 +1,20 @@
+rules:
+  - id: java.spark.cwe-23.source
+    languages: [java]
+    message: "CWE-23 source API in library 'spark'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "spark"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)
+          - pattern: ByteBuf(...)
+          - pattern: System.getenv(...)

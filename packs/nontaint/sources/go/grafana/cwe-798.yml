@@ -1,0 +1,30 @@
+rules:
+  - id: go.grafana.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: already.lower
+          - pattern: asd.com
+          - pattern: example.com
+          - pattern: mail.com
+          - pattern: nonscim.user
+          - pattern: Only.Login
+          - pattern: saml.user
+          - pattern: scim.user
+          - pattern: scim.user.isadmin
+          - pattern: scim.user.notadmin
+          - pattern: test.com
+          - pattern: Test.User
+          - pattern: users.password

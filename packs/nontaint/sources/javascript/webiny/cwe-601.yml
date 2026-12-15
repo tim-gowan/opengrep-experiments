@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.webiny.cwe-601.source
+    languages: [javascript, typescript]
+    message: "CWE-601 source API in library 'webiny'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "webiny"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: url(...)

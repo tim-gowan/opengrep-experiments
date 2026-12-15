@@ -1,0 +1,19 @@
+rules:
+  - id: python.tensorflow.cwe-400.sink
+    languages: [python]
+    message: "CWE-400 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.compile(...)
+          - pattern: $OBJ.search(...)

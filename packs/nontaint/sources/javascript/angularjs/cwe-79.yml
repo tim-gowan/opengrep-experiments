@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.angularjs.cwe-79.source
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting source API in library 'angularjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "angularjs"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "angularjs"
+    patterns:
+      - pattern-either:
+          - pattern: $rootScope
+          - pattern: "$DECODE(<... document.URL ...>)"
+          - pattern: "$injector.get('$scope')"
+          - pattern: $location.search(...)

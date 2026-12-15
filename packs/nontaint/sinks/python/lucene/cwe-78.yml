@@ -1,0 +1,18 @@
+rules:
+  - id: python.lucene.cwe-78.sink
+    languages: [python]
+    message: "CWE-78: OS Command Injection sink API in library 'lucene'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "lucene"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: os.system(...)

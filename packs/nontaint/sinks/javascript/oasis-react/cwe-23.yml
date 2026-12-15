@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.oasis-react.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'oasis-react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "oasis-react"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-react"
+    patterns:
+      - pattern-either:
+          - pattern: createReadStream(...)
+          - pattern: ncp(...)
+          - pattern: readdirSync(...)
+          - pattern: readFile(...)
+          - pattern: readFileSync(...)
+          - pattern: readJson(...)
+          - pattern: writeFileSync(...)
+          - pattern: writeJson(...)

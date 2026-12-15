@@ -1,0 +1,22 @@
+rules:
+  - id: go.express.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.Body
+          - pattern: req.Header.Get(...)
+          - pattern: req.Host
+          - pattern: req.URL.Path
+          - pattern: req.URL.Query(...)

@@ -1,0 +1,41 @@
+rules:
+  - id: javascript.keycloak.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: advancedTab(...)
+          - pattern: associatedRolesTab(...)
+          - pattern: attributesTab(...)
+          - pattern: authorizationEvaluateTab(...)
+          - pattern: authorizationExportTab(...)
+          - pattern: authorizationPermissionsTab(...)
+          - pattern: authorizationPoliciesTab(...)
+          - pattern: authorizationResourcesTab(...)
+          - pattern: authorizationScopesTab(...)
+          - pattern: authorizationSettingsTab(...)
+          - pattern: authorizationTab(...)
+          - pattern: clientScopesEvaluateTab(...)
+          - pattern: clientScopesSetupTab(...)
+          - pattern: clientScopesTab(...)
+          - pattern: credentialsTab(...)
+          - pattern: detailsTab(...)
+          - pattern: eventsTab(...)
+          - pattern: form(...)
+          - pattern: groupsTab(...)
+          - pattern: identityProvidersTab(...)
+          - pattern: keysTab(...)
+          - pattern: mappersTab(...)
+          - pattern: membersTab(...)
+          - pattern: permissionsTab(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: org.apache.struts2.interceptor.debugging.VALUE_STACK

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.superset.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: $OBJ.get(...)

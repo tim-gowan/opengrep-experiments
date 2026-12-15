@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.superset.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

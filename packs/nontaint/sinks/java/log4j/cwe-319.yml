@@ -1,0 +1,18 @@
+rules:
+  - id: java.log4j.cwe-319.sink
+    languages: [java]
+    message: "CWE-319 sink API in library 'log4j'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "log4j"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "log4j"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getOutputStream(...)

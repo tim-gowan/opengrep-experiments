@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-89.source
+    languages: [java]
+    message: "CWE-89: SQL Injection source API in library 'sonarqube'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sonarqube"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getString(...)

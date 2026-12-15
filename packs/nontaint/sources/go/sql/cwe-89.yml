@@ -1,0 +1,19 @@
+rules:
+  - id: go.sql.cwe-89.source
+    languages: [go]
+    message: "CWE-89: SQL Injection source API in library 'sql'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sql"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "sql"
+    patterns:
+      - pattern-either:
+          - pattern: fmt.Sprintf(...)
+          - pattern: "($SB : strings.Builder).String()"

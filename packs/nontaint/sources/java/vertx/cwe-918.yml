@@ -1,0 +1,18 @@
+rules:
+  - id: java.vertx.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'vertx'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "vertx"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vertx"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getName(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: go.istio.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'istio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "istio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.String(...)
+          - pattern: os.Args

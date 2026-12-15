@@ -1,0 +1,18 @@
+rules:
+  - id: go.gorilla.cwe-289.source
+    languages: [go]
+    message: "CWE-289 source API in library 'gorilla'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-289"
+      library: "gorilla"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "gorilla"
+    patterns:
+      - pattern-either:
+          - pattern: $R.query

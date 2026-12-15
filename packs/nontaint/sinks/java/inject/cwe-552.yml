@@ -1,0 +1,19 @@
+rules:
+  - id: java.inject.cwe-552.sink
+    languages: [java]
+    message: "CWE-552 sink API in library 'inject'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-552"
+      library: "inject"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "inject"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.forward($FST, $SND)
+          - pattern: $REQ.include($FST, $SND)

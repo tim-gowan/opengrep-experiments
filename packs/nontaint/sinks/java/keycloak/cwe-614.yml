@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-614.sink
+    languages: [java]
+    message: "CWE-614 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: BasicClientCookie(...)

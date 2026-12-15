@@ -1,0 +1,31 @@
+rules:
+  - id: go.docker.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'docker'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "docker"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: armoredPrivateKeyBlock(...)
+          - pattern: certv5Test(...)
+          - pattern: curve25519PrivateKey(...)
+          - pattern: curve448PrivateKey(...)
+          - pattern: dsaPrivateKeyWithElGamalSubkey(...)
+          - pattern: ecdsaPrivateKey(...)
+          - pattern: keyv5Test(...)
+          - pattern: keyWithNotation(...)
+          - pattern: onlySubkeyNoPrivateKey(...)
+          - pattern: rsa2048PrivateKey(...)
+          - pattern: v4Key25519(...)
+          - pattern: v5PrivKey(...)
+          - pattern: v6ArgonSealedPrivKey(...)
+          - pattern: v6PrivKey(...)

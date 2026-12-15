@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'gitea'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "gitea"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: r.URL.Path

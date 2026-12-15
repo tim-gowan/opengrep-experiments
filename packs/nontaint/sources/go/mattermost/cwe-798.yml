@@ -1,0 +1,28 @@
+rules:
+  - id: go.mattermost.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'mattermost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "mattermost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: CiS1iWVPUj7rQNdY6XW53.DmaPLsETIvmW2p0asp4Dqpofs10UL5W
+          - pattern: dev.one
+          - pattern: gitlab.login
+          - pattern: gitlab.user
+          - pattern: gitlab.user.only
+          - pattern: the.login
+          - pattern: user.four
+          - pattern: USER.ONE
+          - pattern: user.test
+          - pattern: user.three
+          - pattern: user.two

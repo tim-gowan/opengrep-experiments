@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.rocket-chat.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'rocket-chat'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "rocket-chat"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "rocket-chat"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: request(...)

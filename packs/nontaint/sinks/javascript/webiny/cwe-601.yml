@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.webiny.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'webiny'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "webiny"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: redirect(...)

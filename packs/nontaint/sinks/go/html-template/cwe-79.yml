@@ -1,0 +1,18 @@
+rules:
+  - id: go.html-template.cwe-79.sink
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting sink API in library 'html/template'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "html/template"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "html/template"
+    patterns:
+      - pattern-either:
+          - pattern: template.HTML(...)

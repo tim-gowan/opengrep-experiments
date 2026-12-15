@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.javascript.cwe-943.sink
+    languages: [typescript, javascript]
+    message: "CWE-943 sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-943"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: $DC.$METHOD($SINK, ...)

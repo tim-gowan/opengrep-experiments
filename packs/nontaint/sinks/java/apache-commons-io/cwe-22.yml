@@ -1,0 +1,25 @@
+rules:
+  - id: java.apache-commons-io.cwe-22.sink
+    languages: [java]
+    message: "CWE-22: Path Traversal sink API in library 'apache-commons-io'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "apache-commons-io"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-commons-io"
+    patterns:
+      - pattern-either:
+          - pattern: org.apache.commons.io.FilenameUtils.concat(...)
+          - pattern: org.apache.commons.io.FilenameUtils.getFullPath(...)
+          - pattern: org.apache.commons.io.FilenameUtils.getPath(...)
+          - pattern: org.apache.commons.io.FilenameUtils.normalize(...)
+          - pattern: org.apache.commons.io.FilenameUtils.removeExtension(...)
+          - pattern: org.apache.commons.io.FilenameUtils.separatorsToSystem(...)
+          - pattern: org.apache.commons.io.FilenameUtils.separatorsToUnix(...)
+          - pattern: org.apache.commons.io.FilenameUtils.separatorsToWindows(...)

@@ -1,0 +1,59 @@
+rules:
+  # Backward pass: governance class boundary --> promotion sink
+  # Bridges control inversion for model promotion decisions.
+  - id: python-mlops-governance-boundary-to-promotion
+    message: "MLOps governance: boundary data flows into model promotion sink"
+    severity: ERROR
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+      symbolic_propagation: true
+      taint_focus_on: source
+    pattern-sources:
+      - pattern: |
+          class $CLASS:
+            def __init__(..., $INPUT, ...):
+              ...
+      - pattern: |
+          class $CLASS:
+            def $METHOD(..., $INPUT, ...):
+              ...
+      - pattern: |
+          def $FUNC($INPUT, ...):
+            ...
+    pattern-propagators:
+      - pattern: $SELF.$FIELD = $VALUE
+        from: $VALUE
+        to: $SELF
+        by-side-effect: true
+      - pattern: $OBJ.$FIELD
+        from: $OBJ
+        to: $RETURN
+      - pattern: $CLASS(..., $INPUT, ...)
+        from: $INPUT
+        to: $RETURN
+      - pattern: $FUNC(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+      - pattern: $OBJ.$METHOD(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+      - pattern: $OBJ.$ATTR.$METHOD(..., $ARG, ...)
+        from: $ARG
+        to: $RETURN
+    pattern-sinks:
+      - patterns:
+          - pattern: $PIPELINE.promote($REPORT)
+          - focus-metavariable: $REPORT
+    metadata:
+      finding_type: sink
+      control_inversion: mlops_governance
+      version: "1.0.0"
+      description: >
+        Backward pass for MLOps governance. Traces data from class/function
+        boundaries (including evaluate_candidate boundaries) to release
+        promotion sinks where production traffic decisions are made.
+      likelihood: HIGH
+      impact: HIGH
+      confidence: HIGH

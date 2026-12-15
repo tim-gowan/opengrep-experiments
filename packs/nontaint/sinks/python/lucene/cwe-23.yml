@@ -1,0 +1,25 @@
+rules:
+  - id: python.lucene.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'lucene'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "lucene"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)
+          - pattern: os.chdir(...)
+          - pattern: os.remove(...)
+          - pattern: os.walk(...)
+          - pattern: Path(...)
+          - pattern: $OBJ.rmtree(...)
+          - pattern: $OBJ.urlretrieve(...)
+          - pattern: $OBJ.ZipFile(...)

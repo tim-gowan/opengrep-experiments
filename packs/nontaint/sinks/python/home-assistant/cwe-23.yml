@@ -1,0 +1,25 @@
+rules:
+  - id: python.home-assistant.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.open(...)
+          - pattern: FileResponse(...)
+          - pattern: $OBJ.dump(...)
+          - pattern: os.remove(...)
+          - pattern: os.rename(...)
+          - pattern: Path(...)
+          - pattern: $OBJ.rmtree(...)
+          - pattern: tempdir(...)

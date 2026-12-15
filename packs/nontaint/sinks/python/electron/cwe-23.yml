@@ -1,0 +1,28 @@
+rules:
+  - id: python.electron.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.dump(...)
+          - pattern: open(...)
+          - pattern: os.chdir(...)
+          - pattern: os.remove(...)
+          - pattern: os.unlink(...)
+          - pattern: os.walk(...)
+          - pattern: $OBJ.copy(...)
+          - pattern: $OBJ.copy2(...)
+          - pattern: $OBJ.copyfile(...)
+          - pattern: $OBJ.copytree(...)
+          - pattern: $OBJ.ZipFile(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.superset.cwe-352.sink
+    languages: [python]
+    message: "CWE-352 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-352"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: app.config

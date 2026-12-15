@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.superset.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: assign(...)

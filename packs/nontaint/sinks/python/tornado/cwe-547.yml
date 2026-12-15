@@ -1,0 +1,21 @@
+rules:
+  - id: python.tornado.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'tornado'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "tornado"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: cookie_secret(...)
+          - pattern: facebook_api_key(...)
+          - pattern: facebook_secret(...)
+          - pattern: twitter_consumer_secret(...)

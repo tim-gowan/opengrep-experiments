@@ -1,0 +1,21 @@
+rules:
+  - id: java.sonarqube.cwe-916.sink
+    languages: [java]
+    message: "CWE-916 sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: DigestUtils.md5Hex(...)
+          - pattern: DigestUtils.sha1Hex(...)
+          - pattern: Hashing.md5(...)
+          - pattern: sha1Hex(...)

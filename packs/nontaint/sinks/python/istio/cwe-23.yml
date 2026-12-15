@@ -1,0 +1,18 @@
+rules:
+  - id: python.istio.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)

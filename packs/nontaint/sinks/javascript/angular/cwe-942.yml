@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.angular.cwe-942.sink
+    languages: [javascript, typescript]
+    message: "CWE-942 sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: postMessage(...)

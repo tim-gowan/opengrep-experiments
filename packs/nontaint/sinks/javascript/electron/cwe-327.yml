@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.electron.cwe-327.sink
+    languages: [javascript, typescript]
+    message: "CWE-327 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createDecipheriv(...)

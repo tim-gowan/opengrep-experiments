@@ -1,0 +1,19 @@
+rules:
+  - id: java.elasticsearch.cwe-319.sink
+    languages: [java]
+    message: "CWE-319 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getInputStream(...)
+          - pattern: $OBJ.getOutputStream(...)

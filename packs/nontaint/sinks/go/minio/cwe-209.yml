@@ -1,0 +1,19 @@
+rules:
+  - id: go.minio.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'minio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "minio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Printf(...)
+          - pattern: $OBJ.Println(...)

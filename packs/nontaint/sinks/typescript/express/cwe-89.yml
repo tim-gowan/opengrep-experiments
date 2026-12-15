@@ -1,0 +1,21 @@
+rules:
+  - id: typescript.express.cwe-89.sink
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: "`$SQLSTR${$EXPR}...`"
+          - pattern: $DB.sequelize.query($QUERY,...)
+          - pattern: sequelize.query($QUERY,...)
+          - pattern: util.format($SQLSTR, $EXPR)

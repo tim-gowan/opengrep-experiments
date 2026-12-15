@@ -1,0 +1,18 @@
+rules:
+  - id: python.electron.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'electron'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "electron"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.md5(...)

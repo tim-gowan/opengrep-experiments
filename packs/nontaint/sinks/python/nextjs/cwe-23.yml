@@ -1,0 +1,18 @@
+rules:
+  - id: python.nextjs.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: open(...)

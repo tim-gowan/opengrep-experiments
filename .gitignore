@@ -213,14 +213,48 @@ __marimo__/
 # Holocron outputs
 outputs/
 
+# SARIF corpus pipeline — clones, scans, manifests (not the extract harness)
+work/
+outputs/corpus/regenerate-manifest.json
+outputs/corpus/v2/
+
+# SARIF corpus pipeline — operational configs (not sarif-extract + tests)
+# Anchor to repo-root docker/ only (avoid ignoring packs/**/docker/ library slugs)
+/docker/
+scripts/orchestrator.py
+scripts/run-corpus-pipeline.ps1
+scripts/run-corpus-pipeline.sh
+docs/SARIF_CORPUS_PIPELINE_AGENT.md
+tools/fetch_references.py
+tools/fetch-references.ps1
+tools/fetch-references.sh
+
+# Local / scratch
+userdata.json
+
 # Local OSS reference corpus (large, cloned for scraping)
 references/
-
-# SARIF corpus pipeline clone workspace
-work/
 
 # Graphviz dot files
 *.dot
 
 # Endor Labs
 .endorlabs-context/
+
+# Nontaint pack — regenerable catalog evidence (YAML sources/sinks are tracked)
+packs/nontaint/catalog/*.jsonl
+non-taint-rules/catalog/*.jsonl
+
+# Local scan manifest with absolute machine paths (use scan-manifest.example.json)
+config/scan-manifest.json
+
+# Vendored / dropped Opengrep engine trees
+opengrep-v1.29.0-aisast/
+/vendor/opengrep*/
+
+# Holocron probe-generated taint rules
+.opengrep-rules/generated/**
+!.opengrep-rules/generated/.gitkeep
+
+# Frankenvulns exploit run artifacts
+src/frankenvulns-webapp/exploits/runtime-results.*

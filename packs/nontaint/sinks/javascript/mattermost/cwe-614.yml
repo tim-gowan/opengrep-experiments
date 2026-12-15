@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.mattermost.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

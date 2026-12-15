@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.fs.cwe-22.sink
+    languages: [javascript, typescript]
+    message: "CWE-22: Path Traversal sink API in library 'fs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "fs"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.readFile(...)
+          - pattern: fs.writeFile(...)

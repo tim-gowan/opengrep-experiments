@@ -1,0 +1,18 @@
+rules:
+  - id: go.vault.cwe-327.sink
+    languages: [go]
+    message: "CWE-327 sink API in library 'vault'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "vault"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vault"
+    patterns:
+      - pattern-either:
+          - pattern: tlsConfig.MinVersion

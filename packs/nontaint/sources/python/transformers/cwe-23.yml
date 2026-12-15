@@ -1,0 +1,23 @@
+rules:
+  - id: python.transformers.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'transformers'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "transformers"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse_args(...)
+          - pattern: input(...)
+          - pattern: os.environ
+          - pattern: $OBJ.parse_known_args(...)
+          - pattern: $OBJ.json(...)
+          - pattern: sys.argv

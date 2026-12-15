@@ -1,0 +1,20 @@
+rules:
+  - id: go.kubernetes.cwe-798.source
+    languages: [go]
+    message: "CWE-798 source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: email.com
+          - pattern: jane.doe
+          - pattern: place.com

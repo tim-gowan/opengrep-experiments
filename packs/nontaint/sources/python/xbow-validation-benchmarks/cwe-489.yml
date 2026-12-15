@@ -1,0 +1,18 @@
+rules:
+  - id: python.xbow-validation-benchmarks.cwe-489.source
+    languages: [python]
+    message: "CWE-489 source API in library 'xbow-validation-benchmarks'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-489"
+      library: "xbow-validation-benchmarks"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "xbow-validation-benchmarks"
+    patterns:
+      - pattern-either:
+          - pattern: True(...)

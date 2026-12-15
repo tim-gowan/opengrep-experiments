@@ -1,0 +1,18 @@
+rules:
+  - id: go.caddy.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'caddy'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "caddy"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "caddy"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.hibernate-orm.cwe-611.sink
+    languages: [java]
+    message: "CWE-611 sink API in library 'hibernate-orm'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "hibernate-orm"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hibernate-orm"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.parse(...)

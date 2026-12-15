@@ -1,0 +1,18 @@
+rules:
+  - id: java.benchmarkjava.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addCookie(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: python.superset.cwe-601.source
+    languages: [python]
+    message: "CWE-601 source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: datasource_type(...)
+          - pattern: $OBJ.get(...)
+          - pattern: user_id(...)

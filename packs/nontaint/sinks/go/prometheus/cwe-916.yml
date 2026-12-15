@@ -1,0 +1,19 @@
+rules:
+  - id: go.prometheus.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'prometheus'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "prometheus"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "prometheus"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Sum(...)
+          - pattern: $OBJ.New(...)

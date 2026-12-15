@@ -1,0 +1,18 @@
+rules:
+  - id: java.elasticsearch.cwe-942.source
+    languages: [java]
+    message: "CWE-942 source API in library 'elasticsearch'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "elasticsearch"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addHeader(...)

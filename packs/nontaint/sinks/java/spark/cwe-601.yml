@@ -1,0 +1,18 @@
+rules:
+  - id: java.spark.cwe-601.sink
+    languages: [java]
+    message: "CWE-601 sink API in library 'spark'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "spark"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spark"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.setHeader(...)

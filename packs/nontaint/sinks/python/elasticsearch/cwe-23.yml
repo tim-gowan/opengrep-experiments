@@ -1,0 +1,19 @@
+rules:
+  - id: python.elasticsearch.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: os.chdir(...)
+          - pattern: $OBJ.rmtree(...)

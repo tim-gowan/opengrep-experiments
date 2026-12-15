@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.builtins.cwe-770.sink
+    languages: [javascript, typescript]
+    message: "CWE-770 sink API in library 'builtins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-770"
+      library: "builtins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "builtins"
+    patterns:
+      - pattern-either:
+          - pattern: function(...)

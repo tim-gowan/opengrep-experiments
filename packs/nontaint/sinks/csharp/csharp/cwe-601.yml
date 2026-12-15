@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.csharp.cwe-601.sink
+    languages: [csharp]
+    message: "CWE-601 sink API in library 'csharp'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "csharp"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "csharp"
+    patterns:
+      - pattern-either:
+          - pattern: Redirect(...)

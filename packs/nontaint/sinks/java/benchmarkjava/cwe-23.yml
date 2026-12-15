@@ -1,0 +1,22 @@
+rules:
+  - id: java.benchmarkjava.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: if(...)
+          - pattern: $OBJ.FileInputStream(...)
+          - pattern: $OBJ.FileOutputStream(...)
+          - pattern: $OBJ.newInputStream(...)
+          - pattern: writeStringToFile(...)

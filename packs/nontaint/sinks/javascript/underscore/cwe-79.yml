@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.underscore.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'underscore'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "underscore"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "underscore"
+    patterns:
+      - pattern-either:
+          - pattern: escapeText(...)
+          - pattern: message(...)

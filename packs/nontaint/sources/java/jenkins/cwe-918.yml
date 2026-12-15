@@ -1,0 +1,19 @@
+rules:
+  - id: java.jenkins.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'jenkins'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "jenkins"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)
+          - pattern: System.getenv(...)

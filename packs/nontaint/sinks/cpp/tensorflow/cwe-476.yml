@@ -1,0 +1,26 @@
+rules:
+  - id: cpp.tensorflow.cwe-476.sink
+    languages: [cpp]
+    message: "CWE-476 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-476"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: a_node(...)
+          - pattern: c_node(...)
+          - pattern: comp_b(...)
+          - pattern: file_handle(...)
+          - pattern: fp(...)
+          - pattern: p2p_link_count(...)
+          - pattern: scaled_dot_computation(...)
+          - pattern: trace_file(...)
+          - pattern: wrapped(...)

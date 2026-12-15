@@ -1,0 +1,22 @@
+rules:
+  - id: java.sonarqube.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: almSetting(...)
+          - pattern: $OBJ.setPrivateKey(...)
+          - pattern: CreateGithubRequest(...)
+          - pattern: GCMParameterSpec(...)
+          - pattern: setKey(...)

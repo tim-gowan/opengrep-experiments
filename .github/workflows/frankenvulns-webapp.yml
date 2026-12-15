@@ -27,6 +27,18 @@ jobs:
           done
           docker compose logs
           exit 1
+      - name: Runtime exploit validation
+        run: python scripts/validate_exploits.py
+      - name: Upload runtime results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frankenvulns-runtime-results
+          if-no-files-found: warn
+          path: |
+            src/frankenvulns-webapp/exploits/runtime-results.json
+            src/frankenvulns-webapp/exploits/runtime-results.md
+            src/frankenvulns-webapp/artifacts/
       - name: Stop
         if: always()
         run: docker compose down -v

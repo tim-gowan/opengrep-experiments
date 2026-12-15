@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.grafana.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'grafana'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "grafana"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: createServer(...)
+          - pattern: $OBJ.request(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.sanic.cwe-918.sink
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'sanic'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "sanic"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: urlopen(...)

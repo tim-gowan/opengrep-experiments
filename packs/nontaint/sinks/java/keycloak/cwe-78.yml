@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-78.sink
+    languages: [java]
+    message: "CWE-78: OS Command Injection sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.command(...)

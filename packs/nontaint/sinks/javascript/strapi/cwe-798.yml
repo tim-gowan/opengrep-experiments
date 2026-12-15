@@ -1,0 +1,34 @@
+rules:
+  - id: javascript.strapi.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: ADMIN_PASSWORD(...)
+          - pattern: AUTHOR_PASSWORD(...)
+          - pattern: create(...)
+          - pattern: createUser(...)
+          - pattern: currentPassword(...)
+          - pattern: EDITOR_PASSWORD(...)
+          - pattern: initialPassword(...)
+          - pattern: newPassword(...)
+          - pattern: pass(...)
+          - pattern: password(...)
+          - pattern: passwordConfirmation(...)
+          - pattern: passwordField(...)
+          - pattern: passwordValue(...)
+          - pattern: post(...)
+          - pattern: resetPasswordToken(...)
+          - pattern: testPassword(...)
+          - pattern: userPassword(...)

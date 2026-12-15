@@ -1,0 +1,20 @@
+rules:
+  - id: python.lucene.cwe-918.source
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'lucene'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "lucene"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lucene"
+    patterns:
+      - pattern-either:
+          - pattern: input(...)
+          - pattern: $OBJ.parse_args(...)
+          - pattern: sys.argv

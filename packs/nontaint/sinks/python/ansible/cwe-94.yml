@@ -1,0 +1,19 @@
+rules:
+  - id: python.ansible.cwe-94.sink
+    languages: [python]
+    message: "CWE-94: Code Injection sink API in library 'ansible'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "ansible"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: __import__(...)
+          - pattern: import_module(...)

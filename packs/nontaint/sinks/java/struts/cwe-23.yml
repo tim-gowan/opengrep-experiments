@@ -1,0 +1,22 @@
+rules:
+  - id: java.struts.cwe-23.sink
+    languages: [java]
+    message: "CWE-23 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.exists(...)
+          - pattern: GZIPOutputStream(...)
+          - pattern: if(...)
+          - pattern: $OBJ.listFiles(...)
+          - pattern: $OBJ.getRequestDispatcher(...)

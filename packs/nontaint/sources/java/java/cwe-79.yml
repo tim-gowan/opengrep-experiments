@@ -1,0 +1,28 @@
+rules:
+  - id: java.java.cwe-79.source
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $VAR += ...
+          - pattern: (java.lang.System $S).getenv(...)
+          - pattern: (java.lang.System $S).getProperty(...)
+          - pattern: java.nio.file.Files.lines(...)
+          - pattern: java.nio.file.Files.readAllBytes(...)
+          - pattern: java.nio.file.Files.readAllLines(...)
+          - pattern: (ServletRequest $REQ).$METHOD(...)
+          - pattern: (java.io.FileReader $F).read(...)
+          - pattern: (ServletRequest $REQ).$REQFUNC(...)
+          - pattern: $SB.append(...)
+          - pattern: String.format($VAR, ...)

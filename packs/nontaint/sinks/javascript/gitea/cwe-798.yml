@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.gitea.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)
+          - pattern: testUserPassword(...)

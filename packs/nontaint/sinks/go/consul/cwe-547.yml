@@ -1,0 +1,25 @@
+rules:
+  - id: go.consul.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'consul'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "consul"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: badPrivKey(...)
+          - pattern: badRSAPrivateKey(...)
+          - pattern: emptyCNPrivateKey(...)
+          - pattern: gatewayTestPrivateKey(...)
+          - pattern: gatewayTestPrivateKeyTwo(...)
+          - pattern: testRSAPrivateKey(...)
+          - pattern: tooShortPrivateKey(...)
+          - pattern: validPrivateKey(...)

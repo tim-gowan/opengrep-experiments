@@ -1,0 +1,18 @@
+rules:
+  - id: go.express.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.Body

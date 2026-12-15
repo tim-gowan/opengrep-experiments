@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.js.cwe-918.source
+    languages: [javascript, typescript]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: decodeURIComponent(...)
+          - pattern: function $FUNC(...)
+          - pattern: process.env
+          - pattern: $REQ.body
+          - pattern: $REQ.headers
+          - pattern: $REQ.params
+          - pattern: $REQ.query

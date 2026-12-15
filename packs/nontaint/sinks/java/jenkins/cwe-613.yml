@@ -1,0 +1,18 @@
+rules:
+  - id: java.jenkins.cwe-613.sink
+    languages: [java]
+    message: "CWE-613 sink API in library 'jenkins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-613"
+      library: "jenkins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.setMaxAge(...)

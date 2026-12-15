@@ -1,0 +1,21 @@
+rules:
+  - id: go.grafana.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Args(...)
+          - pattern: $OBJ.String(...)
+          - pattern: os.Args
+          - pattern: $OBJ.OpenReader(...)

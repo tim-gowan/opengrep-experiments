@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.nestjs.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'nestjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "nestjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nestjs"
+    patterns:
+      - pattern-either:
+          - pattern: HostParam(...)
+          - pattern: $OBJ.greeting(...)

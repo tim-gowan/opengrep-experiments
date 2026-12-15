@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.dvcsharp-api.cwe-547.sink
+    languages: [csharp]
+    message: "CWE-547 sink API in library 'dvcsharp-api'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "dvcsharp-api"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "dvcsharp-api"
+    patterns:
+      - pattern-either:
+          - pattern: Tokens.SymmetricSecurityKey(...)

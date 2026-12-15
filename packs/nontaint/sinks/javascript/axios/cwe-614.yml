@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.axios.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'axios'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "axios"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "axios"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

@@ -1,0 +1,24 @@
+rules:
+  - id: java.spring-framework.cwe-79.source
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting source API in library 'spring-framework'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "spring-framework"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: Data(...)
+          - pattern: DataClass(...)
+          - pattern: GenericBean(...)
+          - pattern: MultipartFileDataClass(...)
+          - pattern: NestedDataClass(...)
+          - pattern: ServletPartDataClass(...)
+          - pattern: TestBean(...)

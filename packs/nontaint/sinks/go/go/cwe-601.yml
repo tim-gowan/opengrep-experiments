@@ -1,0 +1,18 @@
+rules:
+  - id: go.go.cwe-601.sink
+    languages: [go]
+    message: "CWE-601 sink API in library 'go'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "go"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: http.Redirect($W, $REQ, $URL, ...)

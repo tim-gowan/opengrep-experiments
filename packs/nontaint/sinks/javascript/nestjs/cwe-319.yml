@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.nestjs.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'nestjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "nestjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nestjs"
+    patterns:
+      - pattern-either:
+          - pattern: createClient(...)
+          - pattern: createServer(...)
+          - pattern: get(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: $OBJ.get(...)
+          - pattern: $OBJ.request(...)
+          - pattern: request(...)

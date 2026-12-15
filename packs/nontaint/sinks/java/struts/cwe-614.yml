@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-614.sink
+    languages: [java]
+    message: "CWE-614 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: Cookie(...)

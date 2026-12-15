@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.metabase.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'metabase'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "metabase"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)
+          - pattern: fetch(...)
+          - pattern: url(...)

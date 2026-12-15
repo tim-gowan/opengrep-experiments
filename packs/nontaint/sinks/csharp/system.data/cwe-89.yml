@@ -1,0 +1,19 @@
+rules:
+  - id: csharp.system.data.cwe-89.sink
+    languages: [csharp]
+    message: "CWE-89: SQL Injection sink API in library 'System.Data'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "System.Data"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "System.Data"
+    patterns:
+      - pattern-either:
+          - pattern: $CMD.ExecuteReader(...)
+          - pattern: $CMD.CommandText = ...

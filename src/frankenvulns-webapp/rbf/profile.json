@@ -1,0 +1,29 @@
+{
+  "schema_version": "rbf.aut_profile.v1",
+  "id": "shopops",
+  "description": "ShopOps frankenvulns portal as an application under test. Stimulus is GET /rbf/v1 (http_query).",
+  "mode": "build",
+  "app_images": ["frankenvulns-shopops:local"],
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile"
+  },
+  "service_name": "target",
+  "host_port": 8080,
+  "container_port": 8080,
+  "readiness_path": "/health",
+  "stimulus": {
+    "base_url": "http://127.0.0.1:8080",
+    "transport": "http_query",
+    "default_path": "/rbf/v1/search",
+    "default_param": "q"
+  },
+  "beyla": {
+    "open_port": 8080,
+    "executable_name": "python*",
+    "service_name": "target-api"
+  },
+  "capabilities": ["http", "exec", "sqlite_sink"],
+  "compose_target_file": "rbf/compose.target.yaml",
+  "note": "Merge with rbf-tools compose.yaml. Build context is this repo root relative to rbf/compose.target.yaml. Copy or point aut/profiles/shopops at this directory; do not vendor frankenvulns into rbf-tools."
+}

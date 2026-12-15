@@ -1,0 +1,18 @@
+rules:
+  - id: python.sentry.cwe-918.source
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: request.headers

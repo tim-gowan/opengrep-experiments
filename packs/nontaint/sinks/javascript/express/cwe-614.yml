@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.express.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

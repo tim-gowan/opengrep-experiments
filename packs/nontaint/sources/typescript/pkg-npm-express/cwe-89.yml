@@ -1,0 +1,22 @@
+rules:
+  - id: typescript.pkg-npm-express.cwe-89.source
+    languages: [typescript, javascript]
+    message: "CWE-89: SQL Injection source API in library 'pkg:npm/express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "pkg:npm/express"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "pkg:npm/express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$ANY
+          - pattern: "$REQ.body[$K]"
+          - pattern: $REQ.get($H)
+          - pattern: "$REQ.params[$K]"
+          - pattern: "$REQ.query[$K]"

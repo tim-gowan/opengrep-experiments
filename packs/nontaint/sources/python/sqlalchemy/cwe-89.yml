@@ -1,0 +1,21 @@
+rules:
+  - id: python.sqlalchemy.cwe-89.source
+    languages: [python]
+    message: "CWE-89: SQL Injection source API in library 'sqlalchemy'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "sqlalchemy"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "sqlalchemy"
+    patterns:
+      - pattern-either:
+          - pattern: "$X % $Y"
+          - pattern: $X + $Y
+          - pattern: "f\"...\""
+          - pattern: $X.format(...)

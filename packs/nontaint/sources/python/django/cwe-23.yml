@@ -1,0 +1,20 @@
+rules:
+  - id: python.django.cwe-23.source
+    languages: [python]
+    message: "CWE-23 source API in library 'django'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "django"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ
+          - pattern: $OBJ.get(...)
+          - pattern: sys.argv

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.oasis-express.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'oasis-express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "oasis-express"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-express"
+    patterns:
+      - pattern-either:
+          - pattern: cookieParser(...)
+          - pattern: cookieSession(...)
+          - pattern: session(...)

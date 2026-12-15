@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.elasticsearch.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'elasticsearch'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "elasticsearch"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

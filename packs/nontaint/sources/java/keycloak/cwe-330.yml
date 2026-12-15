@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-330.source
+    languages: [java]
+    message: "CWE-330 source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-330"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: ThreadLocalRandom.current(...)

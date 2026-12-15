@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.nextjs.cwe-1287.source
+    languages: [javascript, typescript]
+    message: "CWE-1287 source API in library 'nextjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-1287"
+      library: "nextjs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: httpRequest.body

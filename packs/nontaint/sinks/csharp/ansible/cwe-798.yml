@@ -1,0 +1,19 @@
+rules:
+  - id: csharp.ansible.cwe-798.sink
+    languages: [csharp]
+    message: "CWE-798 sink API in library 'ansible'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "ansible"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ansible"
+    patterns:
+      - pattern-either:
+          - pattern: becomeSid(...)
+          - pattern: username(...)

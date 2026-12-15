@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.javascript.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: Object.assign(...)

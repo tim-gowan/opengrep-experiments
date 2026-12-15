@@ -1,0 +1,20 @@
+rules:
+  - id: java.javax.servlet.cwe-79.sink
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting sink API in library 'javax.servlet'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "javax.servlet"
+      finding_type: sink
+      category: security
+      origin: "mined,research"
+      confidence: "medium"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getWriter(...)
+          - pattern: $RESP.getWriter().print(...)
+          - pattern: $RESP.getWriter().println(...)

@@ -1,0 +1,19 @@
+rules:
+  - id: go.kubernetes.cwe-916.sink
+    languages: [go]
+    message: "CWE-916 sink API in library 'kubernetes'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "kubernetes"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.New(...)
+          - pattern: $OBJ.Sum(...)

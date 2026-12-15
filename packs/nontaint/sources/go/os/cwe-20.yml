@@ -1,0 +1,19 @@
+rules:
+  - id: go.os.cwe-20.source
+    languages: [go]
+    message: "CWE-20: Improper Input Validation source API in library 'os'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "os"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "os"
+    patterns:
+      - pattern-either:
+          - pattern: os.Args
+          - pattern: os.Getenv(...)

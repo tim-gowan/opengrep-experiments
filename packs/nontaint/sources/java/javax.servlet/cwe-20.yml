@@ -1,0 +1,21 @@
+rules:
+  - id: java.javax.servlet.cwe-20.source
+    languages: [java]
+    message: "CWE-20: Improper Input Validation source API in library 'javax.servlet'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "javax.servlet"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "javax.servlet"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.getCookies()
+          - pattern: $REQ.getHeader(...)
+          - pattern: $REQ.getParameter(...)
+          - pattern: $REQ.getQueryString()

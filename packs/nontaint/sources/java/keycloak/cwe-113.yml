@@ -1,0 +1,25 @@
+rules:
+  - id: java.keycloak.cwe-113.source
+    languages: [java]
+    message: "CWE-113 source API in library 'keycloak'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "keycloak"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: cookies(...)
+          - pattern: $OBJ.cookies(...)
+          - pattern: $OBJ.getRequestHeaders(...)
+          - pattern: $OBJ.driver(...)
+          - pattern: Parameter(...)
+          - pattern: $OBJ.getRequestURI(...)
+          - pattern: $OBJ.getEntity(...)
+          - pattern: StreamVerificationRequest(...)

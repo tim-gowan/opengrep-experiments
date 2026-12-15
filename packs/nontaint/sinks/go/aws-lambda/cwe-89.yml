@@ -1,0 +1,26 @@
+rules:
+  - id: go.aws-lambda.cwe-89.sink
+    languages: [go]
+    message: "CWE-89: SQL Injection sink API in library 'aws-lambda'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "aws-lambda"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "aws-lambda"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.Exec($QUERY,...)
+          - pattern: $DB.ExecContent($QUERY,...)
+          - pattern: $DB.Query($QUERY,...)
+          - pattern: $DB.QueryContext($QUERY,...)
+          - pattern: $DB.QueryRow($QUERY,...)
+          - pattern: $DB.QueryRowContext($QUERY,...)
+          - pattern: "fmt.Fprintf($F, \"$SQLSTR\", ...)"
+          - pattern: "fmt.Printf(\"$SQLSTR\", ...)"
+          - pattern: "fmt.Sprintf(\"$SQLSTR\", ...)"

@@ -1,0 +1,22 @@
+rules:
+  - id: go.filesystem.cwe-22.sink
+    languages: [go]
+    message: "CWE-22: Path Traversal sink API in library 'filesystem'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "filesystem"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "filesystem"
+    patterns:
+      - pattern-either:
+          - pattern: filepath.Join(...)
+          - pattern: ioutil.ReadFile(...)
+          - pattern: os.Open(...)
+          - pattern: os.OpenFile(...)
+          - pattern: os.ReadFile(...)

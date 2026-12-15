@@ -9,7 +9,7 @@ Build an autonomous, containerized pipeline that:
 3. Extracts **Source / Sink / Propagator clusters** from SARIF `codeFlows` using a **single-file, parallel-safe CLI** (evolution of `tools/semantic-cluster-analysis.py`).
 4. Normalizes and exports rows with: **CWE, Language, Source, Sink, Severity** (+ provenance metadata) for downstream rule authoring, benchmarking, or ML corpora.
 
-Target repo: `opengrep-experiments` (or sibling). Do not assume Semgrep Pro / interfile; Opengrep uses `--taint-intrafile` for intra-file interprocedural taint.
+Target repo: `opengrep-experiments` (or sibling). Pin Opengrep **v2.1.0**. Default corpus scans use `--taint-intrafile` for intra-file interprocedural taint. For native cross-file taint (Opengrep 2.x), pass `--enable-interfile` and use rules with `options.taint_interfile: true` (AND of flag + rule option). Holocron stitching remains a separate A/B baseline — see `docs/INTERFILE_AB.md`.
 
 ---
 
@@ -139,50 +139,64 @@ def normalize_segment(text: str) -> str:
 
 ## Export Schema
 
-### Primary row: `corpus.jsonl`
+### Primary row: `corpus.jsonl` (schema v1.0)
 
-Each line is one **source–sink cluster observation** (aggregated across findings):
+Each line is **one SARIF finding flow** (`result` × `codeFlow` × `threadFlow`). Source, sink, and propagators come from **that flow only** — never cross-producted across findings for the same rule.
 
 ```json
 {
   "schema_version": "1.0",
   "scan_id": "2026-09-01T12:00:00Z_benchmarkjava",
-  "tool": "opengrep",
-  "tool_version": "1.29.0",
+  "tool": "snyk",
+  "tool_version": "1.1307.0",
   "repo": {
     "name": "BenchmarkJava",
     "url": "https://github.com/OWASP-Benchmark/BenchmarkJava.git",
     "ref": "main",
     "path": "/work/BenchmarkJava"
   },
-  "rule_id": "tests.semgrep-rules.java.lang.security.audit.xss.no-direct-response-writer",
+  "rule_id": "java/XSS/test",
   "cwe": ["CWE-79"],
   "language": "java",
   "severity": "warning",
+  "finding_message": "Unsanitized input from an HTTP parameter flows into...",
+  "flow_kind": "path",
+  "flow_steps": 12,
   "source": {
     "segment": "request.getCookies()",
-    "count": 17,
-    "examples": [
-      {"file": "src/main/java/.../BenchmarkTest00004.java", "line": 54, "column": 50}
-    ]
+    "file": "src/main/java/.../BenchmarkTest00004.java",
+    "line": 54,
+    "column": 50
   },
   "sink": {
     "segment": "response.getWriter().println(bar)",
-    "count": 34,
-    "examples": [{"file": "...", "line": 60, "column": 13}]
+    "file": "src/main/java/.../BenchmarkTest00004.java",
+    "line": 60,
+    "column": 13
   },
-  "propagators_top": [
-    {"segment": "bar", "count": 654},
-    {"segment": "param", "count": 667}
+  "propagators": [
+    {"segment": "bar", "file": "...", "line": 58, "column": 9}
   ],
-  "findings_with_flows": 400,
-  "cluster_findings": 34
+  "flow_chain": [
+    {"step": 0, "role": "source", "segment": "...", "file": "...", "line": 54, "column": 50}
+  ],
+  "result_index": 12,
+  "flow_index": 0,
+  "thread_index": 0
 }
 ```
 
+#### `flow_kind`
+
+| Value | Meaning |
+|-------|---------|
+| `path` | Multi-step taint path; source and sink differ |
+| `point` | Single-site finding (all steps same line/snippet) |
+| `credential` | Hardcoded secret / credential rule family |
+
 ### Flat CSV alternative (for spreadsheets)
 
-Columns: `tool`, `repo`, `rule_id`, `cwe`, `language`, `severity`, `source_segment`, `source_count`, `sink_segment`, `sink_count`, `findings_with_flows`
+Columns: `tool`, `repo`, `rule_id`, `cwe`, `language`, `severity`, `flow_kind`, `source_segment`, `source_file`, `source_line`, `sink_segment`, `sink_file`, `sink_line`, `flow_steps`, `result_index`
 
 ### Required fields (user request)
 
@@ -190,8 +204,8 @@ Columns: `tool`, `repo`, `rule_id`, `cwe`, `language`, `severity`, `source_segme
 |-------|--------|
 | **CWE** | See extraction table below |
 | **Language** | Rule metadata, tags, or file extension heuristic |
-| **Source** | Clustered first-step segment (normalized text) |
-| **Sink** | Clustered last-step segment |
+| **Source** | First-step segment in this flow (`flow_chain[0]` or role=source) |
+| **Sink** | Last-step segment in this flow |
 | **Severity** | SARIF `result.level` → else `rule.defaultConfiguration.level` → else rule metadata |
 
 ---
@@ -237,8 +251,8 @@ def parse_cwe_from_metadata(meta) -> list[str]:
 
 ```dockerfile
 FROM debian:bookworm-slim
-ARG OPENGREP_VERSION=v1.29.0
-# Install opengrep_manylinux_x86 or windows-equivalent via release URL
+ARG OPENGREP_VERSION=v2.1.0
+# Install opengrep_linux_x86 or windows-equivalent via release URL
 # Entrypoint: /entrypoint.sh
 ```
 
@@ -247,6 +261,8 @@ ARG OPENGREP_VERSION=v1.29.0
 ```bash
 #!/bin/sh
 # Env: SCAN_TARGET, RULES_CONFIG, OPENGREP_EXTRA_ARGS, OUT_SARIF
+# Default: intrafile. For native interfile, set OPENGREP_EXTRA_ARGS='--enable-interfile'
+# and ensure rules carry options.taint_interfile: true.
 opengrep scan \
   --config "${RULES_CONFIG}" \
   --taint-intrafile \
@@ -322,7 +338,7 @@ Extend `references/MANIFEST.json` pattern:
     }
   ],
   "opengrep": {
-    "version": "v1.29.0",
+    "version": "v2.1.0",
     "rules_by_language": {
       "java": "rules/semgrep-rules/java/lang/security/audit",
       "python": "rules/semgrep-rules/python"
@@ -442,11 +458,24 @@ python tools/sarif-extract.py \
 
 ## Open Questions (decide during implementation)
 
-1. **Row granularity**: one row per (rule, source_cluster, sink_cluster) vs one row per individual finding flow?
-   - Recommend: per cluster pair with `count` + `examples[]` (smaller corpus, same authoring value).
-2. **Propagators in export**: include top-N in JSONL or separate `propagators.jsonl`?
+1. **Row granularity**: **Resolved** — one row per individual finding flow (`schema_version: 1.0`).
+2. **Propagators in export**: **Resolved** — per-flow `propagators[]` plus full `flow_chain[]` on each row.
 3. **Language detection** for multi-lang repos: per-finding from file ext vs repo-level default?
 4. **Snyk rate limits**: backoff / retry policy in orchestrator.
+
+### Regenerate corpus from existing SARIF (no rescan)
+
+```powershell
+python tools/sarif-extract.py build-manifest `
+  --snyk-root outputs/corpus/snyk `
+  --work-root work/corpus-repos `
+  --output outputs/corpus/regenerate-manifest.json
+
+python tools/sarif-extract.py batch `
+  --manifest outputs/corpus/regenerate-manifest.json `
+  --output-dir outputs/corpus `
+  --per-repo --workers 4 --flow-workers 4
+```
 
 ---
 
@@ -455,5 +484,6 @@ python tools/sarif-extract.py \
 - Existing cluster tool: `tools/semantic-cluster-analysis.py`
 - Sample SARIF: `outputs/benchmarkjava/{opengrep-intrafile,snyk-code}.sarif`
 - Repo fetch pattern: `tools/fetch_references.py`, `references/MANIFEST.json`
-- Opengrep scan flags: `--taint-intrafile --dataflow-traces --sarif`
+- Opengrep scan flags: `--taint-intrafile --dataflow-traces --sarif` (default corpus); native cross-file: add `--enable-interfile` with rules that set `options.taint_interfile: true`
+- Interfile A/B smoke: `docs/INTERFILE_AB.md`, `tools/interfile-ab.py`
 - Snyk scan flags: `snyk code test --sarif-file-output=...`

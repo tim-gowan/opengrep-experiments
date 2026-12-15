@@ -131,6 +131,12 @@ def jobs_enqueue():
     return jsonify({"job_id": job_id})
 
 
+@bp.post("/jobs/process-one")
+def jobs_process_one():
+    """Lab worker tick — drains one queued job (same sink as the consumer)."""
+    return jsonify(queue_bridge.process_one())
+
+
 @bp.post("/notes")
 def notes_store():
     """Second-order: store attacker-controlled note (pattern #45)."""

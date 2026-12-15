@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.angular.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)

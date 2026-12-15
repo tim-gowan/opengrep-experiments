@@ -1,0 +1,22 @@
+rules:
+  - id: go.mattermost.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'mattermost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "mattermost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: r.Body
+          - pattern: $OBJ.FormValue(...)
+          - pattern: $OBJ.Get(...)
+          - pattern: $OBJ.Query(...)
+          - pattern: $OBJ.NewReader(...)

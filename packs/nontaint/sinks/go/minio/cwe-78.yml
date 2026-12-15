@@ -1,0 +1,18 @@
+rules:
+  - id: go.minio.cwe-78.sink
+    languages: [go]
+    message: "CWE-78: OS Command Injection sink API in library 'minio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "minio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Exec(...)

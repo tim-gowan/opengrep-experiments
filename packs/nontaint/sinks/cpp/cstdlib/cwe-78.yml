@@ -1,0 +1,19 @@
+rules:
+  - id: cpp.cstdlib.cwe-78.sink
+    languages: [cpp]
+    message: "CWE-78: OS Command Injection sink API in library 'cstdlib'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "cstdlib"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "cstdlib"
+    patterns:
+      - pattern-either:
+          - pattern: "std::system(...)"
+          - pattern: system(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.nextjs.cwe-400.sink
+    languages: [javascript, typescript]
+    message: "CWE-400 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: ApolloServer(...)
+          - pattern: match(...)
+          - pattern: RegExp(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.vertx.cwe-918.sink
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'vertx'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "vertx"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vertx"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.toURL(...)

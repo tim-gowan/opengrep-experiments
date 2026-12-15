@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.jquery.cwe-94.sink
+    languages: [javascript, typescript]
+    message: "CWE-94: Code Injection sink API in library 'jquery'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "jquery"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jquery"
+    patterns:
+      - pattern-either:
+          - pattern: require(...)

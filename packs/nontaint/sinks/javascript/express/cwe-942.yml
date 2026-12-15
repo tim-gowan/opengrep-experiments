@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.express.cwe-942.sink
+    languages: [javascript, typescript]
+    message: "CWE-942 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-942"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: "res.header(\"access-control-allow-origin\", ...)"
+          - pattern: "res.set(\"access-control-allow-origin\", ...)"
+          - pattern: "res.setHeader(\"access-control-allow-origin\", ...)"

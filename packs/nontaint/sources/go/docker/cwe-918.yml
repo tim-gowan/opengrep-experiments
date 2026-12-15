@@ -1,0 +1,20 @@
+rules:
+  - id: go.docker.cwe-918.source
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'docker'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "docker"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Name(...)
+          - pattern: $OBJ.String(...)
+          - pattern: r.Host

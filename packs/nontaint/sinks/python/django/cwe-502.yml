@@ -1,0 +1,20 @@
+rules:
+  - id: python.django.cwe-502.sink
+    languages: [python]
+    message: "CWE-502: Deserialization of Untrusted Data sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: dill.$DILLFUNC(...)
+          - pattern: pickle.$PICKLEFUNC(...)
+          - pattern: yaml.$YAMLFUNC(...)

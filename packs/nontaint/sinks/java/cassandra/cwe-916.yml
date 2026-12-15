@@ -1,0 +1,19 @@
+rules:
+  - id: java.cassandra.cwe-916.sink
+    languages: [java]
+    message: "CWE-916 sink API in library 'cassandra'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "cassandra"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: Hashing.md5(...)
+          - pattern: MessageDigest.getInstance(...)

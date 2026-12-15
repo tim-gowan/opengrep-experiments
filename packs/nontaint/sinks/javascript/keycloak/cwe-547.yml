@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.keycloak.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: CLIENT_SECRET(...)
+          - pattern: KC_BOOTSTRAP_ADMIN_CLIENT_SECRET(...)
+          - pattern: VC_FORMAT_SD_JWT(...)
+          - pattern: VC_FORMAT_SD_JWT_TYP(...)

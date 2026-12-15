@@ -1,0 +1,22 @@
+rules:
+  - id: go.docker.cwe-918.sink
+    languages: [go]
+    message: "CWE-918: Server-Side Request Forgery sink API in library 'docker'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "docker"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "docker"
+    patterns:
+      - pattern-either:
+          - pattern: Host(...)
+          - pattern: $OBJ.Get(...)
+          - pattern: $OBJ.NewRequest(...)
+          - pattern: $OBJ.NewRequestWithContext(...)
+          - pattern: u.Host

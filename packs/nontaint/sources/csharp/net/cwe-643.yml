@@ -1,0 +1,18 @@
+rules:
+  - id: csharp.net.cwe-643.source
+    languages: [csharp]
+    message: "CWE-643 source API in library '.net'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: ".net"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - ".net"
+    patterns:
+      - pattern-either:
+          - pattern: "$T $M($INPUT,...) {...}"

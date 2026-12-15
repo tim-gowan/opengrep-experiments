@@ -1,0 +1,21 @@
+rules:
+  - id: cpp.tensorflow.cwe-910.source
+    languages: [cpp]
+    message: "CWE-910 source API in library 'tensorflow'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-910"
+      library: "tensorflow"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: content(...)
+          - pattern: $OBJ.c_str(...)
+          - pattern: $OBJ.size(...)
+          - pattern: $OBJ.write(...)

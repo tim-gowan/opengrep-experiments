@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.fstream.cwe-20.source
+    languages: [cpp]
+    message: "CWE-20: Improper Input Validation source API in library 'fstream'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-20: Improper Input Validation"
+      library: "fstream"
+      finding_type: source
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "fstream"
+    patterns:
+      - pattern-either:
+          - pattern: "std::cin >> $VAR"

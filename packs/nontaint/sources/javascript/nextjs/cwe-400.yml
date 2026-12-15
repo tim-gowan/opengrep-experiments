@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.nextjs.cwe-400.source
+    languages: [javascript, typescript]
+    message: "CWE-400 source API in library 'nextjs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "nextjs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)
+          - pattern: headers(...)
+          - pattern: href(...)
+          - pattern: url(...)

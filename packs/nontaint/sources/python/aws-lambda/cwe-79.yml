@@ -1,0 +1,18 @@
+rules:
+  - id: python.aws-lambda.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'aws-lambda'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "aws-lambda"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "aws-lambda"
+    patterns:
+      - pattern-either:
+          - pattern: event

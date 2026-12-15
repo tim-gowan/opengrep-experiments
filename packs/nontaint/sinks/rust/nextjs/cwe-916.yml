@@ -1,0 +1,18 @@
+rules:
+  - id: rust.nextjs.cwe-916.sink
+    languages: [rust]
+    message: "CWE-916 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: new(...)

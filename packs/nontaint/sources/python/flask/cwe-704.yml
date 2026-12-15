@@ -1,0 +1,19 @@
+rules:
+  - id: python.flask.cwe-704.source
+    languages: [python]
+    message: "CWE-704 source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-704"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: "flask.request.$SOMETHING[...]"
+          - pattern: flask.request.$SOMETHING.get(...)

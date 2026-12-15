@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.vue.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'vue'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "vue"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "vue"
+    patterns:
+      - pattern-either:
+          - pattern: apiKey(...)

@@ -1,0 +1,18 @@
+rules:
+  - id: python.transformers.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'transformers'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "transformers"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "transformers"
+    patterns:
+      - pattern-either:
+          - pattern: os.environ

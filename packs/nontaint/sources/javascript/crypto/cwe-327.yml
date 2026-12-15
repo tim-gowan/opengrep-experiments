@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.crypto.cwe-327.source
+    languages: [javascript, typescript]
+    message: "CWE-327 source API in library 'crypto'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-327"
+      library: "crypto"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "crypto"
+    patterns:
+      - pattern-either:
+          - pattern: "$CRYPTO.createHash(\"md5\")"

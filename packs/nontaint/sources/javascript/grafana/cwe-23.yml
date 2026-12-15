@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.grafana.cwe-23.source
+    languages: [javascript, typescript]
+    message: "CWE-23 source API in library 'grafana'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "grafana"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "grafana"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

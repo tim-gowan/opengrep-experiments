@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.express.cwe-352.sink
+    languages: [javascript, typescript]
+    message: "CWE-352 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-352"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: express(...)

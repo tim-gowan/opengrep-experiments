@@ -1,0 +1,29 @@
+rules:
+  - id: python.tensorflow.cwe-23.sink
+    languages: [python]
+    message: "CWE-23 sink API in library 'tensorflow'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "tensorflow"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tensorflow"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.dump(...)
+          - pattern: open(...)
+          - pattern: os.chmod(...)
+          - pattern: os.remove(...)
+          - pattern: os.walk(...)
+          - pattern: $OBJ.Path(...)
+          - pattern: $OBJ.copy(...)
+          - pattern: $OBJ.copy2(...)
+          - pattern: $OBJ.copytree(...)
+          - pattern: $OBJ.move(...)
+          - pattern: $OBJ.rmtree(...)
+          - pattern: $OBJ.ZipFile(...)

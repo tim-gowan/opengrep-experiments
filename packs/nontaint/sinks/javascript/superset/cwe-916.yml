@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.superset.cwe-916.sink
+    languages: [javascript, typescript]
+    message: "CWE-916 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: createHash(...)
+          - pattern: $OBJ.createHash(...)

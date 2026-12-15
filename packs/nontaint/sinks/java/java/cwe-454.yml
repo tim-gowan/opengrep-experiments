@@ -1,0 +1,18 @@
+rules:
+  - id: java.java.cwe-454.sink
+    languages: [java]
+    message: "CWE-454 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-454"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (java.lang.Runtime $R).exec($CMD, $ENV_ARGS, ...);

@@ -1,0 +1,18 @@
+rules:
+  - id: cpp.electron.cwe-190.source
+    languages: [cpp]
+    message: "CWE-190 source API in library 'electron'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-190"
+      library: "electron"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "electron"
+    patterns:
+      - pattern-either:
+          - pattern: argv(...)

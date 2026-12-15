@@ -1,0 +1,37 @@
+rules:
+  - id: java.java.cwe-79.sink
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: application/json
+          - pattern: ResponseEntity. ... .body($PAYLOAD)
+          - pattern: (HttpServletResponse $RESPONSE).getOutputStream(...).$WRITE(...)
+          - pattern: (HttpServletResponse $R).getWriter().write($STR, ...)
+          - pattern: HttpResponse.ok($UNSAN)
+          - pattern: HttpResponse.status($STATUS).body($UNSAN)
+          - pattern: "new ResponseEntity<>($PAYLOAD, ...)"
+          - pattern: ResponseEntity.$RESPFUNC($PAYLOAD). ...
+          - pattern: $RESPONSE.body($UNSAN)
+          - pattern: $RESPONSE.cookie(Cookie.of($NAME, $UNSAN))
+          - pattern: $RESPONSE.header($NAME, $UNSAN)
+          - pattern: "new ResponseEntity<$ERROR>($PAYLOAD, ...)"
+          - pattern: return $UNSAN;
+          - pattern: $W.append(...)
+          - pattern: $W.format(...)
+          - pattern: $W.print(...)
+          - pattern: $W.printf(...)
+          - pattern: $W.println(...)
+          - pattern: $W.write(...)
+          - pattern: (PrintWriter $WRITER).write($STR,...)

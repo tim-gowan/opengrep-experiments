@@ -1,0 +1,18 @@
+rules:
+  - id: go.echo.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'echo'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "echo"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "echo"
+    patterns:
+      - pattern-either:
+          - pattern: InsecureSkipVerify(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.js.cwe-78.source
+    languages: [javascript, typescript]
+    message: "CWE-78: OS Command Injection source API in library 'js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "js"
+    patterns:
+      - pattern-either:
+          - pattern: $FS.readFile(..., $CALLBACK)
+          - pattern: $FS.readFileSync(...)
+          - pattern: "process.argv[...]"

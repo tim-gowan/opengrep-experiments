@@ -1,0 +1,20 @@
+rules:
+  - id: java.aws-lambda.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'aws-lambda'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "aws-lambda"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "aws-lambda"
+    patterns:
+      - pattern-either:
+          - pattern: $VAR += ...
+          - pattern: $SB.append(...)
+          - pattern: "String.format(\"$SQLSTR\", ...)"

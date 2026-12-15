@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.express.http-request.source
+    languages: [javascript, typescript]
+    message: "HTTP request source API in library 'express'"
+    severity: WARNING
+    metadata:
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "entmoot-dogfood"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.body
+          - pattern: $REQ.query
+          - pattern: $REQ.params
+          - pattern: $REQ.headers
+          - pattern: $REQ.cookies

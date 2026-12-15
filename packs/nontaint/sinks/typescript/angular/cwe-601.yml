@@ -1,0 +1,24 @@
+rules:
+  - id: typescript.angular.cwe-601.sink
+    languages: [typescript, javascript]
+    message: "CWE-601 sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: $location.path(...)
+          - pattern: $RESPONSE.location(...)
+          - pattern: $RESPONSE.redirect(...)
+          - pattern: window.location = $REDIRECT_VAR
+          - pattern: window.location.assign($REDIRECT_VAR)
+          - pattern: window.location.href = $REDIRECT_VAR
+          - pattern: window.location.replace($REDIRECT_VAR)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.apache-httpclient.cwe-88.source
+    languages: [java]
+    message: "CWE-88 source API in library 'apache-httpclient'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-88"
+      library: "apache-httpclient"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-httpclient"
+    patterns:
+      - pattern-either:
+          - pattern: (HttpServletRequest $REQ).getParameter(...)

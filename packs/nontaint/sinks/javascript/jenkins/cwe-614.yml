@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.jenkins.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'jenkins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "jenkins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

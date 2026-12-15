@@ -1,0 +1,18 @@
+rules:
+  - id: java.keycloak.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'keycloak'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "keycloak"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "keycloak"
+    patterns:
+      - pattern-either:
+          - pattern: UpdateStatement(...)

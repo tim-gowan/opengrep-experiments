@@ -1,0 +1,25 @@
+rules:
+  - id: javascript.sentry.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'sentry'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "sentry"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: access_key(...)
+          - pattern: apiKey(...)
+          - pattern: authToken(...)
+          - pattern: clientSecret(...)
+          - pattern: consumerKey(...)
+          - pattern: jwt(...)
+          - pattern: privateKey(...)
+          - pattern: secret(...)

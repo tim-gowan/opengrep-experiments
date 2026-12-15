@@ -1,0 +1,19 @@
+rules:
+  - id: java.java.cwe-454.source
+    languages: [java]
+    message: "CWE-454 source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-454"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (HttpServletRequest $REQ)
+          - pattern: $COOKIE.getValue(...)

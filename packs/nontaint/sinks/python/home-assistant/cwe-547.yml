@@ -1,0 +1,41 @@
+rules:
+  - id: python.home-assistant.cwe-547.sink
+    languages: [python]
+    message: "CWE-547 sink API in library 'home-assistant'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "home-assistant"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: ACCESS_TOKEN(...)
+          - pattern: API_KEY(...)
+          - pattern: API_TOKEN(...)
+          - pattern: auth_token(...)
+          - pattern: client.session.auth_token
+          - pattern: client_secret(...)
+          - pattern: CONF_ADDON_LR_S2_AUTHENTICATED_KEY(...)
+          - pattern: CONF_ADDON_S2_AUTHENTICATED_KEY(...)
+          - pattern: CONF_ADDON_S2_UNAUTHENTICATED_KEY(...)
+          - pattern: CONF_LR_S2_AUTHENTICATED_KEY(...)
+          - pattern: CONF_S2_AUTHENTICATED_KEY(...)
+          - pattern: CONF_S2_UNAUTHENTICATED_KEY(...)
+          - pattern: DEFAULT_API_KEY(...)
+          - pattern: DUMMY_SECRET(...)
+          - pattern: jwt(...)
+          - pattern: lr_s2_authenticated_key(...)
+          - pattern: MOCK_API_KEY(...)
+          - pattern: mock_secret_token(...)
+          - pattern: MOCK_UPTIMEROBOT_API_KEY(...)
+          - pattern: MOCK_USER_JWT(...)
+          - pattern: new_api_key(...)
+          - pattern: NOT_SO_PRIVATE_KEY(...)
+          - pattern: s2_authenticated_key(...)
+          - pattern: s2_unauthenticated_key(...)

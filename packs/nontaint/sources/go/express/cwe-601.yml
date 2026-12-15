@@ -1,0 +1,20 @@
+rules:
+  - id: go.express.cwe-601.source
+    languages: [go]
+    message: "CWE-601 source API in library 'express'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "express"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: req.Header.Get(...)
+          - pattern: req.URL.Path
+          - pattern: req.URL.Query(...)

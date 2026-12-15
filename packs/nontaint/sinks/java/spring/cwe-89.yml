@@ -1,0 +1,25 @@
+rules:
+  - id: java.spring.cwe-89.sink
+    languages: [java]
+    message: "CWE-89: SQL Injection sink API in library 'spring'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "spring"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "spring"
+    patterns:
+      - pattern-either:
+          - pattern: $VAR += ...
+          - pattern: (String $A)
+          - pattern: (java.sql.Connection $C). ... .createStatement(...). ... .$SQLFUNC(...)
+          - pattern: BatchUpdateUtils.$M($A,...)
+          - pattern: new PreparedStatementCreatorFactory($A,...);
+          - pattern: $SB.append(...)
+          - pattern: $T. ... .$SQLFUNC(...)
+          - pattern: String.format($VAR, ...)

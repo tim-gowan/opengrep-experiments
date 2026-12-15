@@ -1,0 +1,19 @@
+rules:
+  - id: java.benchmarkjava.cwe-643.sink
+    languages: [java]
+    message: "CWE-643 sink API in library 'benchmarkjava'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-643"
+      library: "benchmarkjava"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "benchmarkjava"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.compile(...)
+          - pattern: $OBJ.evaluate(...)

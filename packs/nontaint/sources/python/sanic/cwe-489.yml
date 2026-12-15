@@ -1,0 +1,18 @@
+rules:
+  - id: python.sanic.cwe-489.source
+    languages: [python]
+    message: "CWE-489 source API in library 'sanic'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-489"
+      library: "sanic"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: True(...)

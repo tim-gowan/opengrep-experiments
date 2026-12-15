@@ -1,0 +1,21 @@
+rules:
+  - id: python.django.cwe-916.sink
+    languages: [python]
+    message: "CWE-916 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.md5(...)
+          - pattern: $OBJ.sha1(...)
+          - pattern: md5(...)
+          - pattern: sha1(...)

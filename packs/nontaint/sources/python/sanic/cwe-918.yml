@@ -1,0 +1,18 @@
+rules:
+  - id: python.sanic.cwe-918.source
+    languages: [python]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'sanic'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "sanic"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

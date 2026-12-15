@@ -1,0 +1,19 @@
+rules:
+  - id: go.mysql.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'mysql'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "mysql"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mysql"
+    patterns:
+      - pattern-either:
+          - pattern: EnvMySQLPassword(...)
+          - pattern: mySQLConfig.User

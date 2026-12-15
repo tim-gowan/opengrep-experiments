@@ -1,0 +1,28 @@
+rules:
+  - id: javascript.strapi.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: accessToken(...)
+          - pattern: ADMIN_PASSWORD(...)
+          - pattern: $OBJ.compareSync(...)
+          - pattern: encryptionKey(...)
+          - pattern: jwt(...)
+          - pattern: $OBJ.sign(...)
+          - pattern: jwtManagement(...)
+          - pattern: privateKey(...)
+          - pattern: secret(...)
+          - pattern: sign(...)
+          - pattern: STRAPI_GUIDED_TOUR_KEY(...)

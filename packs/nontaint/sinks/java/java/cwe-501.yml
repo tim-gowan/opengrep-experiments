@@ -1,0 +1,19 @@
+rules:
+  - id: java.java.cwe-501.sink
+    languages: [java]
+    message: "CWE-501 sink API in library 'java'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-501"
+      library: "java"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: (javax.servlet.http.HttpServletRequest $R). ... .getSession(...). ... .$METHOD(...)
+          - pattern: (javax.servlet.http.HttpSession $S). ... .$METHOD(...)

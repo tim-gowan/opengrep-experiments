@@ -1,0 +1,27 @@
+rules:
+  - id: javascript.browser.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'browser'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "browser"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "browser"
+    patterns:
+      - pattern-either:
+          - pattern: $WINDOW. ... .location = $SINK
+          - pattern: location = $SINK
+          - pattern: location.href = $SINK
+          - pattern: location.replace($SINK)
+          - pattern: this.location.href = $SINK
+          - pattern: this.location.replace($SINK)
+          - pattern: this.window.location.href = $SINK
+          - pattern: this.window.location.replace($SINK)
+          - pattern: window.location.href = $SINK
+          - pattern: window.location.replace($SINK)

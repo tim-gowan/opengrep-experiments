@@ -1,0 +1,18 @@
+rules:
+  - id: typescript.express.cwe-73.sink
+    languages: [typescript, javascript]
+    message: "CWE-73 sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-73"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $RES.$METH($QUERY,...)

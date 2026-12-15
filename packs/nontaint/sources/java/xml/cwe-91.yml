@@ -1,0 +1,19 @@
+rules:
+  - id: java.xml.cwe-91.source
+    languages: [java]
+    message: "CWE-91 source API in library 'xml'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-91"
+      library: "xml"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "xml"
+    patterns:
+      - pattern-either:
+          - pattern: new FileInputStream($X + $Y);
+          - pattern: getClass().getResourceAsStream($X + $Y)

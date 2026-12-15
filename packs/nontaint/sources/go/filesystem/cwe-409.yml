@@ -1,0 +1,25 @@
+rules:
+  - id: go.filesystem.cwe-409.source
+    languages: [go]
+    message: "CWE-409 source API in library 'filesystem'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-409"
+      library: "filesystem"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "filesystem"
+    patterns:
+      - pattern-either:
+          - pattern: bzip2.NewReader(...)
+          - pattern: flate.NewReader(...)
+          - pattern: gzip.NewReader(...)
+          - pattern: lzw.NewReader(...)
+          - pattern: tar.NewReader(...)
+          - pattern: zip.NewReader(...)
+          - pattern: zip.OpenReader(...)
+          - pattern: zlib.NewReader(...)

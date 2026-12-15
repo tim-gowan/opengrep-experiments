@@ -1,0 +1,18 @@
+rules:
+  - id: python.flask.cwe-209.source
+    languages: [python]
+    message: "CWE-209 source API in library 'flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "flask"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "flask"
+    patterns:
+      - pattern-either:
+          - pattern: as(...)

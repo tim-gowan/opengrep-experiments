@@ -1,0 +1,18 @@
+rules:
+  - id: python.home-assistant.cwe-78.source
+    languages: [python]
+    message: "CWE-78: OS Command Injection source API in library 'home-assistant'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "home-assistant"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "home-assistant"
+    patterns:
+      - pattern-either:
+          - pattern: sys.argv

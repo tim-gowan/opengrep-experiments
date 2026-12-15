@@ -1,0 +1,27 @@
+rules:
+  - id: java.java.cwe-78.source
+    languages: [java]
+    message: "CWE-78: OS Command Injection source API in library 'java'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "java"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "java"
+    patterns:
+      - pattern-either:
+          - pattern: $SOURCE + $Y
+          - pattern: $SOURCE += $X
+          - pattern: $X + $SOURCE
+          - pattern: $X += $SOURCE
+          - pattern: (HttpServletRequest $REQ)
+          - pattern: (String $STR).concat($SOURCE)
+          - pattern: $COOKIE.getValue(...)
+          - pattern: $SOURCE.concat(...)
+          - pattern: "String.format(\"...\", ..., $SOURCE, ...)"
+          - pattern: "String.join(\"...\", ..., $SOURCE, ...)"

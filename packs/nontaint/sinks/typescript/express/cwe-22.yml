@@ -1,0 +1,20 @@
+rules:
+  - id: typescript.express.cwe-22.sink
+    languages: [typescript, javascript]
+    message: "CWE-22: Path Traversal sink API in library 'express'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "express"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "express"
+    patterns:
+      - pattern-either:
+          - pattern: $F($P, ...)
+          - pattern: path.join(...,$SINK,...)
+          - pattern: path.resolve(...,$SINK,...)

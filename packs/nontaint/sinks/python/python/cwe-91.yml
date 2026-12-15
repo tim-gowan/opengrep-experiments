@@ -1,0 +1,18 @@
+rules:
+  - id: python.python.cwe-91.sink
+    languages: [python]
+    message: "CWE-91 sink API in library 'python'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-91"
+      library: "python"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: $CLIENT.calls.create(..., twiml=$SINK, ...)

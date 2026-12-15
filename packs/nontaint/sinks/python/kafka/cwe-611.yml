@@ -1,0 +1,19 @@
+rules:
+  - id: python.kafka.cwe-611.sink
+    languages: [python]
+    message: "CWE-611 sink API in library 'kafka'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-611"
+      library: "kafka"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kafka"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.iterparse(...)
+          - pattern: $OBJ.parse(...)

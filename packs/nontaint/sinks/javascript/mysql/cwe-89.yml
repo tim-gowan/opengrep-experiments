@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.mysql.cwe-89.sink
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection sink API in library 'mysql'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "mysql"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "mysql"
+    patterns:
+      - pattern-either:
+          - pattern: connection.query(...)

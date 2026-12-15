@@ -1,0 +1,18 @@
+rules:
+  - id: java.sonarqube.cwe-601.sink
+    languages: [java]
+    message: "CWE-601 sink API in library 'sonarqube'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "sonarqube"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sonarqube"
+    patterns:
+      - pattern-either:
+          - pattern: getHttpResponse(...)

@@ -1,0 +1,41 @@
+rules:
+  - id: go.mattermost.cwe-798.sink
+    languages: [go]
+    message: "CWE-798 sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: AuditEventResetPassword(...)
+          - pattern: AuditEventResetPasswordFailedAttempts(...)
+          - pattern: AuditEventSendPasswordReset(...)
+          - pattern: AuditEventUpdatePassword(...)
+          - pattern: author.Id
+          - pattern: BTestUserPassword(...)
+          - pattern: copySession.TeamMembers
+          - pattern: createdBot.Username
+          - pattern: currentPassword(...)
+          - pattern: hashedPassword(...)
+          - pattern: hook.UserId
+          - pattern: invite.Profiles
+          - pattern: iUser.Username
+          - pattern: Login(...)
+          - pattern: o1.Username
+          - pattern: p.UserId
+          - pattern: pass(...)
+          - pattern: Password(...)
+          - pattern: passwordHash(...)
+          - pattern: passwordLowerCaseLetters(...)
+          - pattern: passwordNumbers(...)
+          - pattern: passwordSpecialChars(...)
+          - pattern: passwordUpperCaseLetters(...)
+          - pattern: PostPropsWebhookDisplayName(...)

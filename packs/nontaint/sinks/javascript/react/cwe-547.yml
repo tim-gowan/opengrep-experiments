@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.react.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: apiKey(...)
+          - pattern: SECRET(...)

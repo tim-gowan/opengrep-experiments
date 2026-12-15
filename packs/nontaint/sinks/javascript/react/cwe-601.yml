@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.react.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'react'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "react"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "react"
+    patterns:
+      - pattern-either:
+          - pattern: url(...)

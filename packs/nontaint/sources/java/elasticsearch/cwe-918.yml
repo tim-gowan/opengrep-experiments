@@ -1,0 +1,24 @@
+rules:
+  - id: java.elasticsearch.cwe-918.source
+    languages: [java]
+    message: "CWE-918: Server-Side Request Forgery source API in library 'elasticsearch'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery"
+      library: "elasticsearch"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: args(...)
+          - pattern: $OBJ.getHeaderField(...)
+          - pattern: $OBJ.getInputStream(...)
+          - pattern: $OBJ.getName(...)
+          - pattern: $OBJ.body(...)
+          - pattern: $OBJ.getEntity(...)
+          - pattern: System.getenv(...)

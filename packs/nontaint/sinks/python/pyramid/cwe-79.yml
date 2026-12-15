@@ -1,0 +1,23 @@
+rules:
+  - id: python.pyramid.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'pyramid'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "pyramid"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "pyramid"
+    patterns:
+      - pattern-either:
+          - pattern: pyramid.request.Response($SINK)
+          - pattern: pyramid.request.Response.text($SINK)
+          - pattern: $REQ.response.body = $SINK
+          - pattern: $REQ.response.text = $SINK
+          - pattern: $REQ.response.ubody = $SINK
+          - pattern: $REQ.response.unicode_body = $SINK

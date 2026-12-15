@@ -1,0 +1,27 @@
+rules:
+  - id: python.sanic.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'sanic'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "sanic"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: filename(...)
+          - pattern: foo(...)
+          - pattern: kwargs(...)
+          - pattern: name(...)
+          - pattern: param(...)
+          - pattern: path(...)
+          - pattern: request.cookies
+          - pattern: request.headers
+          - pattern: request.json
+          - pattern: request.url

@@ -1,0 +1,21 @@
+rules:
+  - id: go.istio.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'istio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "istio"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "istio"
+    patterns:
+      - pattern-either:
+          - pattern: innerTLSConfig.InsecureSkipVerify
+          - pattern: InsecureSkipVerify(...)
+          - pattern: outerTLSConfig.InsecureSkipVerify
+          - pattern: tlsConfig.InsecureSkipVerify

@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-295.sink
+    languages: [go]
+    message: "CWE-295 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: internalAPIConnectionIsLocal(...)

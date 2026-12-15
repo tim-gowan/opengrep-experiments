@@ -1,0 +1,18 @@
+rules:
+  - id: go.damn-vulnerable-golang.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'damn-vulnerable-golang'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "damn-vulnerable-golang"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "damn-vulnerable-golang"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Query(...)

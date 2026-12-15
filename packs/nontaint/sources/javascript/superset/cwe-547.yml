@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.superset.cwe-547.source
+    languages: [javascript, typescript]
+    message: "CWE-547 source API in library 'superset'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "superset"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: pk.document
+          - pattern: pk.eyJ1Ijoia3Jpc3R3IiwiYSI6ImNqbGg1N242NTFlczczdnBhazViMjgzZ2sifQ.lUneM
+          - pattern: pk.test

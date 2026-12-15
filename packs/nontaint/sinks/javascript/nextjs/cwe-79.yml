@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.nextjs.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: appendChild(...)
+          - pattern: D.js
+          - pattern: D.tsx
+          - pattern: end(...)
+          - pattern: send(...)
+          - pattern: src(...)
+          - pattern: write(...)

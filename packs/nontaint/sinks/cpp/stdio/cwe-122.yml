@@ -1,0 +1,20 @@
+rules:
+  - id: cpp.stdio.cwe-122.sink
+    languages: [cpp]
+    message: "CWE-122 sink API in library 'stdio'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-122"
+      library: "stdio"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "stdio"
+    patterns:
+      - pattern-either:
+          - pattern: gets(...)
+          - pattern: strcat(...)
+          - pattern: strcpy(...)

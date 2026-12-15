@@ -1,0 +1,22 @@
+rules:
+  - id: go.go.cwe-78.sink
+    languages: [go]
+    message: "CWE-78: OS Command Injection sink API in library 'go'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "go"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: "Args: { \"$SHELL\", \"-c\", $SHELLCMD, ...}"
+          - pattern: exec.Command($PATH, ...)
+          - pattern: exec.CommandContext($CTX, $PATH, ...)
+          - pattern: io.WriteString($WRITER, $SHELLCMD, ...)
+          - pattern: $WRITER.Write(...)

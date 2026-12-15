@@ -1,0 +1,18 @@
+rules:
+  - id: go.fs.cwe-23.source
+    languages: [go]
+    message: "CWE-23 source API in library 'fs'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "fs"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "fs"
+    patterns:
+      - pattern-either:
+          - pattern: fs.String(...)

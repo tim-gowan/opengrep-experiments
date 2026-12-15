@@ -1,0 +1,18 @@
+rules:
+  - id: go.gitea.cwe-209.sink
+    languages: [go]
+    message: "CWE-209 sink API in library 'gitea'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "gitea"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "gitea"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.Fprintf(...)

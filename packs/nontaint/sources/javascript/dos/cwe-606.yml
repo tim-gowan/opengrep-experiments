@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.dos.cwe-606.source
+    languages: [javascript, typescript]
+    message: "CWE-606 source API in library 'dos'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-606"
+      library: "dos"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "dos"
+    patterns:
+      - pattern-either:
+          - pattern: $REQ.$FUNC. ...

@@ -1,0 +1,21 @@
+rules:
+  - id: python.sentry.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'sentry'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "sentry"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sentry"
+    patterns:
+      - pattern-either:
+          - pattern: request.body
+          - pattern: request.GET
+          - pattern: request.headers
+          - pattern: request.method

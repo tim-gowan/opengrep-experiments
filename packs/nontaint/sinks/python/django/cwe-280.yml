@@ -1,0 +1,18 @@
+rules:
+  - id: python.django.cwe-280.sink
+    languages: [python]
+    message: "CWE-280 sink API in library 'django'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-280"
+      library: "django"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "django"
+    patterns:
+      - pattern-either:
+          - pattern: get_object(...)

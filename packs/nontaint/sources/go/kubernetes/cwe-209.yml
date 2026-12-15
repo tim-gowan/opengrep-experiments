@@ -1,0 +1,18 @@
+rules:
+  - id: go.kubernetes.cwe-209.source
+    languages: [go]
+    message: "CWE-209 source API in library 'kubernetes'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "kubernetes"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "kubernetes"
+    patterns:
+      - pattern-either:
+          - pattern: stack(...)

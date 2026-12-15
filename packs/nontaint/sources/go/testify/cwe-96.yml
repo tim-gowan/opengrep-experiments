@@ -1,0 +1,18 @@
+rules:
+  - id: go.testify.cwe-96.source
+    languages: [go]
+    message: "CWE-96 source API in library 'testify'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-96"
+      library: "testify"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "testify"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.String(...)

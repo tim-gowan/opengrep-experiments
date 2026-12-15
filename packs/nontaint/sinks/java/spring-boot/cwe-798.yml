@@ -1,0 +1,19 @@
+rules:
+  - id: java.spring-boot.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: bomr.github.release
+          - pattern: sCBi9fy9814vUPf2ZRbtp.fR5

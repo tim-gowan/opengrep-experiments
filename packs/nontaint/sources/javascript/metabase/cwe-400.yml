@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.metabase.cwe-400.source
+    languages: [javascript, typescript]
+    message: "CWE-400 source API in library 'metabase'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-400"
+      library: "metabase"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: fetch(...)
+          - pattern: getItem(...)
+          - pattern: request(...)

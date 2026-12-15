@@ -1,0 +1,21 @@
+rules:
+  - id: java.elasticsearch.cwe-547.sink
+    languages: [java]
+    message: "CWE-547 sink API in library 'elasticsearch'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "elasticsearch"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "elasticsearch"
+    patterns:
+      - pattern-either:
+          - pattern: GCMParameterSpec(...)
+          - pattern: IvParameterSpec(...)
+          - pattern: PBEKeySpec(...)
+          - pattern: SecretKeySpec(...)

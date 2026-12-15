@@ -1,0 +1,19 @@
+rules:
+  - id: java.jenkins.cwe-798.sink
+    languages: [java]
+    message: "CWE-798 sink API in library 'jenkins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "jenkins"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "jenkins"
+    patterns:
+      - pattern-either:
+          - pattern: cfcvVd2aQ8CMvoMpP2EBfeodLEkkFJ9umNEfPD18.hUF62qqlC
+          - pattern: Mr.Jenkins

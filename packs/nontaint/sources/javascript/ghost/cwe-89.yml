@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.ghost.cwe-89.source
+    languages: [javascript, typescript]
+    message: "CWE-89: SQL Injection source API in library 'ghost'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: SQL Injection"
+      library: "ghost"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: getItem(...)
+          - pattern: select(...)

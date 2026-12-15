@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.angular.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'angular'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "angular"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "angular"
+    patterns:
+      - pattern-either:
+          - pattern: apiKey(...)
+          - pattern: internalSecret(...)
+          - pattern: pbkdf2(...)

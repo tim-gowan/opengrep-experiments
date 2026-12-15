@@ -1,0 +1,20 @@
+rules:
+  - id: c.unistd.cwe-78.sink
+    languages: [c]
+    message: "CWE-78: OS Command Injection sink API in library 'unistd'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: OS Command Injection"
+      library: "unistd"
+      finding_type: sink
+      category: security
+      origin: "research"
+      confidence: "high"
+      technology:
+        - "unistd"
+    patterns:
+      - pattern-either:
+          - pattern: execl(...)
+          - pattern: execlp(...)
+          - pattern: execve(...)

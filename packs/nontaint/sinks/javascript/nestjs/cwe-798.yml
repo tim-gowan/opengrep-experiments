@@ -1,0 +1,19 @@
+rules:
+  - id: javascript.nestjs.cwe-798.sink
+    languages: [javascript, typescript]
+    message: "CWE-798 sink API in library 'nestjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-798"
+      library: "nestjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nestjs"
+    patterns:
+      - pattern-either:
+          - pattern: password(...)
+          - pattern: send(...)

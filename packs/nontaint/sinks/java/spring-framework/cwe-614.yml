@@ -1,0 +1,19 @@
+rules:
+  - id: java.spring-framework.cwe-614.sink
+    languages: [java]
+    message: "CWE-614 sink API in library 'spring-framework'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "spring-framework"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-framework"
+    patterns:
+      - pattern-either:
+          - pattern: Cookie(...)
+          - pattern: $OBJ.Cookie(...)

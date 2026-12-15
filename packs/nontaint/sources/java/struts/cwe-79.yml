@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-79.source
+    languages: [java]
+    message: "CWE-79: Cross-site Scripting source API in library 'struts'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "struts"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.getHeader(...)

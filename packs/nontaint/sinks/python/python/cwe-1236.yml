@@ -1,0 +1,18 @@
+rules:
+  - id: python.python.cwe-1236.sink
+    languages: [python]
+    message: "CWE-1236 sink API in library 'python'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-1236"
+      library: "python"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "python"
+    patterns:
+      - pattern-either:
+          - pattern: $WRITER.$WRITE(...)

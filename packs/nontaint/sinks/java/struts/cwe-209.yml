@@ -1,0 +1,18 @@
+rules:
+  - id: java.struts.cwe-209.sink
+    languages: [java]
+    message: "CWE-209 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-209"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.sendError(...)

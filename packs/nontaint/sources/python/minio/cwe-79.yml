@@ -1,0 +1,18 @@
+rules:
+  - id: python.minio.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'minio'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "minio"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "minio"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.get(...)

@@ -1,0 +1,20 @@
+rules:
+  - id: python.oasis-flask.cwe-79.source
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting source API in library 'oasis-flask'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "oasis-flask"
+      finding_type: source
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "oasis-flask"
+    patterns:
+      - pattern-either:
+          - pattern: company_id(...)
+          - pattern: path(...)
+          - pattern: test(...)

@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.metabase.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'metabase'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "metabase"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "metabase"
+    patterns:
+      - pattern-either:
+          - pattern: end(...)
+          - pattern: safeProviderProps(...)
+          - pattern: "{href}(...)"
+          - pattern: "{src}(...)"

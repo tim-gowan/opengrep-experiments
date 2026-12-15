@@ -1,0 +1,18 @@
+rules:
+  - id: java.cassandra.cwe-208.source
+    languages: [java]
+    message: "CWE-208 source API in library 'cassandra'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "cassandra"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "cassandra"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.digest(...)

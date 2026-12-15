@@ -35,6 +35,9 @@ def main() -> None:
     exploits = runpy.run_path(str(SCRIPTS / "generate_exploits.py"))
     exploits["main"]()
 
+    rbf = runpy.run_path(str(SCRIPTS / "generate_rbf_fixtures.py"))
+    rbf["main"]()
+
     emit = runpy.run_path(str(SCRIPTS / "emit_expected_csv.py"))
     emit["main"]()
 

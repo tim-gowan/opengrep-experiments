@@ -1,0 +1,25 @@
+rules:
+  - id: csharp.deserialization.cwe-502.source
+    languages: [csharp]
+    message: "CWE-502: Deserialization of Untrusted Data source API in library 'deserialization'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-502: Deserialization of Untrusted Data"
+      library: "deserialization"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "deserialization"
+    patterns:
+      - pattern-either:
+          - pattern: $CTX.Request.Cookies.Get(...)
+          - pattern: $CTX.Request.Form.Get(...)
+          - pattern: $CTX.Request.Headers.Get(...)
+          - pattern: Request.Cookies.Get(...)
+          - pattern: Request.Form.Get(...)
+          - pattern: Request.Headers.Get(...)
+          - pattern: Request.QueryString.Get(...)
+          - pattern: System.IO.File.ReadLines(...)

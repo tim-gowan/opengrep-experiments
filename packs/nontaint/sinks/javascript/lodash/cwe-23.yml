@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.lodash.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'lodash'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "lodash"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "lodash"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.sync(...)

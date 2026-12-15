@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.strapi.cwe-23.sink
+    languages: [javascript, typescript]
+    message: "CWE-23 sink API in library 'strapi'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-23"
+      library: "strapi"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "strapi"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createReadStream(...)
+          - pattern: readdirSync(...)
+          - pattern: readFile(...)
+          - pattern: readFileSync(...)
+          - pattern: remove(...)
+          - pattern: writeFileSync(...)

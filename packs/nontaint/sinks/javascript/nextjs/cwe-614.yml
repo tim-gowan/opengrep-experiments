@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.nextjs.cwe-614.sink
+    languages: [javascript, typescript]
+    message: "CWE-614 sink API in library 'nextjs'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-614"
+      library: "nextjs"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "nextjs"
+    patterns:
+      - pattern-either:
+          - pattern: cookie(...)

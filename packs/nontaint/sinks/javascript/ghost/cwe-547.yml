@@ -1,0 +1,41 @@
+rules:
+  - id: javascript.ghost.cwe-547.sink
+    languages: [javascript, typescript]
+    message: "CWE-547 sink API in library 'ghost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "ghost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "ghost"
+    patterns:
+      - pattern-either:
+          - pattern: access_token(...)
+          - pattern: adminToken(...)
+          - pattern: API_TOKEN(...)
+          - pattern: apiKey(...)
+          - pattern: contentApiKey(...)
+          - pattern: createHmac(...)
+          - pattern: $OBJ.createHmac(...)
+          - pattern: DEFAULT_PASSWORD(...)
+          - pattern: internalSecretContent(...)
+          - pattern: INVALID_API_KEY(...)
+          - pattern: $OBJ.sign(...)
+          - pattern: KEY(...)
+          - pattern: plainPassword(...)
+          - pattern: privateKey(...)
+          - pattern: secret(...)
+          - pattern: secret_key(...)
+          - pattern: secretAccessKey(...)
+          - pattern: secretKey(...)
+          - pattern: stripe_connect_secret_key(...)
+          - pattern: STRIPE_SECRET_KEY(...)
+          - pattern: token(...)
+          - pattern: unknownAdminApiKey(...)
+          - pattern: unknownContentApiKey(...)
+          - pattern: VALID_API_KEY(...)

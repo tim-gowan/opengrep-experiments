@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.node.js.cwe-95.source
+    languages: [javascript, typescript]
+    message: "CWE-95 source API in library 'node.js'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-95"
+      library: "node.js"
+      finding_type: source
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "node.js"
+    patterns:
+      - pattern-either:
+          - pattern: $IMPORT().query.$VALUE
+          - pattern: $REQ.body
+          - pattern: $REQ.cookies
+          - pattern: $REQ.headers
+          - pattern: $REQ.params
+          - pattern: $REQ.query
+          - pattern: $ROUTER.query.$VALUE

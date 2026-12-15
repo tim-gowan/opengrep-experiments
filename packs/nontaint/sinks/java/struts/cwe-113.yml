@@ -1,0 +1,19 @@
+rules:
+  - id: java.struts.cwe-113.sink
+    languages: [java]
+    message: "CWE-113 sink API in library 'struts'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-113"
+      library: "struts"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "struts"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.addCookie(...)
+          - pattern: $OBJ.setHeader(...)

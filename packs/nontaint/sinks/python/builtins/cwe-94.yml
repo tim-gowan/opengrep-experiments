@@ -1,0 +1,19 @@
+rules:
+  - id: python.builtins.cwe-94.sink
+    languages: [python]
+    message: "CWE-94: Code Injection sink API in library 'builtins'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-94: Code Injection"
+      library: "builtins"
+      finding_type: sink
+      category: security
+      origin: "mined,research"
+      confidence: "medium"
+      technology:
+        - "builtins"
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)

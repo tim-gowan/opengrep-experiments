@@ -1,0 +1,20 @@
+rules:
+  - id: python.tornado.cwe-601.source
+    languages: [python]
+    message: "CWE-601 source API in library 'tornado'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "tornado"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "tornado"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.fetchall(...)
+          - pattern: response.body
+          - pattern: $OBJ.get_argument(...)

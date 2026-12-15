@@ -1,0 +1,18 @@
+rules:
+  - id: javascript.webpack.cwe-916.sink
+    languages: [javascript, typescript]
+    message: "CWE-916 sink API in library 'webpack'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-916"
+      library: "webpack"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webpack"
+    patterns:
+      - pattern-either:
+          - pattern: createHash(...)

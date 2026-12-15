@@ -1,0 +1,21 @@
+rules:
+  - id: javascript.webiny.cwe-547.source
+    languages: [javascript, typescript]
+    message: "CWE-547 source API in library 'webiny'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "webiny"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webiny"
+    patterns:
+      - pattern-either:
+          - pattern: photo.jpg
+          - pattern: secrets.ANTHROPIC_API_KEY
+          - pattern: secrets.CYPRESS_MAILOSAUR_API_KEY
+          - pattern: secrets.PULUMI_SECRETS_PROVIDER

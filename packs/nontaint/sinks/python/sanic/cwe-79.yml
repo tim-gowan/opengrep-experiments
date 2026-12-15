@@ -1,0 +1,27 @@
+rules:
+  - id: python.sanic.cwe-79.sink
+    languages: [python]
+    message: "CWE-79: Cross-site Scripting sink API in library 'sanic'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "sanic"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "sanic"
+    patterns:
+      - pattern-either:
+          - pattern: build_response(...)
+          - pattern: Environment(...)
+          - pattern: file(...)
+          - pattern: file_stream(...)
+          - pattern: json(...)
+          - pattern: response(...)
+          - pattern: $OBJ.json(...)
+          - pattern: $OBJ.redirect(...)
+          - pattern: $OBJ.text(...)
+          - pattern: text(...)

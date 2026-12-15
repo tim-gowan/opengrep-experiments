@@ -1,0 +1,24 @@
+rules:
+  - id: javascript.xbow-validation-benchmarks.cwe-601.sink
+    languages: [javascript, typescript]
+    message: "CWE-601 sink API in library 'xbow-validation-benchmarks'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-601"
+      library: "xbow-validation-benchmarks"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "xbow-validation-benchmarks"
+    patterns:
+      - pattern-either:
+          - pattern: assign(...)
+          - pattern: $OBJ.data(...)
+          - pattern: data.redirect
+          - pattern: replace(...)
+          - pattern: response.redirect
+          - pattern: response.url
+          - pattern: zipUrl(...)

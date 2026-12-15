@@ -1,0 +1,18 @@
+rules:
+  - id: go.consul.cwe-79.source
+    languages: [go]
+    message: "CWE-79: Cross-site Scripting source API in library 'consul'"
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "consul"
+      finding_type: source
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "consul"
+    patterns:
+      - pattern-either:
+          - pattern: r.URL.RawQuery

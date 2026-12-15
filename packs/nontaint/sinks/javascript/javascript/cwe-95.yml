@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.javascript.cwe-95.sink
+    languages: [javascript, typescript]
+    message: "CWE-95 sink API in library 'javascript'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-95"
+      library: "javascript"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "javascript"
+    patterns:
+      - pattern-either:
+          - pattern: "eval(<... $SINK ...>)"
+          - pattern: "new Function(<... $SINK ...>)"
+          - pattern: require(...)
+          - pattern: "setInterval(<... $SINK ...>,...)"
+          - pattern: "setTimeout(<... $SINK ...>,...)"
+          - pattern: "window.eval(<... $SINK ...>)"

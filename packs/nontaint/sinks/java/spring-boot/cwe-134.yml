@@ -1,0 +1,18 @@
+rules:
+  - id: java.spring-boot.cwe-134.sink
+    languages: [java]
+    message: "CWE-134: Use of Externally-Controlled Format String sink API in library 'spring-boot'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-134: Use of Externally-Controlled Format String"
+      library: "spring-boot"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "spring-boot"
+    patterns:
+      - pattern-either:
+          - pattern: String.format(...)

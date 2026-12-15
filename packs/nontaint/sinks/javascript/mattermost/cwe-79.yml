@@ -1,0 +1,23 @@
+rules:
+  - id: javascript.mattermost.cwe-79.sink
+    languages: [javascript, typescript]
+    message: "CWE-79: Cross-site Scripting sink API in library 'mattermost'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-79: Cross-site Scripting"
+      library: "mattermost"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "mattermost"
+    patterns:
+      - pattern-either:
+          - pattern: __html(...)
+          - pattern: appendChild(...)
+          - pattern: send(...)
+          - pattern: this.state.location
+          - pattern: UserAgent.isMobile(...)
+          - pattern: "{desktopLoginLink}(...)"

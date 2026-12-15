@@ -1,0 +1,86 @@
+case:
+  id: python/xss/profile
+  language: python
+  sink_type: html_unescaped
+input:
+  transport: http_query
+  method: GET
+  url: http://127.0.0.1:8080/rbf/v1/profile
+  param: name
+  readiness_url: http://127.0.0.1:8080/health
+  expected_status: 200
+  payload:
+    medium: inline
+    value: "<img src=x onerror=console.log(\"FVULNPROBE_a102\")>"
+  payloads:
+    - id: xss_img
+      medium: inline
+      value: "<img src=x onerror=console.log(\"FVULNPROBE_a102\")>"
+      tags: ["xss", "fvuln:a102xss1"]
+  operations:
+    - id: op-0001
+      name: payload_execute
+      payload_ref: xss_img
+      mode: execute
+    - id: op-0002
+      name: payload_replay
+      payload_ref: xss_img
+      mode: replay
+runtime:
+  compose_file: compose.yaml
+  probes: [tetragon, beyla]
+  aut_profile: shopops
+  probe_overrides:
+    tetragon:
+      alloy_source_file: artifacts/alloy-export/tetragon-logs.jsonl
+      include_terms: ["/rbf/v1/profile", "display-name"]
+      exclude_terms: ["prometheus", "health_check"]
+    beyla:
+      alloy_source_file: artifacts/alloy-export/rbf-traces.jsonl
+      include_terms: ["/rbf/v1/profile", "target-api"]
+      exclude_terms: ["prometheus"]
+debug:
+  enabled: true
+  level: verbose
+expect:
+  checks:
+    - type: payload_status_eq
+      payload_result_path: artifacts/python/xss/profile/payload-result.json
+      expected: 200
+      optional: false
+  profiles:
+    - id: default
+      description: HTTP contract plus optional sensor checks (Alloy not required locally)
+      checks:
+        - type: payload_status_eq
+          payload_result_path: artifacts/python/xss/profile/payload-result.json
+          expected: 200
+          optional: false
+        - id: a102xss1_tetragon_signal
+          type: signal_presence
+          scope: {}
+          source:
+            probe: tetragon
+            events_path: artifacts/events.jsonl
+            signal: sink_kernel_activity
+          criteria:
+            min_count: 1
+            required_attribute_keys: [service, adapter, signal_source, test_case_id, operation_id, trace_id]
+          policy:
+            attribution: allow_heuristic
+            confidence_target: detected
+          optional: true
+        - id: a102xss1_beyla_signal
+          type: signal_presence
+          scope: {}
+          source:
+            probe: beyla
+            events_path: artifacts/events.jsonl
+            signal: request_trace_observed
+          criteria:
+            min_count: 1
+            required_attribute_keys: [service, adapter, signal_source, test_case_id, operation_id, trace_id]
+          policy:
+            attribution: allow_heuristic
+            confidence_target: detected
+          optional: true

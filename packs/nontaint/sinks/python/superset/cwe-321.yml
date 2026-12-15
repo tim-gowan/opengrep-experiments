@@ -1,0 +1,18 @@
+rules:
+  - id: python.superset.cwe-321.sink
+    languages: [python]
+    message: "CWE-321 sink API in library 'superset'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-321"
+      library: "superset"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "superset"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.decode(...)

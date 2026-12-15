@@ -1,0 +1,27 @@
+rules:
+  - id: go.go.cwe-22.sink
+    languages: [go]
+    message: "CWE-22: Path Traversal sink API in library 'go'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-22: Path Traversal"
+      library: "go"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "go"
+    patterns:
+      - pattern-either:
+          - pattern: $DIR.Open($INPUT)
+          - pattern: filepath.Clean($...INNER)
+          - pattern: $W.$FUNC($INPUT)
+          - pattern: http.ServeFile(..., $PATH)
+          - pattern: ioutil.ReadFile($PATH)
+          - pattern: os.Open($PATH)
+          - pattern: os.OpenFile($PATH, ..., ...)
+          - pattern: os.ReadFile($PATH)
+          - pattern: os.Stat($PATH)
+          - pattern: path.Clean($...INNER)

@@ -1,0 +1,18 @@
+rules:
+  - id: java.hazelcast.cwe-208.sink
+    languages: [java]
+    message: "CWE-208 sink API in library 'hazelcast'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-208"
+      library: "hazelcast"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "hazelcast"
+    patterns:
+      - pattern-either:
+          - pattern: Arrays.equals(...)

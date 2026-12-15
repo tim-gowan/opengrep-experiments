@@ -1,0 +1,18 @@
+rules:
+  - id: go.grpc.cwe-300.sink
+    languages: [go]
+    message: "CWE-300 sink API in library 'grpc'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-300"
+      library: "grpc"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "grpc"
+    patterns:
+      - pattern-either:
+          - pattern: grpc.NewServer()

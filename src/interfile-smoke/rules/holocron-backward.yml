@@ -1,0 +1,20 @@
+rules:
+  - id: interfile-smoke-holocron-backward
+    message: "Backward pass: Helper.process parameter reaches sink(...)"
+    severity: WARNING
+    languages: [python]
+    mode: taint
+    options:
+      taint_intrafile: true
+      taint_focus_on: sink
+    pattern-sources:
+      - patterns:
+          - pattern: |
+              def process(self, $DATA):
+                ...
+          - focus-metavariable: $DATA
+    pattern-sinks:
+      - pattern: sink(...)
+    metadata:
+      finding_type: sink
+      capability: holocron-backward

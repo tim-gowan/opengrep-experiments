@@ -1,0 +1,18 @@
+rules:
+  - id: python.xbow-validation-benchmarks.cwe-295.sink
+    languages: [python]
+    message: "CWE-295 sink API in library 'xbow-validation-benchmarks'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-295"
+      library: "xbow-validation-benchmarks"
+      finding_type: sink
+      category: security
+      origin: "mined-local"
+      confidence: "low"
+      technology:
+        - "xbow-validation-benchmarks"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.set_missing_host_key_policy(...)

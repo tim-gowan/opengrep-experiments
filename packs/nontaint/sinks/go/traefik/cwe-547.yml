@@ -1,0 +1,21 @@
+rules:
+  - id: go.traefik.cwe-547.sink
+    languages: [go]
+    message: "CWE-547 sink API in library 'traefik'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-547"
+      library: "traefik"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "traefik"
+    patterns:
+      - pattern-either:
+          - pattern: caKey(...)
+          - pattern: certKey(...)
+          - pattern: key(...)
+          - pattern: listenerKey(...)

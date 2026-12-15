@@ -1,0 +1,20 @@
+rules:
+  - id: javascript.webpack.cwe-319.sink
+    languages: [javascript, typescript]
+    message: "CWE-319 sink API in library 'webpack'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-319"
+      library: "webpack"
+      finding_type: sink
+      category: security
+      origin: "mined"
+      confidence: "low"
+      technology:
+        - "webpack"
+    patterns:
+      - pattern-either:
+          - pattern: bind(...)
+          - pattern: $OBJ.createServer(...)
+          - pattern: request(...)

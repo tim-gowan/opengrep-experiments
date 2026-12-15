@@ -1,0 +1,20 @@
+rules:
+  - id: java.apache-httpclient.cwe-88.sink
+    languages: [java]
+    message: "CWE-88 sink API in library 'apache-httpclient'"
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-88"
+      library: "apache-httpclient"
+      finding_type: sink
+      category: security
+      origin: "research-semgrep"
+      confidence: "high"
+      technology:
+        - "apache-httpclient"
+    patterns:
+      - pattern-either:
+          - pattern: new org.apache.commons.httpclient.methods.GetMethod(...)
+          - pattern: new org.apache.http.client.methods.HttpGet(...)
+          - pattern: (org.apache.commons.httpclient.methods.GetMethod $GM).setQueryString(...)
